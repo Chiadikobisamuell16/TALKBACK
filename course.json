@@ -2178,6 +2178,2446 @@
      ]
     ]
    }
+  },
+  {
+   "title": "The light on the rocks",
+   "story": [
+    "At midnight, Mara's phone rang. \"Look out of your window,\" said Rosa. \"The old lighthouse is awake!\" It had been empty for thirty years, but now a yellow light was starting to [blink|blink].",
+    "Mara phoned Tomas, and they [set off|set off] along the beach. He had brought a [torch|torch] and two cheese sandwiches, [in case|in case] the mystery took a long time to solve. The lighthouse door was [rusty|rusty], but it opened easily. \"Someone has put oil on it,\" said Tomas quietly.",
+    "Inside, they found a small, wet [footprint|footprint] on the stairs. Then a child's voice called from the top. \"Grandpa? Is that you?\" Tomas stopped, and his face turned white. \"I know that voice,\" he said. \"But it's impossible.\""
+   ],
+   "words": [
+    {
+     "word": "blink",
+     "say": "BLINK",
+     "meaning": "to shine on and off again and again",
+     "example": "The little green lights blink all night.",
+     "wrong": [
+      "chew",
+      "swim",
+      "read"
+     ]
+    },
+    {
+     "word": "set off",
+     "say": "set OFF",
+     "meaning": "to start going somewhere",
+     "example": "We will set off early tomorrow morning.",
+     "wrong": [
+      "melt",
+      "boil",
+      "rhyme"
+     ]
+    },
+    {
+     "word": "torch",
+     "say": "TORCH",
+     "meaning": "a small electric light that you carry in your hand",
+     "example": "Take a torch, because the path is dark.",
+     "wrong": [
+      "pillow",
+      "sandwich",
+      "sock"
+     ]
+    },
+    {
+     "word": "in case",
+     "say": "in KAYSS",
+     "meaning": "because something might happen",
+     "example": "Take an umbrella in case it rains.",
+     "wrong": [
+      "instead of",
+      "as well",
+      "at last"
+     ]
+    },
+    {
+     "word": "rusty",
+     "say": "RUS-tee",
+     "meaning": "covered in a rough red-brown layer, like old wet metal",
+     "example": "My old bike is rusty after the winter.",
+     "wrong": [
+      "hungry",
+      "polite",
+      "sleepy"
+     ]
+    },
+    {
+     "word": "footprint",
+     "say": "FOOT-print",
+     "meaning": "the mark that a foot or shoe leaves",
+     "example": "There was a footprint in the snow.",
+     "wrong": [
+      "birthday",
+      "promise",
+      "Tuesday"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Who told Mara about the light?",
+     "right": "Rosa",
+     "wrong": [
+      "Tomas",
+      "Paul"
+     ]
+    },
+    {
+     "ask": "Why did Tomas bring sandwiches?",
+     "right": "The job might take a long time",
+     "wrong": [
+      "Rosa asked him to make them",
+      "The child at the top was hungry"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "The lighthouse has been empty for thirty years.",
+     "wrong": "The lighthouse has been empty since thirty years.",
+     "why": "Use \"for\" with a length of time and \"since\" with a starting point."
+    },
+    {
+     "right": "He took a torch in case it was dark.",
+     "wrong": "He took a torch in case it would be dark.",
+     "why": "After \"in case\", we do not usually use \"would\"."
+    }
+   ],
+   "choice": {
+    "ask": "The voice is calling from the top of the stairs. What should Mara do?",
+    "options": [
+     [
+      "Climb the stairs",
+      "At the top, she finds an old radio. It is still warm, and it says Tomas's name."
+     ],
+     [
+      "Answer the voice",
+      "\"Who are you?\" Mara calls. The child laughs. \"Ask Grandpa about the red boat,\" says the voice."
+     ]
+    ]
+   },
+   "id": "course-19",
+   "level": "B1",
+   "extra": true
+  },
+  {
+   "title": "The voice upstairs",
+   "story": [
+    "Tomas [climbed|climb] the stairs slowly, and Mara followed him. At the top, they found a [dusty|dusty] room with a huge lamp. There was no child there, only an old tape machine on a wooden table.",
+    "\"Grandpa? Is that you?\" the voice asked again. Tomas sat down. \"Now I [recognise|recognise] it,\" he said softly. \"That's me, when I was seven. My grandfather worked here, and one night we recorded our voices.\"",
+    "\"Then who [pressed|press] the button?\" Mara asked. Something moved behind the lamp. A small girl was [hiding|hide] there, and she was [shivering|shiver] in a wet coat. She looked at Tomas. \"You're late,\" she said. \"Your grandfather told me you would come.\""
+   ],
+   "words": [
+    {
+     "word": "climb",
+     "say": "KLIME",
+     "meaning": "to go up something, using your feet and sometimes your hands",
+     "example": "The children love to climb that old tree.",
+     "wrong": [
+      "drink",
+      "post",
+      "spell"
+     ]
+    },
+    {
+     "word": "dusty",
+     "say": "DUS-tee",
+     "meaning": "covered with a thin, dry, grey dirt",
+     "example": "These books are very dusty.",
+     "wrong": [
+      "hungry",
+      "polite",
+      "asleep"
+     ]
+    },
+    {
+     "word": "recognise",
+     "say": "REK-og-nize",
+     "meaning": "to know someone or something because you have seen or heard it before",
+     "example": "I didn't recognise you with short hair!",
+     "wrong": [
+      "pour",
+      "bake",
+      "park"
+     ]
+    },
+    {
+     "word": "press",
+     "say": "PRESS",
+     "meaning": "to push something firmly, often with your finger",
+     "example": "Please press the green button to start.",
+     "wrong": [
+      "sing",
+      "arrive",
+      "laugh"
+     ]
+    },
+    {
+     "word": "hide",
+     "say": "HIDE",
+     "meaning": "to go or stay where nobody can see you",
+     "example": "My cat likes to hide under the bed.",
+     "wrong": [
+      "boil",
+      "count",
+      "spend"
+     ]
+    },
+    {
+     "word": "shiver",
+     "say": "SHIV-er",
+     "meaning": "to shake because you are cold or afraid",
+     "example": "The cold wind made me shiver.",
+     "wrong": [
+      "read",
+      "pay",
+      "cook"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Whose voice was on the tape?",
+     "right": "Tomas's voice when he was a child",
+     "wrong": [
+      "The voice of the girl in the wet coat",
+      "Rosa's voice on the phone"
+     ]
+    },
+    {
+     "ask": "Where was the girl when Mara and Tomas came into the room?",
+     "right": "Behind the lamp",
+     "wrong": [
+      "Under the wooden table",
+      "On the beach"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "My grandfather told me a story.",
+     "wrong": "My grandfather said me a story.",
+     "why": "Use \"tell\" with a person: tell me. We do not say \"say me\"."
+    },
+    {
+     "right": "When I was seven, I lived by the sea.",
+     "wrong": "When I had seven, I lived by the sea.",
+     "why": "In English, we use \"be\" for age, not \"have\"."
+    }
+   ],
+   "choice": {
+    "ask": "The girl is cold and wet. What should Mara do first?",
+    "options": [
+     [
+      "Give the girl her warm jacket",
+      "The girl smiles and puts it on. Then she takes an old brass key out of her wet pocket."
+     ],
+     [
+      "Play the rest of the tape",
+      "An old man's voice fills the room. \"Tomas,\" he says, \"if you hear this, look under the lamp.\""
+     ]
+    ]
+   },
+   "id": "course-20",
+   "level": "B1",
+   "extra": true
+  },
+  {
+   "title": "A key for Tomas",
+   "story": [
+    "Tomas took off his jacket and [wrapped|wrap] it round the girl. \"You're [soaked|soaked],\" he said. \"What's your name?\" \"Pip. I ran here before the [tide|tide] covered the path.\"",
+    "\"Who is [looking after|look after] you?\" Mara asked. \"Gran, but she's asleep.\" Pip pointed at the tape machine. \"I often play it. At the end, an old man says that Tomas will come back one day, because he [promised|promise].\" Tomas looked at the floor. \"I did,\" he said. \"And I forgot.\"",
+    "Pip took a small key out of her [pocket|pocket]. \"He says this is yours.\" Suddenly, a door banged below them. Heavy steps began to come up the stairs. \"That isn't Gran,\" said Pip quietly. \"Gran can't climb stairs.\""
+   ],
+   "words": [
+    {
+     "word": "wrap",
+     "say": "RAP",
+     "meaning": "to put cloth or paper all around someone or something",
+     "example": "Can you help me wrap this present?",
+     "wrong": [
+      "drink",
+      "count",
+      "arrive"
+     ]
+    },
+    {
+     "word": "soaked",
+     "say": "SOHKT",
+     "meaning": "very wet all over",
+     "example": "I forgot my umbrella and got soaked.",
+     "wrong": [
+      "minute",
+      "monthly",
+      "wooden"
+     ]
+    },
+    {
+     "word": "tide",
+     "say": "TIDE",
+     "meaning": "the regular movement of the sea up and down the beach",
+     "example": "We can walk there when the tide is low.",
+     "wrong": [
+      "sandwich",
+      "ladder",
+      "pillow"
+     ]
+    },
+    {
+     "word": "look after",
+     "say": "look AHF-ter",
+     "meaning": "to take care of someone or something",
+     "example": "Can you look after my cat this weekend?",
+     "wrong": [
+      "turn into",
+      "fall off",
+      "shout at"
+     ]
+    },
+    {
+     "word": "promise",
+     "say": "PROM-iss",
+     "meaning": "to say that you will certainly do something",
+     "example": "I promise to phone you this evening.",
+     "wrong": [
+      "melt",
+      "rain",
+      "weigh"
+     ]
+    },
+    {
+     "word": "pocket",
+     "say": "POK-it",
+     "meaning": "a small bag that is part of your clothes",
+     "example": "My phone is in my coat pocket.",
+     "wrong": [
+      "cloud",
+      "river",
+      "Tuesday"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "How did Tomas try to help Pip?",
+     "right": "He put his jacket around her",
+     "wrong": [
+      "He gave her some hot soup",
+      "He carried her down the stairs"
+     ]
+    },
+    {
+     "ask": "Why does Pip think the person on the stairs is not Gran?",
+     "right": "Gran is not able to climb stairs",
+     "wrong": [
+      "Gran has just spoken on the tape",
+      "Gran is standing next to Mara"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "She took off her wet coat.",
+     "wrong": "She took out her wet coat.",
+     "why": "We \"take off\" clothes that we are wearing."
+    },
+    {
+     "right": "He promised to come back.",
+     "wrong": "He promised coming back.",
+     "why": "After \"promise\", use \"to\" and the verb."
+    }
+   ],
+   "choice": {
+    "ask": "Someone is coming up the stairs. What should Mara do?",
+    "options": [
+     [
+      "Shine her phone light down the stairs",
+      "The steps stop. A man's voice says, \"Please, don't let him use that key!\""
+     ],
+     [
+      "Hide with Pip behind the lamp",
+      "A tall shadow enters the room. It walks to the tape machine and presses the button."
+     ]
+    ]
+   },
+   "id": "course-21",
+   "level": "B1",
+   "extra": true
+  },
+  {
+   "title": "Boots on the stairs",
+   "story": [
+    "Everyone [held their breath|hold your breath]. The steps came closer, and an [enormous|enormous] shadow appeared on the wall. Then a small old woman walked in, wearing huge fishing boots. \"Edith!\" cried Mara.",
+    "\"The tide's in, so I had to [row|row] here,\" said Edith. She looked straight at Tomas. \"You're fifty years late.\" Tomas nodded sadly. \"I can't [blame|blame] anyone else. I made a promise, and I broke it.\"",
+    "Edith pointed to an old desk. \"Stop saying sorry and try the key.\" It did not [fit|fit] the top lock, but it opened the bottom [drawer|drawer]. Inside lay a drawing of a bridge and a letter. Edith read the first line, and her face turned white. \"Tomas,\" she said, \"this bridge was never built. So why is someone building it now?\""
+   ],
+   "words": [
+    {
+     "word": "hold your breath",
+     "say": "hohld yor BRETH",
+     "meaning": "to stop taking in air for a short time",
+     "example": "Can you hold your breath under water?",
+     "wrong": [
+      "tidy your room",
+      "ride your bike",
+      "tell the time"
+     ]
+    },
+    {
+     "word": "enormous",
+     "say": "ih-NOR-mus",
+     "meaning": "very, very big",
+     "example": "An elephant is an enormous animal.",
+     "wrong": [
+      "early",
+      "honest",
+      "asleep"
+     ]
+    },
+    {
+     "word": "row",
+     "say": "ROH",
+     "meaning": "to move a boat through water using long pieces of wood",
+     "example": "We can row across the lake.",
+     "wrong": [
+      "cook",
+      "sneeze",
+      "read"
+     ]
+    },
+    {
+     "word": "blame",
+     "say": "BLAYM",
+     "meaning": "to say that someone made something bad happen",
+     "example": "Please don't blame the dog for this.",
+     "wrong": [
+      "pour",
+      "melt",
+      "spell"
+     ]
+    },
+    {
+     "word": "fit",
+     "say": "FIT",
+     "meaning": "to be the right size and shape for something",
+     "example": "These shoes don't fit me any more.",
+     "wrong": [
+      "thank",
+      "greet",
+      "believe"
+     ]
+    },
+    {
+     "word": "drawer",
+     "say": "DROR",
+     "meaning": "a part of a desk that you pull out to keep things in",
+     "example": "I keep my socks in the top drawer.",
+     "wrong": [
+      "cloud",
+      "song",
+      "minute"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "How did Edith get there?",
+     "right": "By boat",
+     "wrong": [
+      "By bus",
+      "On foot along the path"
+     ]
+    },
+    {
+     "ask": "What did the key open?",
+     "right": "The bottom drawer of a desk",
+     "wrong": [
+      "The top lock of the desk",
+      "The door at the bottom of the stairs"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "I had to row here.",
+     "wrong": "I had to rowed here.",
+     "why": "After \"had to\", use the base form of the verb."
+    },
+    {
+     "right": "You're fifty years late.",
+     "wrong": "You have fifty years late.",
+     "why": "We use \"be\" with \"late\", not \"have\"."
+    }
+   ],
+   "choice": {
+    "ask": "Edith's face is white. What should Mara do?",
+    "options": [
+     [
+      "Read the letter aloud",
+      "The first line says, \"If they ever build my bridge, stop them before the first winter.\""
+     ],
+     [
+      "Study the drawing",
+      "In one corner, Mara finds a name she knows very well: Clara Voss."
+     ]
+    ]
+   },
+   "id": "course-22",
+   "level": "B1",
+   "extra": true
+  },
+  {
+   "title": "Signed and sealed",
+   "story": [
+    "Tomas held the letter, and his hands shook. \"[Calm down|calm down] and read it,\" said Rosa, and she gave him some soup.",
+    "\"My teacher wrote this to [warn|warn] me,\" said Tomas. \"If anyone builds this bridge, it will [collapse|collapse] in the first big storm.\" \"Who would build it?\" asked Mara. Edith pointed through the window. Across the water, two tall cranes stood under bright lights. \"Someone [in a hurry|in a hurry],\" she said.",
+    "Mara phoned Paul. \"Did the city give [permission|permission] for a new bridge?\" \"Yes, this morning,\" said Paul. \"It opens on Saturday, with a children's parade.\" \"Who agreed to it?\" Paul was silent for a moment. \"The [signature|signature] at the bottom,\" he said slowly, \"is Tomas's.\""
+   ],
+   "words": [
+    {
+     "word": "calm down",
+     "say": "kahm DOWN",
+     "meaning": "to become quiet and relaxed after being upset or excited",
+     "example": "Please sit here until you calm down.",
+     "wrong": [
+      "fall off",
+      "switch on",
+      "pay back"
+     ]
+    },
+    {
+     "word": "warn",
+     "say": "WORN",
+     "meaning": "to tell someone about a possible danger or problem",
+     "example": "I must warn you about the icy steps.",
+     "wrong": [
+      "bake",
+      "paint",
+      "wear"
+     ]
+    },
+    {
+     "word": "collapse",
+     "say": "kuh-LAPS",
+     "meaning": "to suddenly fall down, often into pieces",
+     "example": "That old wall could collapse at any time.",
+     "wrong": [
+      "sing",
+      "read",
+      "smile"
+     ]
+    },
+    {
+     "word": "in a hurry",
+     "say": "in uh HUR-ee",
+     "meaning": "needing or wanting to do something very quickly",
+     "example": "I can't stop now because I'm in a hurry.",
+     "wrong": [
+      "in a box",
+      "at the top",
+      "made of wood"
+     ]
+    },
+    {
+     "word": "permission",
+     "say": "per-MISH-un",
+     "meaning": "an official or polite \"yes\" that lets you do something",
+     "example": "You need permission to take photos here.",
+     "wrong": [
+      "weather",
+      "breakfast",
+      "furniture"
+     ]
+    },
+    {
+     "word": "signature",
+     "say": "SIG-nuh-cher",
+     "meaning": "your name, written by you in your own special way",
+     "example": "The form needs your signature at the bottom.",
+     "wrong": [
+      "umbrella",
+      "sandwich",
+      "ladder"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "What will happen to the bridge in a big storm?",
+     "right": "It will fall down",
+     "wrong": [
+      "It will close for one day",
+      "It will stay standing"
+     ]
+    },
+    {
+     "ask": "Whose name is on the paper for the new bridge?",
+     "right": "Tomas's",
+     "wrong": [
+      "Edith's",
+      "Paul's"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "She warned me not to swim there.",
+     "wrong": "She warned me to not swimming there.",
+     "why": "Use \"warn someone not to\" and then the basic verb."
+    },
+    {
+     "right": "If it rains, we will stay at home.",
+     "wrong": "If it will rain, we will stay at home.",
+     "why": "After \"if\" for a possible future, use the present simple."
+    }
+   ],
+   "choice": {
+    "ask": "The bridge opens on Saturday. What should Mara do first?",
+    "options": [
+     [
+      "Row across to the cranes",
+      "A worker shows her the plan. On it, someone has drawn a tiny red boat."
+     ],
+     [
+      "Check the signature at the city hall",
+      "The ink is fresh, but the date beside the name is fifty years old."
+     ]
+    ]
+   },
+   "id": "course-23",
+   "level": "B1",
+   "extra": true
+  },
+  {
+   "title": "Three flashes",
+   "story": [
+    "At midnight, Rosa phoned Mara. \"The old lighthouse is winking at me,\" she said. The building had been [abandoned|abandoned] for forty years, yet Mara soon saw a [faint|faint] light there: three flashes, then darkness.",
+    "According to one [rumour|rumour], the last keeper's ghost still lived inside. Rosa simply packed some soup. \"Ghosts don't need supper,\" she said, \"but we might.\" They [set off|set off] before the sea could cover the path.",
+    "Inside, the great lamp was cold and dusty. Then Tomas, whom nobody had called, [turned up|turn up] behind them, out of breath. \"I saw it too,\" he whispered. \"Three flashes was my father's signal for danger.\" On the stairs, a wet footprint was starting to [vanish|vanish]. Above them, someone coughed."
+   ],
+   "words": [
+    {
+     "word": "abandoned",
+     "say": "uh-BAN-dund",
+     "meaning": "left empty and no longer used or looked after",
+     "example": "We found an abandoned car in the woods.",
+     "wrong": [
+      "boiling",
+      "polite",
+      "weekly"
+     ]
+    },
+    {
+     "word": "faint",
+     "say": "FAYNT",
+     "meaning": "not strong or clear, so hard to see or hear",
+     "example": "I heard a faint noise from the kitchen.",
+     "wrong": [
+      "square",
+      "married",
+      "wooden"
+     ]
+    },
+    {
+     "word": "rumour",
+     "say": "ROO-mer",
+     "meaning": "a story people pass on that may not be true",
+     "example": "I heard a rumour about our new teacher.",
+     "wrong": [
+      "ladder",
+      "spoon",
+      "pillow"
+     ]
+    },
+    {
+     "word": "set off",
+     "say": "set OFF",
+     "meaning": "to start going somewhere",
+     "example": "We should set off before seven o'clock.",
+     "wrong": [
+      "melt",
+      "spell",
+      "bake"
+     ]
+    },
+    {
+     "word": "turn up",
+     "say": "turn UP",
+     "meaning": "to arrive, often when not expected",
+     "example": "Guests sometimes turn up very early.",
+     "wrong": [
+      "boil over",
+      "cut down",
+      "fill in"
+     ]
+    },
+    {
+     "word": "vanish",
+     "say": "VAN-ish",
+     "meaning": "to disappear suddenly or in a mysterious way",
+     "example": "The stars seem to vanish at sunrise.",
+     "wrong": [
+      "shave",
+      "cook",
+      "type"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Why did Rosa phone Mara?",
+     "right": "She had seen the old lighthouse flashing",
+     "wrong": [
+      "She had made too much soup",
+      "She had met the keeper's ghost"
+     ]
+    },
+    {
+     "ask": "What did the three flashes mean to Tomas?",
+     "right": "They were his father's way of warning of danger",
+     "wrong": [
+      "They showed that supper was ready",
+      "They showed that the lamp had been repaired"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "The building had been empty for forty years.",
+     "wrong": "The building was empty since forty years.",
+     "why": "Use \"for\" with a length of time, and the past perfect for a state that continued up to a past moment."
+    },
+    {
+     "right": "She said that we might need soup.",
+     "wrong": "She said us that we might need soup.",
+     "why": "\"Say\" does not take a person directly after it. Use \"said that\" or \"told us that\"."
+    }
+   ],
+   "choice": {
+    "ask": "Someone has coughed upstairs. What should Mara do?",
+    "options": [
+     [
+      "Call out, \"Who's there?\"",
+      "A voice answers at once, and it knows Tomas's name. Tomas turns very pale."
+     ],
+     [
+      "Creep upstairs quietly",
+      "Mara finds a warm cup of tea and an old photograph of Tomas as a little boy."
+     ]
+    ]
+   },
+   "id": "course-24",
+   "level": "B2",
+   "extra": true
+  },
+  {
+   "title": "Someone upstairs",
+   "story": [
+    "The stairs [creaked|creak] as Tomas led the way up. At the top, Mara could just [make out|make out] a small figure under a blanket. It was no ghost, but a boy, [soaked|soaked] and shivering.",
+    "Rosa opened her soup at once. Between spoonfuls, the boy, Finn, [confessed|confess] that he had made the flashes with his bike lamp. \"Gran taught me,\" he said. \"Her boat hasn't come back.\"",
+    "Tomas turned pale, but questions could wait. This was [urgent|urgent], so Mara rang the coastguard. Then she looked outside. The sea had covered the path, and they were [stranded|stranded]. Far out on the black water, a light flashed back: four times. \"My father,\" said Tomas softly, \"never taught me that one.\""
+   ],
+   "words": [
+    {
+     "word": "creak",
+     "say": "KREEK",
+     "meaning": "to make a long, high noise when moved or stepped on",
+     "example": "Old wooden floors often creak at night.",
+     "wrong": [
+      "swim",
+      "laugh",
+      "graduate"
+     ]
+    },
+    {
+     "word": "make out",
+     "say": "mayk OWT",
+     "meaning": "to manage to see or hear something that is not clear",
+     "example": "I could barely make out the sign through the fog.",
+     "wrong": [
+      "give up",
+      "look after",
+      "fill in"
+     ]
+    },
+    {
+     "word": "soaked",
+     "say": "SOHKT",
+     "meaning": "extremely wet",
+     "example": "We forgot our umbrellas and got soaked.",
+     "wrong": [
+      "elected",
+      "invented",
+      "printed"
+     ]
+    },
+    {
+     "word": "confess",
+     "say": "kun-FESS",
+     "meaning": "to admit that you have done something, often something wrong",
+     "example": "I must confess that I ate the last biscuit.",
+     "wrong": [
+      "bake",
+      "measure",
+      "float"
+     ]
+    },
+    {
+     "word": "urgent",
+     "say": "UR-junt",
+     "meaning": "needing action or attention immediately",
+     "example": "She left the meeting to take an urgent call.",
+     "wrong": [
+      "wooden",
+      "striped",
+      "fluffy"
+     ]
+    },
+    {
+     "word": "stranded",
+     "say": "STRAN-did",
+     "meaning": "stuck in a place with no way to leave",
+     "example": "The snow left hundreds of drivers stranded overnight.",
+     "wrong": [
+      "delicious",
+      "musical",
+      "polite"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "How had Finn made the flashes?",
+     "right": "With his bike lamp",
+     "wrong": [
+      "With the great lamp",
+      "With his phone"
+     ]
+    },
+    {
+     "ask": "Why couldn't the group leave the lighthouse?",
+     "right": "The sea had covered the path",
+     "wrong": [
+      "The door had been locked",
+      "The stairs had broken"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "Although it was late, they set off.",
+     "wrong": "Despite it was late, they set off.",
+     "why": "Use \"although\" before a subject and verb. \"Despite\" is followed by a noun or an -ing form."
+    },
+    {
+     "right": "If I had known, I would have helped.",
+     "wrong": "If I would have known, I would have helped.",
+     "why": "In the third conditional, use \"had\" + past participle after \"if\", not \"would have\"."
+    }
+   ],
+   "choice": {
+    "ask": "How should the group answer the four flashes?",
+    "options": [
+     [
+      "Flash the same signal back",
+      "The light at sea starts moving towards the lighthouse. But is it really Gran's boat?"
+     ],
+     [
+      "Ask Finn what Gran taught him",
+      "Finn pulls a small, wet notebook from his pocket. One page about signals has been torn out."
+     ]
+    ]
+   },
+   "id": "course-25",
+   "level": "B2",
+   "extra": true
+  },
+  {
+   "title": "Five flashes",
+   "story": [
+    "Finn ran to the window. \"Four!\" he cried. \"Gran uses that to say she isn't alone.\" Rosa [insisted|insist] that he put the blanket back on.",
+    "Through an old pair of binoculars, Mara [glimpsed|glimpse] a small boat [drifting|drift] towards the rocks. Two people were on board. One lay very still under a torn sail, their only [shelter|shelter] from the wind.",
+    "\"Do you [recall|recall] who taught your gran the signals?\" Tomas asked. \"A man called Arthur,\" said Finn. \"She had to promise to [pass on|pass on] every one except the last.\" Tomas gripped the window frame. Arthur was his father's name. Just then, the boat's lamp began to flash again. Five times."
+   ],
+   "words": [
+    {
+     "word": "insist",
+     "say": "in-SIST",
+     "meaning": "to say very firmly that something must happen",
+     "example": "My parents insist that I wear a helmet.",
+     "wrong": [
+      "melt",
+      "shrink",
+      "yawn"
+     ]
+    },
+    {
+     "word": "glimpse",
+     "say": "GLIMPS",
+     "meaning": "to see someone or something for only a moment",
+     "example": "We might glimpse a dolphin from the ferry.",
+     "wrong": [
+      "boil",
+      "knit",
+      "swallow"
+     ]
+    },
+    {
+     "word": "drift",
+     "say": "DRIFT",
+     "meaning": "to be carried slowly by water or air",
+     "example": "We watched the clouds drift across the sky.",
+     "wrong": [
+      "argue",
+      "chew",
+      "spell"
+     ]
+    },
+    {
+     "word": "shelter",
+     "say": "SHEL-ter",
+     "meaning": "protection from bad weather or danger",
+     "example": "The tree gave us shelter from the rain.",
+     "wrong": [
+      "homework",
+      "appetite",
+      "grammar"
+     ]
+    },
+    {
+     "word": "recall",
+     "say": "ri-KAWL",
+     "meaning": "to remember something",
+     "example": "I can't recall the name of that film.",
+     "wrong": [
+      "pour",
+      "sneeze",
+      "fold"
+     ]
+    },
+    {
+     "word": "pass on",
+     "say": "pahss ON",
+     "meaning": "to give or tell something to another person",
+     "example": "Please pass on the message to your brother.",
+     "wrong": [
+      "sit down",
+      "doze off",
+      "get up"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "What did four flashes mean, according to Finn?",
+     "right": "His gran was not alone",
+     "wrong": [
+      "His gran was coming home alone",
+      "His gran had lost her lamp"
+     ]
+    },
+    {
+     "ask": "Why was Tomas so affected by the name Arthur?",
+     "right": "It was his father's name",
+     "wrong": [
+      "It was the boy's surname",
+      "It was the name of the boat"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "He insisted on helping us.",
+     "wrong": "He insisted to help us.",
+     "why": "After \"insist on\", use the -ing form."
+    },
+    {
+     "right": "She made him promise to stay.",
+     "wrong": "She made him to promise to stay.",
+     "why": "After \"make someone\", use the verb without \"to\"."
+    }
+   ],
+   "choice": {
+    "ask": "What should Mara do about the five flashes?",
+    "options": [
+     [
+      "Ask Finn what he knows",
+      "Finn has never learned this signal, but he remembers that Gran keeps an old notebook about it."
+     ],
+     [
+      "Answer with the bike lamp",
+      "Mara flashes back to show they have been seen. The boat's lamp suddenly goes dark."
+     ]
+    ]
+   },
+   "id": "course-26",
+   "level": "B2",
+   "extra": true
+  },
+  {
+   "title": "Guide me home",
+   "story": [
+    "Finn looked [bewildered|bewildered]. \"Gran never taught me five,\" he said. Mara rang to [summon|summon] the coastguard, but their rescue boat was twenty minutes away. The little boat was [making for|make for] the sharpest rocks.",
+    "\"I know that signal,\" said Tomas quietly. \"It means: I can't see, so guide me.\" Rosa passed him a big lamp, and he began to flash it slowly. Out on the dark water, the sailor managed to [steer|steer] towards the harbour steps.",
+    "Everyone hurried down with blankets. Suddenly, a [frantic|frantic] shout came from the boat. \"He's waking up!\" The old man under the sail opened his eyes, stared at Tomas and [blurted out|blurt out], \"Arthur's boy! Have you kept the last signal secret?\""
+   ],
+   "words": [
+    {
+     "word": "bewildered",
+     "say": "bi-WIL-dud",
+     "meaning": "very confused and not understanding what is happening",
+     "example": "The new pupil looked bewildered by all the rules.",
+     "wrong": [
+      "wooden",
+      "monthly",
+      "boiled"
+     ]
+    },
+    {
+     "word": "summon",
+     "say": "SUM-un",
+     "meaning": "to call someone and ask them to come",
+     "example": "We had to summon a doctor at midnight.",
+     "wrong": [
+      "swallow",
+      "paint",
+      "fold"
+     ]
+    },
+    {
+     "word": "make for",
+     "say": "MAYK for",
+     "meaning": "to move towards a place",
+     "example": "When it rains, we make for the nearest café.",
+     "wrong": [
+      "give up",
+      "wake up",
+      "show off"
+     ]
+    },
+    {
+     "word": "steer",
+     "say": "STEER",
+     "meaning": "to control the direction of a boat or vehicle",
+     "example": "It is hard to steer a bike with one hand.",
+     "wrong": [
+      "bake",
+      "spell",
+      "swallow"
+     ]
+    },
+    {
+     "word": "frantic",
+     "say": "FRAN-tik",
+     "meaning": "wild and hurried because of fear or worry",
+     "example": "Dad made a frantic search for his lost keys.",
+     "wrong": [
+      "square",
+      "wooden",
+      "yearly"
+     ]
+    },
+    {
+     "word": "blurt out",
+     "say": "blurt OWT",
+     "meaning": "to say something suddenly, without thinking first",
+     "example": "Try not to blurt out the answer.",
+     "wrong": [
+      "put on",
+      "lie down",
+      "grow up"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Why was Finn confused by the five flashes?",
+     "right": "His gran had not taught him that signal",
+     "wrong": [
+      "His lamp had stopped working",
+      "The coastguard had sent them"
+     ]
+    },
+    {
+     "ask": "How did Tomas help the boat?",
+     "right": "He guided it by flashing a lamp",
+     "wrong": [
+      "He swam out and pulled it in",
+      "He sailed out in a rescue boat"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "He managed to reach the steps.",
+     "wrong": "He managed reaching the steps.",
+     "why": "After \"manage\", use \"to\" and the verb."
+    },
+    {
+     "right": "If I had known, I would have helped.",
+     "wrong": "If I would have known, I would have helped.",
+     "why": "In the \"if\" part, use \"had\" and the past participle, not \"would have\"."
+    }
+   ],
+   "choice": {
+    "ask": "What should Tomas do when the old man asks about the secret?",
+    "options": [
+     [
+      "Admit that he does not know it",
+      "Honesty helps. The old man turns pale, because now only one other person may know the signal."
+     ],
+     [
+      "Ask how he knew Arthur",
+      "A wise question. The old man reaches into his wet coat and pulls out a photograph of two young sailors."
+     ]
+    ]
+   },
+   "id": "course-27",
+   "level": "B2",
+   "extra": true
+  },
+  {
+   "title": "One long flash",
+   "story": [
+    "The old man [gripped|grip] Tomas's sleeve. \"Fifty years ago, your father and I made a [vow|vow],\" he said. \"Have you broken it?\" Tomas looked [startled|startled], but he shook his head. \"I have never [let him down|let down],\" he replied.",
+    "Rosa wrapped a blanket round the stranger and offered him soup. Mara pretended to look for more blankets, but stayed close enough to [overhear|overhear]. \"One long flash, then darkness,\" the man [muttered|mutter]. \"Only to be used if they come back.\"",
+    "\"If who comes back?\" asked Mara, before she could stop herself. Nobody answered. Tomas was staring past her at the sea. Far beyond the rocks, where no boat should be, a single light shone for a long moment. Then it went out."
+   ],
+   "words": [
+    {
+     "word": "grip",
+     "say": "GRIP",
+     "meaning": "to hold something very tightly",
+     "example": "Grip the rope firmly with both hands.",
+     "wrong": [
+      "boil",
+      "yawn",
+      "arrive"
+     ]
+    },
+    {
+     "word": "vow",
+     "say": "VOW",
+     "meaning": "a very serious promise",
+     "example": "He made a vow never to lie again.",
+     "wrong": [
+      "sandwich",
+      "ladder",
+      "puddle"
+     ]
+    },
+    {
+     "word": "startled",
+     "say": "STAR-tuld",
+     "meaning": "suddenly surprised and a little frightened",
+     "example": "The startled cat jumped off the wall.",
+     "wrong": [
+      "wooden",
+      "monthly",
+      "square"
+     ]
+    },
+    {
+     "word": "let down",
+     "say": "let DOWN",
+     "meaning": "to disappoint someone who trusts or needs you",
+     "example": "I would never let down a friend.",
+     "wrong": [
+      "take off",
+      "boil over",
+      "log in"
+     ]
+    },
+    {
+     "word": "overhear",
+     "say": "oh-vuh-HEER",
+     "meaning": "to hear other people's words by chance or secretly",
+     "example": "Did you overhear what they were saying?",
+     "wrong": [
+      "swallow",
+      "paint",
+      "repair"
+     ]
+    },
+    {
+     "word": "mutter",
+     "say": "MUT-er",
+     "meaning": "to speak very quietly in a way that is hard to hear",
+     "example": "I often hear him mutter to himself.",
+     "wrong": [
+      "melt",
+      "park",
+      "float"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Who had made a promise with the old man?",
+     "right": "Tomas's father",
+     "wrong": [
+      "Rosa's father",
+      "Mara's editor"
+     ]
+    },
+    {
+     "ask": "What did Mara see at the end, out at sea?",
+     "right": "One light that shone and then went out",
+     "wrong": [
+      "A second boat full of sailors",
+      "Five quick flashes from the rocks"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "She pretended to look for blankets.",
+     "wrong": "She pretended looking for blankets.",
+     "why": "After \"pretend\", use \"to\" and the basic verb."
+    },
+    {
+     "right": "Mara asked who was coming back.",
+     "wrong": "Mara asked who was it coming back.",
+     "why": "In reported questions, we do not add an extra \"it\" or use question word order."
+    }
+   ],
+   "choice": {
+    "ask": "What should Mara do now?",
+    "options": [
+     [
+      "Ask Tomas about the vow",
+      "Tomas is silent for a long time. Then he asks her to close the door, because this story is not for everyone."
+     ],
+     [
+      "Watch the sea for another light",
+      "Mara waits by the window with a notebook. Just before midnight, the light returns, and this time it is much closer."
+     ]
+    ]
+   },
+   "id": "course-28",
+   "level": "B2",
+   "extra": true
+  },
+  {
+   "title": "The blue tin",
+   "story": [
+    "At dawn, a rusty buoy in Aldmouth harbour began to blink. It had been [dormant|dormant] for forty years, yet its lamp was somehow still [intact|intact].",
+    "Tomas studied the flashes and, after an hour of [painstaking|painstaking] work, managed to [decipher|decipher] them. \"It's Morse code,\" he said. \"The most [plausible|plausible] explanation is a faulty wire.\" Mara peered over his shoulder. \"Do faulty wires usually spell names?\"",
+    "He turned his notebook round. It read: ROSA, DO NOT OPEN THE BLUE TIN. Rosa, who had just arrived with a flask of soup, stopped smiling. An [ominous|ominous] silence followed. \"That tin is on my kitchen table,\" she said quietly. \"I opened it last night.\""
+   ],
+   "words": [
+    {
+     "word": "dormant",
+     "say": "DOR-munt",
+     "meaning": "not active now, but able to become active again",
+     "example": "The volcano has been dormant for centuries.",
+     "wrong": [
+      "talkative",
+      "delicious",
+      "polite"
+     ]
+    },
+    {
+     "word": "intact",
+     "say": "in-TAKT",
+     "meaning": "complete and not damaged",
+     "example": "Despite the fall, the vase remained intact.",
+     "wrong": [
+      "hilarious",
+      "thirsty",
+      "punctual"
+     ]
+    },
+    {
+     "word": "painstaking",
+     "say": "PAYNZ-tay-king",
+     "meaning": "done with great care and effort",
+     "example": "Restoring the old map was painstaking work.",
+     "wrong": [
+      "edible",
+      "nocturnal",
+      "bilingual"
+     ]
+    },
+    {
+     "word": "decipher",
+     "say": "di-SY-fer",
+     "meaning": "to work out the meaning of something hard to read or understand",
+     "example": "I can't decipher the doctor's handwriting.",
+     "wrong": [
+      "inflate",
+      "marinate",
+      "hibernate"
+     ]
+    },
+    {
+     "word": "plausible",
+     "say": "PLAW-zuh-bul",
+     "meaning": "seeming likely to be true",
+     "example": "Her story sounded perfectly plausible to me.",
+     "wrong": [
+      "waterproof",
+      "leafy",
+      "ticklish"
+     ]
+    },
+    {
+     "word": "ominous",
+     "say": "OM-i-nus",
+     "meaning": "suggesting that something bad is going to happen",
+     "example": "Ominous black clouds gathered over the hills.",
+     "wrong": [
+      "cheerful",
+      "washable",
+      "vegetarian"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "How did Tomas find out what the buoy was saying?",
+     "right": "He worked out the code from its flashes",
+     "wrong": [
+      "He heard a voice on the radio",
+      "He found a note inside the buoy"
+     ]
+    },
+    {
+     "ask": "Why does Rosa stop smiling?",
+     "right": "She has already done what the message warns against",
+     "wrong": [
+      "Her soup has gone cold on the way",
+      "Tomas has taken the tin from her house"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "The buoy had been silent for forty years.",
+     "wrong": "The buoy had been silent since forty years.",
+     "why": "Use \"for\" with a length of time and \"since\" with a starting point."
+    },
+    {
+     "right": "Hardly had Rosa arrived when she heard the news.",
+     "wrong": "Hardly Rosa had arrived when she heard the news.",
+     "why": "After \"Hardly\" at the start, \"had\" comes before the subject."
+    }
+   ],
+   "choice": {
+    "ask": "Rosa has opened the blue tin. What do you suggest?",
+    "options": [
+     [
+      "Go to her kitchen at once",
+      "Rosa unlocks her door and freezes. The tin is still there, but its lid is now closed."
+     ],
+     [
+      "Ask her what was inside",
+      "Rosa lowers her voice. \"A photograph of that buoy,\" she says, \"with me standing on it.\""
+     ]
+    ]
+   },
+   "id": "course-29",
+   "level": "C1",
+   "extra": true
+  },
+  {
+   "title": "Under the lid",
+   "story": [
+    "\"I only wanted a thimble,\" said Rosa, looking [sheepish|sheepish]. \"Instead, I found some old letters and a brass key.\"",
+    "When they reached her kitchen, the tin sat open, but the key had gone. Tomas examined the door. \"Nobody forced this,\" he said. Mara found that [unsettling|unsettling]. Who could [tamper|tamper] with the tin without leaving a trace?",
+    "The oldest letter was [cryptic|cryptic]: \"When the buoy wakes, the key must sleep.\" Under the lining of the tin, Mara felt something flat. She managed to [retrieve|retrieve] a photograph that somebody had clearly tried to [conceal|conceal]. It showed a woman with Rosa's face, standing beside the buoy. On the back was written \"1931\"."
+   ],
+   "words": [
+    {
+     "word": "sheepish",
+     "say": "SHEE-pish",
+     "meaning": "embarrassed because you have done something silly or wrong",
+     "example": "He gave a sheepish grin and admitted his mistake.",
+     "wrong": [
+      "waterproof",
+      "annual",
+      "wooden"
+     ]
+    },
+    {
+     "word": "unsettling",
+     "say": "un-SET-ling",
+     "meaning": "making you feel worried or uneasy",
+     "example": "The silence in the empty school was unsettling.",
+     "wrong": [
+      "edible",
+      "punctual",
+      "bilingual"
+     ]
+    },
+    {
+     "word": "tamper",
+     "say": "TAM-per",
+     "meaning": "to touch or change something without permission, often causing damage",
+     "example": "Please do not tamper with the smoke alarm.",
+     "wrong": [
+      "sneeze",
+      "graduate",
+      "bloom"
+     ]
+    },
+    {
+     "word": "cryptic",
+     "say": "KRIP-tik",
+     "meaning": "having a hidden meaning that is difficult to understand",
+     "example": "She left a cryptic note that puzzled everyone.",
+     "wrong": [
+      "juicy",
+      "muscular",
+      "hourly"
+     ]
+    },
+    {
+     "word": "retrieve",
+     "say": "ri-TREEV",
+     "meaning": "to get something back from the place where it is",
+     "example": "He climbed the fence to retrieve his ball.",
+     "wrong": [
+      "yawn",
+      "evaporate",
+      "apologise"
+     ]
+    },
+    {
+     "word": "conceal",
+     "say": "kun-SEEL",
+     "meaning": "to hide something carefully",
+     "example": "She tried to conceal the present behind her back.",
+     "wrong": [
+      "inhale",
+      "sneeze",
+      "applaud"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "What had disappeared by the time they reached the kitchen?",
+     "right": "The brass key",
+     "wrong": [
+      "The blue tin",
+      "The oldest letter"
+     ]
+    },
+    {
+     "ask": "Why is the photograph so strange?",
+     "right": "A woman from 1931 has Rosa's face",
+     "wrong": [
+      "It shows Tomas as a young child",
+      "It was taken that very morning"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "The key had gone by the time they arrived.",
+     "wrong": "The key has gone by the time they arrived.",
+     "why": "Use the past perfect for something that happened before another past event."
+    },
+    {
+     "right": "Somebody must have taken it.",
+     "wrong": "Somebody must has taken it.",
+     "why": "After a modal verb such as \"must\", use \"have\", not \"has\"."
+    }
+   ],
+   "choice": {
+    "ask": "The key is missing. Where do you look first?",
+    "options": [
+     [
+      "Search the kitchen for clues",
+      "Under the table, Mara finds a small puddle. It smells of seawater."
+     ],
+     [
+      "Go back to the harbour",
+      "The buoy is blinking again. This time, Tomas reads one word: \"THANKS\"."
+     ]
+    ]
+   },
+   "id": "course-30",
+   "level": "C1",
+   "extra": true
+  },
+  {
+   "title": "The bell below",
+   "story": [
+    "Rosa stared at the photograph. \"That's my grandmother, Lucia,\" she said at last. The [resemblance|resemblance] was [unmistakable|unmistakable]: the same chin, the same mischievous eyebrows. \"That key was a family [heirloom|heirloom], but she never told us what it opened.\"",
+    "Tomas cleared his throat. As a boy, he had heard of a buoy whose bell rang only when something beneath it moved. \"Most people [dismiss|dismiss] it as a sailors' tale,\" he said. \"I never quite could.\"",
+    "Just then, a low clang drifted in from the harbour, followed by another. \"It's only the wind,\" said Rosa, but the [eerie|eerie] sound made her voice [falter|falter]. Reaching into her coat pocket for a handkerchief, she froze. Slowly, she drew out the brass key."
+   ],
+   "words": [
+    {
+     "word": "resemblance",
+     "say": "ri-ZEM-bluns",
+     "meaning": "the fact of looking like someone or something else",
+     "example": "There is a strong resemblance between the two sisters.",
+     "wrong": [
+      "timetable",
+      "appetite",
+      "drought"
+     ]
+    },
+    {
+     "word": "unmistakable",
+     "say": "un-mis-TAY-kuh-bul",
+     "meaning": "so clear that it cannot be confused with anything else",
+     "example": "The unmistakable smell of fresh bread filled the house.",
+     "wrong": [
+      "obedient",
+      "punctual",
+      "thrifty"
+     ]
+    },
+    {
+     "word": "heirloom",
+     "say": "AIR-loom",
+     "meaning": "a valued object passed down through a family for generations",
+     "example": "This ring is an heirloom from my great-grandmother.",
+     "wrong": [
+      "earthquake",
+      "vacancy",
+      "apology"
+     ]
+    },
+    {
+     "word": "dismiss",
+     "say": "dis-MISS",
+     "meaning": "to decide that something is not worth taking seriously",
+     "example": "Please don't dismiss my idea before hearing it.",
+     "wrong": [
+      "water",
+      "knit",
+      "swallow"
+     ]
+    },
+    {
+     "word": "eerie",
+     "say": "EER-ee",
+     "meaning": "strange and slightly frightening",
+     "example": "An eerie silence fell over the empty school.",
+     "wrong": [
+      "edible",
+      "annual",
+      "thrifty"
+     ]
+    },
+    {
+     "word": "falter",
+     "say": "FAWL-ter",
+     "meaning": "to become weak or unsteady, or nearly stop",
+     "example": "Her steps began to falter near the summit.",
+     "wrong": [
+      "bloom",
+      "sparkle",
+      "ripen"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Who is the woman in the photograph, according to Rosa?",
+     "right": "Her grandmother, Lucia",
+     "wrong": [
+      "Rosa herself as a child",
+      "Tomas's mother"
+     ]
+    },
+    {
+     "ask": "Where does the missing key turn up?",
+     "right": "In Rosa's coat pocket",
+     "wrong": [
+      "Under the lining of the tin",
+      "Beneath the buoy"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "She never told us what it opened.",
+     "wrong": "She never told us what did it open.",
+     "why": "An indirect question uses statement word order, without \"did\"."
+    },
+    {
+     "right": "He must have put it there himself.",
+     "wrong": "He must had put it there himself.",
+     "why": "After a modal verb such as \"must\", use \"have\" and a past participle."
+    }
+   ],
+   "choice": {
+    "ask": "The bell is still ringing and Rosa is holding the key. What do you suggest?",
+    "options": [
+     [
+      "Row out to the buoy tonight",
+      "Tomas fetches his old lantern. \"Very well,\" he says, \"but the key stays ashore.\" Rosa has already slipped it back into her pocket."
+     ],
+     [
+      "Read the other letters first",
+      "Mara unfolds the next one. It begins, \"If you are reading this, the bell has rung, and someone is already on the way.\""
+     ]
+    ]
+   },
+   "id": "course-31",
+   "level": "C1",
+   "extra": true
+  },
+  {
+   "title": "The third clang",
+   "story": [
+    "When Rosa opened her hand, the brass key was dripping. She stared at it, [bewildered|bewildered]. \"But my pocket's bone dry,\" she murmured. Tomas rubbed away a patch of green crust, revealing a tiny [inscription|inscription]: \"L. Wait for the third.\"",
+    "They hurried to the quay. The tide had retreated further than Tomas had ever seen, leaving the buoy lying on its side. Its chain was still [tethered|tether] to something [submerged|submerged] in the black water.",
+    "\"Grandma used to describe an iron door down there,\" said Rosa. \"Her stories were so [vivid|vivid] that they gave me nightmares. What exactly did she [unearth|unearth]?\" Then came the third clang. Slowly, the chain began to tighten, as if someone below were pulling."
+   ],
+   "words": [
+    {
+     "word": "bewildered",
+     "say": "bih-WIL-derd",
+     "meaning": "very confused and unable to understand what is happening",
+     "example": "The bewildered tourist stared at the ticket machine.",
+     "wrong": [
+      "waterproof",
+      "edible",
+      "annual"
+     ]
+    },
+    {
+     "word": "inscription",
+     "say": "in-SKRIP-shun",
+     "meaning": "words written or cut into an object",
+     "example": "The ring had an inscription inside it.",
+     "wrong": [
+      "appetite",
+      "drought",
+      "applause"
+     ]
+    },
+    {
+     "word": "tether",
+     "say": "TETH-er",
+     "meaning": "to tie something so that it cannot move far",
+     "example": "Please tether the goat to that post.",
+     "wrong": [
+      "yawn",
+      "evaporate",
+      "sneeze"
+     ]
+    },
+    {
+     "word": "submerged",
+     "say": "sub-MERJD",
+     "meaning": "completely under the surface of water",
+     "example": "The submerged rocks are a danger to boats.",
+     "wrong": [
+      "talkative",
+      "punctual",
+      "musical"
+     ]
+    },
+    {
+     "word": "vivid",
+     "say": "VIV-id",
+     "meaning": "producing very clear, strong pictures in your mind",
+     "example": "He gave a vivid description of the fire.",
+     "wrong": [
+      "hollow",
+      "monthly",
+      "edible"
+     ]
+    },
+    {
+     "word": "unearth",
+     "say": "un-URTH",
+     "meaning": "to discover something that was hidden or lost",
+     "example": "Reporters hope to unearth the truth.",
+     "wrong": [
+      "sneeze",
+      "melt",
+      "yawn"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Why is Rosa bewildered by the key?",
+     "right": "It is wet although her pocket is dry",
+     "wrong": [
+      "It has suddenly broken in two",
+      "It belongs to a complete stranger"
+     ]
+    },
+    {
+     "ask": "What is unusual when they reach the quay?",
+     "right": "The tide is lower than Tomas has ever seen",
+     "wrong": [
+      "The buoy has completely disappeared",
+      "The water has flooded the streets"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "Never have I seen the tide so low.",
+     "wrong": "Never I have seen the tide so low.",
+     "why": "After \"Never\" at the start, \"have\" comes before the subject."
+    },
+    {
+     "right": "Rosa wondered what her grandmother had found.",
+     "wrong": "Rosa wondered what had her grandmother found.",
+     "why": "In an indirect question, the subject comes before the verb."
+    }
+   ],
+   "choice": {
+    "ask": "The chain is tightening. What do you suggest?",
+    "options": [
+     [
+      "Grab the chain and pull back",
+      "Something tugs twice, then stops. Tomas turns pale. \"That's an old workmen's signal,\" he says. \"It means: come down.\""
+     ],
+     [
+      "Stand back and watch",
+      "The buoy slides across the mud. Behind it, a square of rusted iron slowly appears, with a keyhole in the middle."
+     ]
+    ]
+   },
+   "id": "course-32",
+   "level": "C1",
+   "extra": true
+  },
+  {
+   "title": "The other red coat",
+   "story": [
+    "The chain rose, dripping, until it was [taut|taut]. \"[Brace|brace] yourselves!\" shouted Tomas, seizing the nearest link. Suddenly, the buoy [lurched|lurch] across the mud, dragging him with it. Mara grabbed his coat, and Rosa grabbed Mara.",
+    "For a full minute, the pull was [relentless|relentless]. Then, without warning, the chain [slackened|slacken], and all three landed in a heap. \"Had I known we'd be wrestling the sea,\" Rosa panted, \"I'd have eaten more soup.\"",
+    "Out in the channel, where the water had drawn back, stood the iron door. It was [ajar|ajar]. Beside it hung a red coat, identical to Rosa's and perfectly dry. Pinned to its collar was a note: \"You're the third Rosa. Please hurry.\""
+   ],
+   "words": [
+    {
+     "word": "taut",
+     "say": "TAWT",
+     "meaning": "stretched very tight",
+     "example": "Pull the rope until it is taut.",
+     "wrong": [
+      "curious",
+      "annual",
+      "edible"
+     ]
+    },
+    {
+     "word": "brace",
+     "say": "BRAYSS",
+     "meaning": "to get ready for something difficult or unpleasant",
+     "example": "Brace yourself for some bad news.",
+     "wrong": [
+      "spell",
+      "pour",
+      "knit"
+     ]
+    },
+    {
+     "word": "lurch",
+     "say": "LURCH",
+     "meaning": "to move suddenly and unsteadily",
+     "example": "I felt the old bus lurch forward.",
+     "wrong": [
+      "sneeze",
+      "apologise",
+      "ripen"
+     ]
+    },
+    {
+     "word": "relentless",
+     "say": "ri-LENT-luss",
+     "meaning": "continuing strongly without stopping or becoming weaker",
+     "example": "The relentless rain ruined our weekend.",
+     "wrong": [
+      "silent",
+      "square",
+      "polite"
+     ]
+    },
+    {
+     "word": "slacken",
+     "say": "SLAK-un",
+     "meaning": "to become less tight",
+     "example": "He felt the rope slacken in his hands.",
+     "wrong": [
+      "bark",
+      "graduate",
+      "vote"
+     ]
+    },
+    {
+     "word": "ajar",
+     "say": "uh-JAR",
+     "meaning": "slightly open",
+     "example": "She left the bedroom door ajar.",
+     "wrong": [
+      "fluffy",
+      "hungry",
+      "yearly"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Why did all three land in a heap?",
+     "right": "The chain suddenly stopped being tight",
+     "wrong": [
+      "The chain broke in two",
+      "A huge wave knocked them over"
+     ]
+    },
+    {
+     "ask": "What is especially strange about the coat by the door?",
+     "right": "It is completely dry",
+     "wrong": [
+      "It is torn to pieces",
+      "It is far too small for anyone"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "Had I known, I would have brought a rope.",
+     "wrong": "Had I knew, I would have brought a rope.",
+     "why": "After \"had\", use the past participle \"known\"."
+    },
+    {
+     "right": "The tide had never gone out so far.",
+     "wrong": "The tide had never gone out such far.",
+     "why": "Use \"so\" before an adverb; \"such\" goes before a noun phrase."
+    }
+   ],
+   "choice": {
+    "ask": "The iron door is ajar. What do you do?",
+    "options": [
+     [
+      "Call through the gap first",
+      "\"Hello?\" you shout. A woman's voice replies, \"Rosa? You've taken seventy years!\""
+     ],
+     [
+      "Search the coat pockets",
+      "You find a warm flask of soup. Rosa sniffs it and turns pale. \"That's Grandma's recipe.\""
+     ]
+    ]
+   },
+   "id": "course-33",
+   "level": "C1",
+   "extra": true
+  },
+  {
+   "title": "The wet diving suit",
+   "story": [
+    "Every Monday morning, the antique diving suit in the Harbour Museum was found dripping wet. The caretaker, an [unassuming|unassuming] man called Mr Bell, swore that nobody had touched it. Sam blamed an octopus with unusual hobbies.",
+    "Mara could not [fathom|fathom] it. The doors were locked, yet salty footprints led from the empty glass case to the window, an [uncanny|uncanny] sight at dawn. Paul, unmoved, requested facts rather than [conjecture|conjecture].",
+    "Tomas therefore began a [painstaking|painstaking] examination of the helmet. Tucked inside was a folded note on perfectly dry paper. Someone had paid a [surreptitious|surreptitious] visit very recently, for the ink smudged beneath his thumb. It read: \"Tomas, you promised to come back down.\""
+   ],
+   "words": [
+    {
+     "word": "unassuming",
+     "say": "un-uh-SYOO-ming",
+     "meaning": "quiet and modest, not wanting to be noticed",
+     "example": "The famous scientist was surprisingly unassuming in person.",
+     "wrong": [
+      "waterproof",
+      "edible",
+      "rectangular"
+     ]
+    },
+    {
+     "word": "fathom",
+     "say": "FATH-um",
+     "meaning": "to understand something puzzling after thinking hard about it",
+     "example": "I cannot fathom why he left so suddenly.",
+     "wrong": [
+      "bake",
+      "sneeze",
+      "paint"
+     ]
+    },
+    {
+     "word": "uncanny",
+     "say": "un-KAN-ee",
+     "meaning": "strange in a way that is hard to explain",
+     "example": "She bears an uncanny resemblance to her great-grandmother.",
+     "wrong": [
+      "edible",
+      "punctual",
+      "waterproof"
+     ]
+    },
+    {
+     "word": "conjecture",
+     "say": "kun-JEK-cher",
+     "meaning": "guessing without enough facts to be sure",
+     "example": "What happened to the ship remains a matter of conjecture.",
+     "wrong": [
+      "furniture",
+      "nutrition",
+      "scenery"
+     ]
+    },
+    {
+     "word": "painstaking",
+     "say": "PAYNZ-tay-king",
+     "meaning": "done with great care and effort",
+     "example": "Restoring the old map was painstaking work.",
+     "wrong": [
+      "edible",
+      "feathered",
+      "liquid"
+     ]
+    },
+    {
+     "word": "surreptitious",
+     "say": "sur-up-TISH-us",
+     "meaning": "done secretly so that others will not notice",
+     "example": "He took a surreptitious glance at his watch.",
+     "wrong": [
+      "nutritious",
+      "wooden",
+      "spherical"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "How can we tell that the note was written recently?",
+     "right": "The ink still smudged when Tomas touched it",
+     "wrong": [
+      "Mr Bell watched someone write it",
+      "It had a date printed on it"
+     ]
+    },
+    {
+     "ask": "What does Paul want from the others?",
+     "right": "Evidence instead of guesses",
+     "wrong": [
+      "A funny story about an octopus",
+      "A new lock for the museum"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "Not until he looked inside did Tomas find the note.",
+     "wrong": "Not until he looked inside Tomas found the note.",
+     "why": "After a \"Not until\" clause at the start, put \"did\" before the subject of the main clause."
+    },
+    {
+     "right": "No sooner had Mara arrived than she saw the footprints.",
+     "wrong": "No sooner had Mara arrived when she saw the footprints.",
+     "why": "\"No sooner\" is followed by \"than\", not \"when\"."
+    }
+   ],
+   "choice": {
+    "ask": "What should Tomas do about the note?",
+    "options": [
+     [
+      "Tell Mara about his promise",
+      "Tomas sits down slowly and begins a story about a friend who dived beneath the first bridge."
+     ],
+     [
+      "Keep watch alone tonight",
+      "Just before midnight, something knocks three times on the museum window from the seaward side."
+     ]
+    ]
+   },
+   "id": "course-34",
+   "level": "C2",
+   "extra": true
+  },
+  {
+   "title": "A signal from below",
+   "story": [
+    "Tomas turned [ashen|ashen]. He lowered himself onto a bench. \"That's Nell's handwriting,\" he said. \"She was my diver.\"",
+    "Fifty-eight years ago, beneath the old bridge, Nell had found an iron door in the harbour bed. Her air was failing, so Tomas hauled her up, swearing they would return. \"I never meant to [renege|renege],\" he said. \"But the council buried it in concrete, or so I was told.\" Mara, unwilling to [dredge up|dredge up] more pain, asked only where Nell was now. \"She died in April.\"",
+    "With some [trepidation|trepidation], Mara glanced through the window. Under the grey water, a lamp flashed three times, as if to [beckon|beckon] them. Tomas's expression grew [sombre|sombre]. \"That,\" he said, \"was our signal for 'hurry'.\""
+   ],
+   "words": [
+    {
+     "word": "ashen",
+     "say": "ASH-un",
+     "meaning": "very pale because of shock, fear or illness",
+     "example": "His face was ashen after the phone call.",
+     "wrong": [
+      "edible",
+      "punctual",
+      "spacious"
+     ]
+    },
+    {
+     "word": "renege",
+     "say": "rih-NAYG",
+     "meaning": "to break a promise or an agreement",
+     "example": "You cannot renege on the deal now.",
+     "wrong": [
+      "sneeze",
+      "blossom",
+      "paddle"
+     ]
+    },
+    {
+     "word": "dredge up",
+     "say": "DREJ UP",
+     "meaning": "to bring back unpleasant things from the past",
+     "example": "Why dredge up that old argument again?",
+     "wrong": [
+      "water",
+      "knit",
+      "peel"
+     ]
+    },
+    {
+     "word": "trepidation",
+     "say": "trep-ih-DAY-shun",
+     "meaning": "fear about something that may happen",
+     "example": "She opened the exam results with trepidation.",
+     "wrong": [
+      "butter",
+      "furniture",
+      "geography"
+     ]
+    },
+    {
+     "word": "beckon",
+     "say": "BEK-un",
+     "meaning": "to signal to someone to come closer",
+     "example": "I saw the guard beckon us forward.",
+     "wrong": [
+      "digest",
+      "iron",
+      "bake"
+     ]
+    },
+    {
+     "word": "sombre",
+     "say": "SOM-ber",
+     "meaning": "very serious and sad",
+     "example": "The crowd fell into a sombre silence.",
+     "wrong": [
+      "crunchy",
+      "rectangular",
+      "waterproof"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Why did Nell come up from the door all those years ago?",
+     "right": "She was running short of air",
+     "wrong": [
+      "The council ordered her to stop",
+      "She had opened it and seen enough"
+     ]
+    },
+    {
+     "ask": "What does \"or so I was told\" suggest?",
+     "right": "Tomas is no longer sure the door was covered",
+     "wrong": [
+      "Tomas poured the concrete himself",
+      "Tomas watched the door being buried"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "Had I known she was waiting, I would have gone back.",
+     "wrong": "Had I knew she was waiting, I would have gone back.",
+     "why": "After \"Had I\", use the past participle \"known\"."
+    },
+    {
+     "right": "Not once did he mention the door.",
+     "wrong": "Not once he mentioned the door.",
+     "why": "After \"Not once\" at the start, put \"did\" before the subject."
+    }
+   ],
+   "choice": {
+    "ask": "What should Mara and Tomas do about the signal?",
+    "options": [
+     [
+      "Take a boat out now",
+      "They row towards the light. Halfway there, it stops flashing and starts to move."
+     ],
+     [
+      "Search the old records first",
+      "They find the order to pour the concrete. Someone has stamped it \"Cancelled\"."
+     ]
+    ]
+   },
+   "id": "course-35",
+   "level": "C2",
+   "extra": true
+  },
+  {
+   "title": "Gran said you'd be late",
+   "story": [
+    "Mara was [incredulous|incredulous]. \"But Nell's gone. Who's signalling?\" Ines opened her laptop and timed the [intermittent|intermittent] glow. Her verdict was [unequivocal|unequivocal]: \"No faulty wire keeps such perfect time.\"",
+    "Tomas was already unpacking a [rudimentary|rudimentary] sounding line, merely a lead weight on a knotted cord. \"You're eighty,\" Mara protested. \"Leave it to the harbour divers.\" He remained [resolute|resolute]. \"Had I gone back sooner, Nell wouldn't have died wondering.\"",
+    "On the slipway stood a young woman in a dripping wetsuit, clutching a brass key she seemed unwilling to [relinquish|relinquish]. \"Gran said you'd come,\" she told Tomas. \"She also said you'd be late. Whatever's behind that door has started knocking.\""
+   ],
+   "words": [
+    {
+     "word": "incredulous",
+     "say": "in-KRED-yoo-lus",
+     "meaning": "unable or unwilling to believe something",
+     "example": "He gave me an incredulous look and laughed.",
+     "wrong": [
+      "edible",
+      "rectangular",
+      "waterproof"
+     ]
+    },
+    {
+     "word": "intermittent",
+     "say": "in-ter-MIT-ent",
+     "meaning": "stopping and starting again and again",
+     "example": "The forecast promises intermittent rain all afternoon.",
+     "wrong": [
+      "obedient",
+      "wooden",
+      "grammatical"
+     ]
+    },
+    {
+     "word": "unequivocal",
+     "say": "un-ih-KWIV-uh-kul",
+     "meaning": "completely clear, leaving no doubt",
+     "example": "The doctor's advice was unequivocal: rest for a week.",
+     "wrong": [
+      "edible",
+      "furry",
+      "leafy"
+     ]
+    },
+    {
+     "word": "rudimentary",
+     "say": "roo-dih-MEN-tuh-ree",
+     "meaning": "very simple and basic, not developed",
+     "example": "I only have a rudimentary knowledge of Greek.",
+     "wrong": [
+      "delicious",
+      "punctual",
+      "feathered"
+     ]
+    },
+    {
+     "word": "resolute",
+     "say": "REZ-uh-loot",
+     "meaning": "firmly decided and not willing to give up",
+     "example": "Despite our protests, she remained resolute.",
+     "wrong": [
+      "rectangular",
+      "edible",
+      "leaky"
+     ]
+    },
+    {
+     "word": "relinquish",
+     "say": "rih-LING-kwish",
+     "meaning": "to give up something you have, often unwillingly",
+     "example": "The king refused to relinquish his crown.",
+     "wrong": [
+      "sneeze",
+      "evaporate",
+      "giggle"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Why does Ines rule out a faulty wire?",
+     "right": "The flashes are too perfectly timed",
+     "wrong": [
+      "The lamp has no wires at all",
+      "Nell repaired the wire herself"
+     ]
+    },
+    {
+     "ask": "What does Tomas regret?",
+     "right": "Not returning while Nell was still alive",
+     "wrong": [
+      "Teaching Nell how to dive",
+      "Giving the brass key to a stranger"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "Had I gone back sooner, she would have known.",
+     "wrong": "Had I went back sooner, she would have known.",
+     "why": "After \"Had I\", use the past participle \"gone\", not the past simple \"went\"."
+    },
+    {
+     "right": "On the slipway stood a young woman.",
+     "wrong": "On the slipway did stand a young woman.",
+     "why": "When a place phrase comes first, the verb can go before the subject without \"did\"."
+    }
+   ],
+   "choice": {
+    "ask": "What should Tomas do about the knocking?",
+    "options": [
+     [
+      "Knock back",
+      "He taps their old code on a pipe. Something below answers with his own name."
+     ],
+     [
+      "Take the key",
+      "Nell's granddaughter agrees, on one condition: she is the one who dives."
+     ]
+    ]
+   },
+   "id": "course-36",
+   "level": "C2",
+   "extra": true
+  },
+  {
+   "title": "Knock three times",
+   "story": [
+    "No sooner had she spoken than three heavy knocks began to [reverberate|reverberate] along the slipway. Mara flinched, but Tomas, seemingly [unperturbed|unperturbed], pressed his ear to the iron door. \"Whatever it is,\" he murmured, \"it's counting.\"",
+    "Only then did the young woman, Kit, surrender her key. The lock was so badly [corroded|corroded] that Tomas had to [prise|prise] away thick orange flakes before it would turn. \"Shouldn't we first [ascertain|ascertain] what's in there?\" asked Mara, filled with [foreboding|foreboding].",
+    "Too late. The door groaned open onto a flooded stairwell. On the black water bobbed a toy tin boat, far too light to have made such a noise. Stranger still was the name freshly painted on its side: TOMAS."
+   ],
+   "words": [
+    {
+     "word": "reverberate",
+     "say": "ri-VUR-buh-rayt",
+     "meaning": "to echo loudly again and again",
+     "example": "Thunder seemed to reverberate around the empty valley.",
+     "wrong": [
+      "evaporate",
+      "hibernate",
+      "decorate"
+     ]
+    },
+    {
+     "word": "unperturbed",
+     "say": "un-puh-TURBD",
+     "meaning": "calm and not worried, despite something alarming",
+     "example": "He carried on reading, unperturbed by the shouting.",
+     "wrong": [
+      "terrified",
+      "drenched",
+      "infuriated"
+     ]
+    },
+    {
+     "word": "corroded",
+     "say": "kuh-ROH-did",
+     "meaning": "slowly damaged by water or chemicals, especially metal",
+     "example": "Salt water had badly corroded the old pipes.",
+     "wrong": [
+      "applauded",
+      "tickled",
+      "persuaded"
+     ]
+    },
+    {
+     "word": "prise",
+     "say": "PRIZE",
+     "meaning": "to force something open or away using pressure",
+     "example": "She used a spoon to prise off the lid.",
+     "wrong": [
+      "hum",
+      "yawn",
+      "forgive"
+     ]
+    },
+    {
+     "word": "ascertain",
+     "say": "ass-uh-TAYN",
+     "meaning": "to find out something for certain",
+     "example": "Police are trying to ascertain what happened.",
+     "wrong": [
+      "sneeze",
+      "knit",
+      "marinate"
+     ]
+    },
+    {
+     "word": "foreboding",
+     "say": "for-BOH-ding",
+     "meaning": "a strong feeling that something bad will happen",
+     "example": "A sense of foreboding kept him awake all night.",
+     "wrong": [
+      "flour",
+      "furniture",
+      "applause"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Why is the tin boat a puzzling explanation for the knocking?",
+     "right": "It is too light to make such a loud noise",
+     "wrong": [
+      "It is lying at home in Tomas's house",
+      "It is too large to float on the water"
+     ]
+    },
+    {
+     "ask": "What must Tomas do before the key will turn the lock?",
+     "right": "Remove the flakes of rust from it",
+     "wrong": [
+      "Pump the water off the stairs",
+      "Ask the harbour divers for another key"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "No sooner had she spoken than the knocking began.",
+     "wrong": "No sooner had she spoken when the knocking began.",
+     "why": "\"No sooner\" is followed by \"than\", not \"when\"."
+    },
+    {
+     "right": "Only then did Kit hand over the key.",
+     "wrong": "Only then Kit handed over the key.",
+     "why": "After \"Only then\" at the start, put \"did\" before the subject."
+    }
+   ],
+   "choice": {
+    "ask": "What should Tomas do about the boat?",
+    "options": [
+     [
+      "Lift it out of the water",
+      "Underneath, a thin wire tightens, and somewhere far below a bell begins to ring."
+     ],
+     [
+      "Leave it and go down the stairs",
+      "The boat turns by itself and follows him, step by step, into the dark."
+     ]
+    ]
+   },
+   "id": "course-37",
+   "level": "C2",
+   "extra": true
+  },
+  {
+   "title": "Made by small hands",
+   "story": [
+    "Tomas descended two steps and [gingerly|gingerly] lifted the boat from the water. Having given it no more than a [cursory|cursory] glance, Mara had taken it for a cheap souvenir. Tomas knew better. \"I built this when I was eight,\" he said. \"Were it not for the fresh paint, I'd swear nothing had changed.\"",
+    "Inside was an [ingenious|ingenious] little clockwork hammer, still ticking. Kit gave him a [quizzical|quizzical] look. \"That could never have shaken an iron door.\"\n\n\"No,\" Tomas agreed. \"But it might have been answering something that did.\"",
+    "Just then, the [placid|placid] water began to heave. Up floated a second boat, small and [forlorn|forlorn], its paint still wet. Not until it bumped against Mara's shoe did she read the name: MARA."
+   ],
+   "words": [
+    {
+     "word": "gingerly",
+     "say": "JIN-jer-lee",
+     "meaning": "in a very careful way, for fear of harm or damage",
+     "example": "He gingerly picked up the broken glass.",
+     "wrong": [
+      "noisily",
+      "yearly",
+      "boastfully"
+     ]
+    },
+    {
+     "word": "cursory",
+     "say": "KUR-suh-ree",
+     "meaning": "quick and without attention to detail",
+     "example": "A cursory check missed the mistake.",
+     "wrong": [
+      "wooden",
+      "delicious",
+      "furry"
+     ]
+    },
+    {
+     "word": "ingenious",
+     "say": "in-JEE-nee-us",
+     "meaning": "very clever and original in design or idea",
+     "example": "She found an ingenious way to mend the clock.",
+     "wrong": [
+      "sleepy",
+      "salty",
+      "rainy"
+     ]
+    },
+    {
+     "word": "quizzical",
+     "say": "KWIZ-ih-kul",
+     "meaning": "showing that you are puzzled, often in an amused way",
+     "example": "The dog gave me a quizzical look.",
+     "wrong": [
+      "concrete",
+      "edible",
+      "monthly"
+     ]
+    },
+    {
+     "word": "placid",
+     "say": "PLASS-id",
+     "meaning": "calm and peaceful, with very little movement",
+     "example": "Ducks dozed on the placid lake.",
+     "wrong": [
+      "roaring",
+      "spiky",
+      "talkative"
+     ]
+    },
+    {
+     "word": "forlorn",
+     "say": "for-LORN",
+     "meaning": "looking lonely and unhappy",
+     "example": "A forlorn puppy waited by the gate.",
+     "wrong": [
+      "triumphant",
+      "metallic",
+      "punctual"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Why is the first boat special to Tomas?",
+     "right": "He made it himself as a child",
+     "wrong": [
+      "He bought it as a souvenir",
+      "Kit gave it to him as a present"
+     ]
+    },
+    {
+     "ask": "What does Tomas suggest about the loud knocks?",
+     "right": "Something else made them, and the boat may have been replying",
+     "wrong": [
+      "The tiny hammer made them all by itself",
+      "Kit made them with her key"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "Not until it touched her shoe did she read the name.",
+     "wrong": "Not until it touched her shoe she read the name.",
+     "why": "After a \"Not until\" clause at the start, put \"did\" before the subject of the main clause."
+    },
+    {
+     "right": "It might have been answering something.",
+     "wrong": "It might have been answer something.",
+     "why": "After \"might have been\", use the -ing form for an action in progress."
+    }
+   ],
+   "choice": {
+    "ask": "What should Mara do with the boat that bears her name?",
+    "options": [
+     [
+      "Open it at once",
+      "Inside, she finds a tiny rolled-up drawing of the stairwell, showing a door under the water."
+     ],
+     [
+      "Wind it up and let it answer",
+      "The little hammer taps three times. From deep below, something politely taps back four."
+     ]
+    ]
+   },
+   "id": "course-38",
+   "level": "C2",
+   "extra": true
   }
  ],
  "more": {

@@ -3,3 +3,4 @@ data/wordnet.db
 game.json
 __pycache__/
 chapters.json
+data/voices/

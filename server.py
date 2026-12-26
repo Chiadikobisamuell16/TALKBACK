@@ -5,6 +5,7 @@ and lets the people in the story answer with Claude.
 Only this Mac can reach it, and a phone on the same Wi-Fi when the user turns that on. Usage: server.py FOLDER [--port N] [--with-parent]
 """
 import datetime as dt
+import hashlib
 import hmac
 import json
 import os
@@ -189,6 +190,55 @@ def change_own(folder, word, meaning, example, keep, say="", seen=""):
                          "seen": seen, "date": dt.date.today().isoformat()})
     write(folder, GAME, json.dumps(g, indent=1, ensure_ascii=False) + "\n")
     return play(folder)
+
+
+# Every person in the story has a voice of their own. "" is the teacher, who reads words and stories.
+VOICES = {"": ("bf_emma", .92), "Mara": ("af_heart", 1), "Paul": ("bm_george", .97), "Rosa": ("bf_isabella", .92),
+          "Tomas": ("bm_fable", .85), "Ines": ("af_bella", 1), "Sam": ("am_puck", 1.05), "Voss": ("af_sarah", 1),
+          "Hale": ("am_michael", .95), "Edith": ("af_kore", .88)}
+SPEAKER = {"process": None}
+SPEAKING = threading.Lock()
+
+
+def can_speak(folder):
+    data = os.path.join(folder, "app/data/voices")
+    return all(os.path.exists(os.path.join(data, f)) for f in ("env/bin/python", "kokoro.onnx", "voices.bin"))
+
+
+def start_speaker(folder):
+    """Loads the voices once. After that, every sentence is quick."""
+    p = SPEAKER["process"]
+    if p is None or p.poll() is not None:
+        data = os.path.join(folder, "app/data/voices")
+        p = SPEAKER["process"] = subprocess.Popen(
+            [os.path.join(data, "env/bin/python"), "-I", os.path.join(HERE, "voice.py"), data],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+        if p.stdout.readline().strip() != "ready":
+            raise RuntimeError("the voices did not start")
+    return p
+
+
+def read_aloud(folder, who, text):
+    """A recording of one sentence. The last few hundred are kept, so words you hear often start at once."""
+    voice, speed = VOICES[who]
+    store = os.path.join(tempfile.gettempdir(), "talkback-voices")
+    os.makedirs(store, exist_ok=True)
+    path = os.path.join(store, hashlib.sha256(f"{voice} {speed} {text}".encode()).hexdigest() + ".wav")
+    with SPEAKING:
+        if not os.path.exists(path):
+            p = start_speaker(folder)
+            p.stdin.write(json.dumps({"text": text, "voice": voice, "speed": speed, "out": path + ".new"}) + "\n")
+            p.stdin.flush()
+            answer = p.stdout.readline().strip()
+            if answer != "ok":
+                raise RuntimeError(answer or "the voices stopped")
+            os.replace(path + ".new", path)
+            old = sorted((os.path.join(store, f) for f in os.listdir(store)), key=os.path.getmtime)[:-300]
+            for f in old:
+                os.unlink(f)
+        os.utime(path)
+        with open(path, "rb") as f:
+            return f.read()
 
 
 def look_up(folder, text):
@@ -421,7 +471,7 @@ Rules: three paragraphs, 95 to 130 words in total. Exactly six words, each marke
             with LOCK:
                 saved = json.loads(read(folder, CHAPTERS) or "[]")
                 u = {k: u[k] for k in ("title", "story", "words", "questions", "fixes", "choice")}
-                u.update(id=f"course-{len(c['units']) - len(extra) + len(saved) + 1:02}", level=level, extra=True)
+                u.update(id=f"course-{max(int(x['id'][7:]) for x in c['units'] + saved) + 1:02}", level=level, extra=True)
                 write(folder, CHAPTERS, json.dumps(saved + [u], ensure_ascii=False, indent=1) + "\n")
             return u
     raise RuntimeError("; ".join(problems))
@@ -488,7 +538,7 @@ def data(folder):
     return {
         "today": date_text(today), "wordsDate": date, "words": words, "reviews": reviews,
         "units": [{"date": d, "words": units[d]} for d in sorted(units, reverse=True)],
-        "play": play(folder), "canListen": can_listen(folder), "canTalk": bool(CLAUDE),
+        "play": play(folder), "canListen": can_listen(folder), "canTalk": bool(CLAUDE), "voices": can_speak(folder),
         "mistakes": [r for _, r in table(read(folder, "mistakes.md"), ["Last seen", "I said"])],
         "step": int(step[1]) if step else None,
         "days": [r for _, r in table(progress, ["Date", "Step"])],
@@ -543,7 +593,7 @@ class Handler(BaseHTTPRequestHandler):
     def send(self, code, body, kind="application/json"):
         raw = body if isinstance(body, bytes) else json.dumps(body).encode()
         self.send_response(code)
-        self.send_header("Content-Type", kind + "; charset=utf-8")
+        self.send_header("Content-Type", kind + ("" if kind.startswith("audio") else "; charset=utf-8"))
         self.send_header("Content-Length", str(len(raw)))
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
@@ -594,6 +644,18 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, {"url": phone(json.loads(self.rfile.read(min(int(self.headers.get("Content-Length", 0)), 200)))["on"] is True)})
             except Exception:
                 return self.send(500, {"error": "Talkback could not find your Wi-Fi. Connect this Mac to Wi-Fi and try again."})
+        if self.path == "/api/say":
+            try:
+                body = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length", 0)), 9000)))
+                who, text = body["who"], " ".join(body["text"].split())
+                if who not in VOICES or not 0 < len(text) <= 1500:
+                    raise ValueError
+            except (ValueError, KeyError, TypeError, AttributeError):
+                return self.send(400, {"error": "There is nothing to say."})
+            try:
+                return self.send(200, read_aloud(self.folder, who, text), "audio/wav")
+            except Exception:
+                return self.send(500, {"error": "The voice did not start."})
         if self.path == "/api/shop":
             try:
                 item = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length", 0)), 200)))["item"]
@@ -759,6 +821,13 @@ def main():
     server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     server.daemon_threads = True
     print(server.server_address[1], flush=True)
+    if can_speak(Handler.folder):  # warm up, so the first word is quick
+        def warm():
+            try:
+                read_aloud(Handler.folder, "", "Hello!")
+            except Exception:
+                pass
+        threading.Thread(target=warm, daemon=True).start()
     if "--with-parent" in args:  # stop when the app closes, even after a crash
         def watch():
             sys.stdin.read()
