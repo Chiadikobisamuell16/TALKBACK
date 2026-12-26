@@ -184,8 +184,6 @@ body.playing { padding-left: 0; } body.playing #scene { left: 0; opacity: 0; } b
 .dots { display: inline-flex; gap: 4px; } .dots i { width: 13px; height: 13px; border-radius: 50%; background: var(--rail); } .dots i.on { background: var(--right); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .mouth { transform-box: fill-box; transform-origin: center top; }
-  .talking :is(.talk, .guide, .side, .partner) .mouth, .talking .scene-cast figure:first-child .mouth { animation: chat .26s infinite alternate; } @keyframes chat { from { transform: scaleY(.5); } to { transform: scaleY(1.9); } }
   .talking .talk .buddy { animation: nod .5s infinite alternate; } @keyframes nod { to { transform: rotate(3deg) translateY(-3px); } }
   .party .face { animation: hop .6s infinite; } .party .face:nth-child(2n) { animation-delay: .2s; } .party .face:nth-child(3n) { animation-delay: .35s; }
   .badge { animation: pop .7s cubic-bezier(.2, 1.6, .4, 1); } @keyframes pop { from { transform: scale(.6) rotate(-25deg); opacity: 0; } }
@@ -1055,6 +1053,7 @@ const TASKS = {
   C2: ["Is it ever right to break the law?", "Argue against an opinion that you actually hold.", "How should a city remember an unfair past?", "Write the opening of a novel set in Aldmouth."]
 };
 function writePage(task) {
+  hush();
   stay = true;
   const lv = level || course[current()].level, own = el("input", { type: "text", maxLength: 280, placeholder: "Or write your own topic…" });
   own.setAttribute("aria-label", "Your own topic");
@@ -1295,6 +1294,7 @@ function confetti() {
 }
 const GIFTS = { 1: "glasses", 2: "a bow tie", 4: "headphones", 7: "a party hat", 11: "a top hat", 18: "a crown" };
 async function chest(u) {
+  hush();
   try { info.play = await post("/api/lesson", { unit: u.id, number: 6, points: 20 }); }
   catch (e) { main.replaceChildren(el("p", { className: "error", role: "alert" }, e.message)); return; }
   const n = course.indexOf(u), next = course[n + 1], levelDone = !u.extra && (!next || next.extra || next.level !== u.level);
@@ -1387,7 +1387,7 @@ function leave() {
   Promise.all([early, saving]).then(load); // first save, then show the new points
 }
 function step() {
-  toyCard?.remove();
+  toyCard?.remove(); hush(); // the page before this one must not go on speaking
   if (!L.queue.length) return finish();
   L.who = L.save.cast ? [...L.save.cast, null][L.turn = ((L.turn ?? -1) + 1) % (L.save.cast.length + 1)] : null;
   const item = L.queue[0], button = el("button", { className: "big", type: "button", id: "go", disabled: true });
@@ -1445,6 +1445,7 @@ function step() {
   if (ex.say) speak(ex.say);
 }
 async function finish() {
+  hush();
   const jump = L.save.jump, passed = !jump || L.right >= L.asked * .8;
   const before = info.play, points = Math.min(40, 10 + L.right), all = L.right === L.asked && L.asked > 0;
   let play = null, error = "";
@@ -1520,7 +1521,7 @@ lookButton.onclick = () => setSettings({ look: document.documentElement.classLis
 nightNow.addEventListener("change", applySettings);
 applySettings();
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
-  page = b.dataset.page; stay = false; toyCard?.remove();
+  page = b.dataset.page; stay = false; toyCard?.remove(); hush();
   scrollTo(0, 0); load();
 });
 // Show changes made in the chat, but never interrupt a lesson.
