@@ -5,3 +5,4 @@ __pycache__/
 chapters.json
 data/voices/
 backup/
+web/site/
