@@ -1,0 +1,2183 @@
+{
+ "title": "The Low Bridge",
+ "units": [
+  {
+   "id": "course-01",
+   "level": "B1",
+   "title": "A new city",
+   "story": [
+    "Mara Linden arrived in Aldmouth with two bags and no umbrella. She [moved in|move in] on a Saturday, to a small flat above a bakery. It smelled of warm bread, and she could hear the sea.",
+    "She was [nervous|nervous] about her new job, so she went out to [explore|explore] the city. After ten minutes, she [got lost|get lost]. An old woman with a red coat laughed kindly. \"Everybody does that here,\" she said. \"You will soon [get used to|get used to] it.\"",
+    "That night, Mara called her brother. \"I [miss|miss] you already,\" she said. \"But I think I like this place.\""
+   ],
+   "words": [
+    {
+     "word": "move in",
+     "say": "moov IN",
+     "meaning": "to start living in a new home",
+     "example": "We can move in on the first of May.",
+     "wrong": [
+      "turn off",
+      "pay back",
+      "get dressed"
+     ]
+    },
+    {
+     "word": "nervous",
+     "say": "NER-vus",
+     "meaning": "worried about something that will happen",
+     "example": "I always feel nervous before an interview.",
+     "wrong": [
+      "wooden",
+      "empty",
+      "cheap"
+     ]
+    },
+    {
+     "word": "explore",
+     "say": "ik-SPLOR",
+     "meaning": "to go around a new place to learn about it",
+     "example": "On Sunday we want to explore the old town.",
+     "wrong": [
+      "cook",
+      "repair",
+      "shout"
+     ]
+    },
+    {
+     "word": "get lost",
+     "say": "get LOST",
+     "meaning": "to not know where you are",
+     "example": "Take a map, or you will get lost.",
+     "wrong": [
+      "get married",
+      "get dressed",
+      "get rich"
+     ]
+    },
+    {
+     "word": "get used to",
+     "say": "get YOOST too",
+     "meaning": "to slowly find something normal and easy",
+     "example": "You will get used to the cold weather.",
+     "wrong": [
+      "look forward",
+      "pay for",
+      "laugh at"
+     ]
+    },
+    {
+     "word": "miss",
+     "say": "MISS",
+     "meaning": "to feel sad because someone is not with you",
+     "example": "I miss my family when I travel.",
+     "wrong": [
+      "forget",
+      "visit",
+      "choose"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Where does Mara live?",
+     "right": "Above a bakery",
+     "wrong": [
+      "Next to a school",
+      "On a boat"
+     ]
+    },
+    {
+     "ask": "Why did the old woman laugh?",
+     "right": "New people often lose their way there",
+     "wrong": [
+      "Mara had no umbrella",
+      "She knew Mara's brother"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "I am used to getting up early.",
+     "wrong": "I am used to get up early.",
+     "why": "After \"be used to\", use the -ing form."
+    },
+    {
+     "right": "She arrived in the city.",
+     "wrong": "She arrived to the city.",
+     "why": "We arrive \"in\" a city and \"at\" a building."
+    }
+   ],
+   "choice": {
+    "ask": "It is Mara's first evening. What should she do?",
+    "options": [
+     [
+      "Buy bread downstairs",
+      "The baker gives her a free cake. \"Welcome!\" he says."
+     ],
+     [
+      "Walk to the sea",
+      "The sky is orange, and a small boat waves its light at her."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "course-02",
+   "level": "B1",
+   "title": "First day",
+   "story": [
+    "The Harbour Post was a tiny newspaper. Its editor, Paul, [introduced|introduce] Mara to everyone in less than a minute. There were only eight people.",
+    "\"Sam is [in charge of|in charge of] sport,\" Paul said. \"Your other [colleagues|colleague] do everything else.\" Mara wanted to help, so she made coffee for them all. She used salt instead of sugar.",
+    "She [apologised|apologise] three times, but Sam was still laughing at lunch. \"Good,\" said Paul. \"Now you have some [experience|experience].\" Then the printer stopped. They had [run out of|run out of] paper, and it was only two o'clock."
+   ],
+   "words": [
+    {
+     "word": "introduce",
+     "say": "in-truh-DYOOSS",
+     "meaning": "to tell people each other's names when they meet",
+     "example": "Let me introduce you to my sister.",
+     "wrong": [
+      "invent",
+      "include",
+      "return"
+     ]
+    },
+    {
+     "word": "in charge of",
+     "say": "in CHARJ uv",
+     "meaning": "responsible for something or someone",
+     "example": "Who is in charge of this project?",
+     "wrong": [
+      "afraid of",
+      "tired of",
+      "full of"
+     ]
+    },
+    {
+     "word": "colleague",
+     "say": "KOL-eeg",
+     "meaning": "a person you work with",
+     "example": "My colleague helped me with the report.",
+     "wrong": [
+      "cousin",
+      "customer",
+      "dentist"
+     ]
+    },
+    {
+     "word": "apologise",
+     "say": "uh-POL-uh-jyz",
+     "meaning": "to say sorry",
+     "example": "I want to apologise for being late.",
+     "wrong": [
+      "celebrate",
+      "practise",
+      "organise"
+     ]
+    },
+    {
+     "word": "experience",
+     "say": "ik-SPEER-ee-uns",
+     "meaning": "what you learn from doing things",
+     "example": "She has a lot of experience with children.",
+     "wrong": [
+      "furniture",
+      "luggage",
+      "medicine"
+     ]
+    },
+    {
+     "word": "run out of",
+     "say": "run OUT uv",
+     "meaning": "to use all of something, so there is none left",
+     "example": "We often run out of milk at the weekend.",
+     "wrong": [
+      "get out of",
+      "take care of",
+      "make fun of"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "What was wrong with the coffee?",
+     "right": "It had salt in it",
+     "wrong": [
+      "It was cold",
+      "There was not enough"
+     ]
+    },
+    {
+     "ask": "Why did the work stop at two?",
+     "right": "There was no more paper",
+     "wrong": [
+      "Everyone went to lunch",
+      "Sam was ill"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "I have worked here since May.",
+     "wrong": "I work here since May.",
+     "why": "Use \"have worked\" for something that started in the past and continues now."
+    },
+    {
+     "right": "He explained the problem to me.",
+     "wrong": "He explained me the problem.",
+     "why": "We explain something \"to\" someone."
+    }
+   ],
+   "choice": {
+    "ask": "How can Mara make a better start tomorrow?",
+    "options": [
+     [
+      "Bring cakes for everyone",
+      "Sam takes two. Now you are friends."
+     ],
+     [
+      "Arrive early",
+      "Paul is already there. He looks surprised, and a little pleased."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "course-03",
+   "level": "B1",
+   "title": "The wrong bus",
+   "story": [
+    "On Thursday, Mara took the bus to the beach. The [journey|journey] should take ten minutes. After forty, she was still far from the sea.",
+    "There was a long [delay|delay], but nobody seemed to [complain|complain]. \"Why don't we take the short road, under the bridge?\" she asked. The other [passengers|passenger] looked at each other. \"The bridge is too low,\" a boy said. \"Buses can't pass.\"",
+    "Mara [noticed|notice] that most people got off before the beach. A man with a van stopped next to her. \"It's going to rain,\" he said. \"Shall I [give you a lift|give someone a lift]?\""
+   ],
+   "words": [
+    {
+     "word": "journey",
+     "say": "JER-nee",
+     "meaning": "the act of travelling from one place to another",
+     "example": "The journey to work takes an hour.",
+     "wrong": [
+      "receipt",
+      "kitchen",
+      "holiday"
+     ]
+    },
+    {
+     "word": "delay",
+     "say": "di-LAY",
+     "meaning": "a time when you must wait longer than you expected",
+     "example": "There was a delay because of the snow.",
+     "wrong": [
+      "ticket",
+      "seat",
+      "map"
+     ]
+    },
+    {
+     "word": "complain",
+     "say": "kum-PLAYN",
+     "meaning": "to say that you are not happy about something",
+     "example": "Some guests complain about the noise.",
+     "wrong": [
+      "explain",
+      "agree",
+      "whisper"
+     ]
+    },
+    {
+     "word": "passenger",
+     "say": "PASS-in-jer",
+     "meaning": "a person who travels in a bus, train or plane but does not drive it",
+     "example": "Every passenger must show a ticket.",
+     "wrong": [
+      "driver",
+      "waiter",
+      "neighbour"
+     ]
+    },
+    {
+     "word": "notice",
+     "say": "NOH-tiss",
+     "meaning": "to see something and be aware of it",
+     "example": "Did you notice his new haircut?",
+     "wrong": [
+      "repeat",
+      "borrow",
+      "close"
+     ]
+    },
+    {
+     "word": "give someone a lift",
+     "say": "giv sum-wun uh LIFT",
+     "meaning": "to take someone somewhere in your car",
+     "example": "I can give someone a lift to the station.",
+     "wrong": [
+      "give someone a hand",
+      "tell someone a story",
+      "do someone a favour"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Why can't buses use the short road?",
+     "right": "The bridge is too low",
+     "wrong": [
+      "The road is closed",
+      "The driver doesn't know it"
+     ]
+    },
+    {
+     "ask": "What was strange about the passengers?",
+     "right": "Most of them left before the beach",
+     "wrong": [
+      "They were all children",
+      "They were angry with Mara"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "How long does it take to get there?",
+     "wrong": "How long time does it take to get there?",
+     "why": "Say \"how long\", without \"time\"."
+    },
+    {
+     "right": "There were too many people on the bus.",
+     "wrong": "There were too much people on the bus.",
+     "why": "Use \"many\" with things or people that you can count."
+    }
+   ],
+   "choice": {
+    "ask": "The man offers to drive you home. What do you say?",
+    "options": [
+     [
+      "\"Thanks, but I'll walk.\"",
+      "You get very wet, but you see the bridge up close. It really is low."
+     ],
+     [
+      "\"Do you know that bridge?\"",
+      "\"Everybody in the harbour knows it,\" he says, and he stops smiling."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "course-04",
+   "level": "B1",
+   "title": "Dinner next door",
+   "story": [
+    "The woman with the red coat was called Rosa, and she lived next door. One evening she [invited|invite] Mara to dinner. The soup was wonderful, and they [got on well|get on well] from the first minute.",
+    "\"I [grew up|grow up] in the harbour,\" said Rosa. \"We had nothing, but we were [proud|proud] of our street.\" She showed Mara a photo of children in front of a boat.",
+    "One child had a serious face and a pencil in his hand. \"He [reminds|remind] me of my grandson,\" Rosa said. \"That's Tomas. He wanted to build a bridge. This photo used to [belong|belong] to him.\""
+   ],
+   "words": [
+    {
+     "word": "invite",
+     "say": "in-VYT",
+     "meaning": "to ask someone to come to your home or an event",
+     "example": "Let's invite Anna to the party.",
+     "wrong": [
+      "avoid",
+      "follow",
+      "answer"
+     ]
+    },
+    {
+     "word": "get on well",
+     "say": "get on WEL",
+     "meaning": "to be friendly with each other",
+     "example": "My sister and I get on well.",
+     "wrong": [
+      "get up late",
+      "go to sleep",
+      "give up smoking"
+     ]
+    },
+    {
+     "word": "grow up",
+     "say": "groh UP",
+     "meaning": "to change from a child into an adult",
+     "example": "Children grow up so fast.",
+     "wrong": [
+      "wake up",
+      "hang up",
+      "wash up"
+     ]
+    },
+    {
+     "word": "proud",
+     "say": "PROWD",
+     "meaning": "very pleased about something you or your family did",
+     "example": "Her parents are proud of her.",
+     "wrong": [
+      "jealous",
+      "afraid",
+      "bored"
+     ]
+    },
+    {
+     "word": "remind",
+     "say": "ri-MYND",
+     "meaning": "to make someone remember or think of something",
+     "example": "Please remind me to call the bank.",
+     "wrong": [
+      "remove",
+      "reply",
+      "refuse"
+     ]
+    },
+    {
+     "word": "belong",
+     "say": "bi-LONG",
+     "meaning": "to be someone's property",
+     "example": "Does this jacket belong to you?",
+     "wrong": [
+      "listen",
+      "talk",
+      "happen"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Where did Rosa live as a child?",
+     "right": "In the harbour",
+     "wrong": [
+      "In another country",
+      "Above the bakery"
+     ]
+    },
+    {
+     "ask": "What did the boy in the photo want to do?",
+     "right": "Build a bridge",
+     "wrong": [
+      "Buy a boat",
+      "Become a cook"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "I used to live near the sea.",
+     "wrong": "I use to live near the sea.",
+     "why": "For past habits, write \"used to\" with a \"d\"."
+    },
+    {
+     "right": "She made me laugh.",
+     "wrong": "She made me to laugh.",
+     "why": "After \"make someone\", use the verb without \"to\"."
+    }
+   ],
+   "choice": {
+    "ask": "What do you ask Rosa?",
+    "options": [
+     [
+      "\"Where is Tomas now?\"",
+      "\"Near the water,\" she says. \"But he doesn't open the door to many people.\""
+     ],
+     [
+      "\"Can I have the recipe?\"",
+      "\"Never!\" she laughs. Then she writes it down for you."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "course-05",
+   "level": "B1",
+   "title": "So near, so far",
+   "story": [
+    "From Rosa's window, the beach looked [nearby|nearby]. But without a car, it took almost an hour. \"I went there twice last year,\" said Rosa.",
+    "Mara checked the prices. A taxi cost eighteen euros, and few families in the harbour could [afford|afford] that. The city didn't [allow|allow] bikes on the big road. Slowly, she [realised|realise] something. The harbour was only two kilometres from the beach, but for the people there it was another world.",
+    "\"It seems so [unfair|unfair],\" she said. \"There must be a [reason|reason] for it.\" Rosa put down her cup. \"Oh, there is,\" she said. \"But nobody writes about it.\""
+   ],
+   "words": [
+    {
+     "word": "nearby",
+     "say": "neer-BY",
+     "meaning": "not far away",
+     "example": "Is there a chemist nearby?",
+     "wrong": [
+      "upstairs",
+      "abroad",
+      "forever"
+     ]
+    },
+    {
+     "word": "afford",
+     "say": "uh-FORD",
+     "meaning": "to have enough money for something",
+     "example": "We can't afford a new car this year.",
+     "wrong": [
+      "cost",
+      "earn",
+      "sell"
+     ]
+    },
+    {
+     "word": "allow",
+     "say": "uh-LAU",
+     "meaning": "to let someone do something",
+     "example": "They don't allow dogs in the restaurant.",
+     "wrong": [
+      "throw",
+      "hurry",
+      "lend"
+     ]
+    },
+    {
+     "word": "realise",
+     "say": "REE-uh-lyz",
+     "meaning": "to suddenly understand something",
+     "example": "I didn't realise that you were waiting.",
+     "wrong": [
+      "recognise",
+      "prepare",
+      "promise"
+     ]
+    },
+    {
+     "word": "unfair",
+     "say": "un-FAIR",
+     "meaning": "not equal or right for everyone",
+     "example": "It is unfair to pay him less.",
+     "wrong": [
+      "unlucky",
+      "untidy",
+      "unhealthy"
+     ]
+    },
+    {
+     "word": "reason",
+     "say": "REE-zun",
+     "meaning": "why something happens or why someone does it",
+     "example": "What was the reason for the delay?",
+     "wrong": [
+      "season",
+      "result",
+      "rule"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Why did harbour families rarely take a taxi?",
+     "right": "It was too expensive",
+     "wrong": [
+      "There were no taxis",
+      "They didn't like the beach"
+     ]
+    },
+    {
+     "ask": "What does Rosa think?",
+     "right": "There is a story that nobody tells",
+     "wrong": [
+      "The beach is boring",
+      "Mara should buy a car"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "I can't afford to buy it.",
+     "wrong": "I can't afford buying it.",
+     "why": "After \"afford\", use \"to\" and the verb."
+    },
+    {
+     "right": "He asked me where I lived.",
+     "wrong": "He asked me where did I live.",
+     "why": "In reported questions, put the subject before the verb."
+    }
+   ],
+   "choice": {
+    "ask": "What will you do about it?",
+    "options": [
+     [
+      "Tell Paul about the beach",
+      "\"Write it,\" he says. \"Not too long. And check every number.\""
+     ],
+     [
+      "Talk to more families first",
+      "By Friday, your notebook is full, and three children know your name."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "course-06",
+   "level": "B1",
+   "title": "Her first article",
+   "story": [
+    "Paul gave Mara one page. \"It's a good [opportunity|opportunity],\" he said, \"so make it simple and true.\" She wrote about the bus, the bridge and Rosa's photo.",
+    "She had to [deal with|deal with] many small problems. Two people didn't want their names in the paper, and the first text was too long. But Sam [encouraged|encourage] her, and he helped her to [improve|improve] the beginning.",
+    "They [published|publish] it on a Friday. On Monday there were sixty letters on her desk. A school asked its students to [take part in|take part in] a walk to the beach. \"Not bad,\" said Paul. For him, that was a lot."
+   ],
+   "words": [
+    {
+     "word": "opportunity",
+     "say": "op-er-TYOO-ni-tee",
+     "meaning": "a chance to do something good",
+     "example": "This job is a great opportunity for me.",
+     "wrong": [
+      "difficulty",
+      "university",
+      "emergency"
+     ]
+    },
+    {
+     "word": "deal with",
+     "say": "DEEL with",
+     "meaning": "to do what is necessary to solve a problem",
+     "example": "I will deal with the problem tomorrow.",
+     "wrong": [
+      "agree with",
+      "play with",
+      "stay with"
+     ]
+    },
+    {
+     "word": "encourage",
+     "say": "in-KUR-ij",
+     "meaning": "to give someone hope or support",
+     "example": "Good teachers encourage their students.",
+     "wrong": [
+      "disturb",
+      "punish",
+      "ignore"
+     ]
+    },
+    {
+     "word": "improve",
+     "say": "im-PROOV",
+     "meaning": "to make something better",
+     "example": "Reading aloud can improve your English.",
+     "wrong": [
+      "damage",
+      "remove",
+      "reduce"
+     ]
+    },
+    {
+     "word": "publish",
+     "say": "PUB-lish",
+     "meaning": "to print a book or article so people can read it",
+     "example": "They will publish her first book in May.",
+     "wrong": [
+      "polish",
+      "finish",
+      "punish"
+     ]
+    },
+    {
+     "word": "take part in",
+     "say": "tayk PART in",
+     "meaning": "to join an activity with other people",
+     "example": "Would you like to take part in the race?",
+     "wrong": [
+      "take care of",
+      "take off",
+      "take after"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "How did Sam help?",
+     "right": "He supported her and made the beginning better",
+     "wrong": [
+      "He wrote the whole article",
+      "He took the photos"
+     ]
+    },
+    {
+     "ask": "How did people react to the article?",
+     "right": "They sent many letters",
+     "wrong": [
+      "Nobody read it",
+      "They stopped buying the paper"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "I'm interested in learning more.",
+     "wrong": "I'm interested to learn more things about.",
+     "why": "We are \"interested in\" something, or in doing something."
+    },
+    {
+     "right": "If it rains, we will stay at home.",
+     "wrong": "If it will rain, we will stay at home.",
+     "why": "After \"if\", use the present for the future."
+    }
+   ],
+   "choice": {
+    "ask": "Sixty letters! What do you do?",
+    "options": [
+     [
+      "Answer all of them",
+      "It takes three evenings. One reader writes back: \"Ask about the drawing.\""
+     ],
+     [
+      "Read them to Rosa",
+      "She cries a little, then she makes soup."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "course-07",
+   "level": "B2",
+   "title": "The envelope",
+   "story": [
+    "After six months in Aldmouth, Mara was used to surprises, but not to this one. One wet Monday, she [came across|come across] a brown envelope under her keyboard. It was [anonymous|anonymous]: no name, no stamp, nothing.",
+    "Inside was an old drawing of the city's harbour bridge. Someone had written on it in red: \"Ask why it was never built this way.\" It was a strange [hint|hint], but Mara could not stop looking at it.",
+    "Her editor, Paul, was [reluctant|reluctant] to give her time for it. \"You have a [deadline|deadline] tonight,\" he said, \"and I have already [turned down|turn down] three mystery stories this month.\" Mara nodded, finished her article early, and put the drawing in her bag."
+   ],
+   "words": [
+    {
+     "word": "come across",
+     "say": "come uh-KROSS",
+     "meaning": "to find something by chance",
+     "example": "I often come across old photos at home.",
+     "wrong": [
+      "give up",
+      "run out",
+      "look after"
+     ]
+    },
+    {
+     "word": "anonymous",
+     "say": "uh-NON-i-mus",
+     "meaning": "with no name given",
+     "example": "The paper received an anonymous letter.",
+     "wrong": [
+      "generous",
+      "enormous",
+      "punctual"
+     ]
+    },
+    {
+     "word": "hint",
+     "say": "HINT",
+     "meaning": "a small clue that helps you guess",
+     "example": "She gave me a hint about the surprise.",
+     "wrong": [
+      "habit",
+      "noise",
+      "bill"
+     ]
+    },
+    {
+     "word": "reluctant",
+     "say": "ri-LUK-tunt",
+     "meaning": "not wanting to do something, so doing it slowly",
+     "example": "He was reluctant to talk about his job.",
+     "wrong": [
+      "delicious",
+      "available",
+      "crowded"
+     ]
+    },
+    {
+     "word": "deadline",
+     "say": "DED-lyn",
+     "meaning": "the latest time when work must be finished",
+     "example": "The deadline for this report is Friday.",
+     "wrong": [
+      "headline",
+      "hallway",
+      "weather"
+     ]
+    },
+    {
+     "word": "turn down",
+     "say": "turn DOWN",
+     "meaning": "to say no to an offer or request",
+     "example": "Why did you turn down such a good job?",
+     "wrong": [
+      "grow up",
+      "wake up",
+      "get along"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "What was in the envelope?",
+     "right": "An old drawing of a bridge",
+     "wrong": [
+      "A letter with a name on it",
+      "A photo of the editor"
+     ]
+    },
+    {
+     "ask": "Why didn't Paul want the story at first?",
+     "right": "Mara had other work, and he had refused similar stories",
+     "wrong": [
+      "He had sent the envelope himself",
+      "He thought the bridge was beautiful"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "I look forward to meeting you.",
+     "wrong": "I look forward to meet you.",
+     "why": "After \"look forward to\", use the -ing form."
+    },
+    {
+     "right": "She suggested that we wait.",
+     "wrong": "She suggested us to wait.",
+     "why": "We \"suggest that someone does something\", not \"suggest someone to do\"."
+    }
+   ],
+   "choice": {
+    "ask": "What should Mara do with the drawing?",
+    "options": [
+     [
+      "Show it to an engineer",
+      "Good thinking. Mara knows nothing about bridges, so she needs an expert."
+     ],
+     [
+      "Post it online",
+      "That is quick, but the person who sent it may become afraid."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "course-08",
+   "level": "B2",
+   "title": "The old engineer",
+   "story": [
+    "The name in the corner of the drawing was Tomas Reyl. He was eighty, and he lived alone near the water. At first he was [cautious|cautious] and kept the door half closed. Then he saw the drawing, and his face changed.",
+    "\"I designed that bridge,\" he said. \"High enough for buses. The council built a lower one, and it was not to save money.\" He [pointed out|point out] a small line of numbers that everyone had [overlooked|overlook]: the cheaper bridge had cost more.",
+    "Mara wanted to believe him. His surprise seemed [genuine|genuine], but a good story needs more than a kind old man. \"Can anyone [back up|back up] what you say?\" she asked. Tomas looked at the window. \"One person could,\" he said. \"But I would have to [convince|convince] her first.\""
+   ],
+   "words": [
+    {
+     "word": "cautious",
+     "say": "KAW-shus",
+     "meaning": "careful to avoid danger or problems",
+     "example": "Be cautious when you share personal details.",
+     "wrong": [
+      "hungry",
+      "famous",
+      "wooden"
+     ]
+    },
+    {
+     "word": "point out",
+     "say": "point OUT",
+     "meaning": "to tell someone a fact they may not have noticed",
+     "example": "Let me point out one small problem.",
+     "wrong": [
+      "put on",
+      "sit down",
+      "fall asleep"
+     ]
+    },
+    {
+     "word": "overlook",
+     "say": "oh-ver-LOOK",
+     "meaning": "to fail to notice something",
+     "example": "It is easy to overlook a small mistake.",
+     "wrong": [
+      "celebrate",
+      "borrow",
+      "swallow"
+     ]
+    },
+    {
+     "word": "genuine",
+     "say": "JEN-yoo-in",
+     "meaning": "real and honest",
+     "example": "Her smile was warm and genuine.",
+     "wrong": [
+      "broken",
+      "empty",
+      "distant"
+     ]
+    },
+    {
+     "word": "back up",
+     "say": "bak UP",
+     "meaning": "to support what someone says with facts",
+     "example": "Can you back up that claim with numbers?",
+     "wrong": [
+      "set off",
+      "throw away",
+      "move in"
+     ]
+    },
+    {
+     "word": "convince",
+     "say": "kun-VINSS",
+     "meaning": "to make someone believe something is true",
+     "example": "It was hard to convince my brother.",
+     "wrong": [
+      "invent",
+      "repair",
+      "collect"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "What was strange about the lower bridge?",
+     "right": "It cost more than the higher one",
+     "wrong": [
+      "It was built by Tomas",
+      "It was high enough for buses"
+     ]
+    },
+    {
+     "ask": "Why did Mara not write the story at once?",
+     "right": "She needed someone else to support it",
+     "wrong": [
+      "Tomas asked for money",
+      "She lost the drawing"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "I've known him for ten years.",
+     "wrong": "I know him for ten years.",
+     "why": "Use \"have known\" for something that started in the past and is still true."
+    },
+    {
+     "right": "He told me that he was tired.",
+     "wrong": "He said me that he was tired.",
+     "why": "We \"tell someone\" something, but we \"say\" something."
+    }
+   ],
+   "choice": {
+    "ask": "How should Mara treat Tomas?",
+    "options": [
+     [
+      "Be patient and visit him again",
+      "He begins to trust you, and he makes tea next time."
+     ],
+     [
+      "Ask for the name now",
+      "He goes quiet. You may have to wait longer for his help."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "course-09",
+   "level": "B2",
+   "title": "A bright promise",
+   "story": [
+    "That Thursday, the mayor, Clara Voss, invited every reporter to the city hall. Behind her, a huge screen showed one word: HALO. It was an [ambitious|ambitious] plan. Thousands of sensors would watch the streets, and a computer would decide where to send help when the sea rose.",
+    "Voss was a [persuasive|persuasive] speaker, and people clapped before she had finished. But when Mara [brought up|bring up] the old harbour, the answer was strangely [vague|vague]. \"Every street matters,\" said the mayor, smiling.",
+    "\"What are the [consequences|consequence] if the computer is wrong?\" Mara asked. The room became quiet. A man beside the mayor moved to [reassure|reassure] everyone that it had been tested. He did not say by whom."
+   ],
+   "words": [
+    {
+     "word": "ambitious",
+     "say": "am-BISH-us",
+     "meaning": "needing a lot of effort and hope to succeed",
+     "example": "They have an ambitious plan for the city.",
+     "wrong": [
+      "sleepy",
+      "narrow",
+      "polite"
+     ]
+    },
+    {
+     "word": "persuasive",
+     "say": "per-SWAY-siv",
+     "meaning": "good at making people agree",
+     "example": "His argument was short but persuasive.",
+     "wrong": [
+      "thirsty",
+      "frozen",
+      "distant"
+     ]
+    },
+    {
+     "word": "bring up",
+     "say": "bring UP",
+     "meaning": "to start talking about a subject",
+     "example": "I didn't want to bring up money.",
+     "wrong": [
+      "drive off",
+      "lie down",
+      "fall over"
+     ]
+    },
+    {
+     "word": "vague",
+     "say": "VAYG",
+     "meaning": "not clear or exact",
+     "example": "She gave me a vague answer.",
+     "wrong": [
+      "loyal",
+      "sharp",
+      "spicy"
+     ]
+    },
+    {
+     "word": "consequence",
+     "say": "KON-si-kwuns",
+     "meaning": "a result of something that happened",
+     "example": "Losing his job was a consequence of that lie.",
+     "wrong": [
+      "ingredient",
+      "audience",
+      "neighbour"
+     ]
+    },
+    {
+     "word": "reassure",
+     "say": "ree-uh-SHOOR",
+     "meaning": "to say something that makes a person less worried",
+     "example": "The doctor tried to reassure the family.",
+     "wrong": [
+      "decorate",
+      "export",
+      "delay"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "What will HALO do?",
+     "right": "Decide where to send help when the sea rises",
+     "wrong": [
+      "Build a new city hall",
+      "Choose the next mayor"
+     ]
+    },
+    {
+     "ask": "What did Mara notice about the mayor's answer?",
+     "right": "It was not clear",
+     "wrong": [
+      "It was angry",
+      "It was very long"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "If I were you, I would ask again.",
+     "wrong": "If I would be you, I would ask again.",
+     "why": "In imaginary situations, use \"If I were\", not \"If I would be\"."
+    },
+    {
+     "right": "The news is surprising.",
+     "wrong": "The news are surprising.",
+     "why": "\"News\" looks plural, but it takes a singular verb."
+    }
+   ],
+   "choice": {
+    "ask": "What should Mara do next?",
+    "options": [
+     [
+      "Ask who tested HALO",
+      "The press office promises an answer. It never comes, and that tells you something."
+     ],
+     [
+      "Talk to the man beside the mayor",
+      "His name is Viktor Hale. He says little, but he gives you his card."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "course-10",
+   "level": "B2",
+   "title": "The night of the storm",
+   "story": [
+    "The storm came earlier than anyone expected. By midnight, the wealthy streets on the hill had pumps, lights and boats. In the old harbour, families [coped with|cope with] the water alone, carrying children up dark stairs.",
+    "The damage was [devastating|devastating]. \"They [neglected|neglect] us,\" an old woman told Mara. \"We called nine times.\" In the morning, Mara checked the emergency calls [thoroughly|thoroughly], one by one. The calls had arrived. HALO had simply decided that they were not a [priority|priority].",
+    "Now she had [evidence|evidence], not only a drawing. On the last page, somebody had added a note by hand: \"It did what it was told to do.\""
+   ],
+   "words": [
+    {
+     "word": "cope with",
+     "say": "KOHP with",
+     "meaning": "to deal with a difficult situation",
+     "example": "How do you cope with stress at work?",
+     "wrong": [
+      "belong to",
+      "consist of",
+      "depend on"
+     ]
+    },
+    {
+     "word": "devastating",
+     "say": "DEV-uh-stay-ting",
+     "meaning": "causing great damage or sadness",
+     "example": "The fire was devastating for the village.",
+     "wrong": [
+      "convenient",
+      "fashionable",
+      "sensible"
+     ]
+    },
+    {
+     "word": "neglect",
+     "say": "ni-GLEKT",
+     "meaning": "to not give enough care to someone or something",
+     "example": "Don't neglect your health when you are busy.",
+     "wrong": [
+      "recommend",
+      "admire",
+      "protect"
+     ]
+    },
+    {
+     "word": "thoroughly",
+     "say": "THUR-uh-lee",
+     "meaning": "carefully and completely",
+     "example": "Please read the contract thoroughly.",
+     "wrong": [
+      "loudly",
+      "rarely",
+      "accidentally"
+     ]
+    },
+    {
+     "word": "priority",
+     "say": "pry-OR-i-tee",
+     "meaning": "the thing that is most important to do first",
+     "example": "Sleep is my priority this week.",
+     "wrong": [
+      "property",
+      "purpose",
+      "prize"
+     ]
+    },
+    {
+     "word": "evidence",
+     "say": "EV-i-duns",
+     "meaning": "facts that show something is true",
+     "example": "The police found no evidence of a crime.",
+     "wrong": [
+      "advice",
+      "luck",
+      "furniture"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Which part of the city received help first?",
+     "right": "The wealthy streets on the hill",
+     "wrong": [
+      "The old harbour",
+      "The city hall"
+     ]
+    },
+    {
+     "ask": "Why did the harbour get no help?",
+     "right": "HALO decided it was less important",
+     "wrong": [
+      "Nobody called",
+      "The phones were broken"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "By the time help arrived, the water had gone down.",
+     "wrong": "By the time help arrived, the water has gone down.",
+     "why": "Use \"had\" + past participle for the earlier of two past events."
+    },
+    {
+     "right": "There was a lot of information.",
+     "wrong": "There were a lot of informations.",
+     "why": "\"Information\" has no plural form."
+    }
+   ],
+   "choice": {
+    "ask": "Who should Mara call first?",
+    "options": [
+     [
+      "The families in the harbour",
+      "Twelve people agree to tell their stories. The article now has a heart."
+     ],
+     [
+      "A computer expert",
+      "You find Ines, a data analyst. She sounds worried before you finish your question."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "course-11",
+   "level": "C1",
+   "title": "What the machine learned",
+   "story": [
+    "Ines Duarte spread the pages across a café table. \"Nothing is broken,\" she said. \"That is the frightening part. The [flaw|flaw] is not in the code. It is [inherent|inherent] in the question they asked.\"",
+    "HALO ranked streets by the money a flood would cost. Expensive houses meant expensive damage, so rich streets always came first. It looked neutral, but the [underlying|underlying] logic was brutal: the less you owned, the longer you waited.",
+    "\"Was the choice [arbitrary|arbitrary]?\" asked Mara. \"No,\" said Ines. \"Somebody chose it, and somebody was told not to [disclose|disclose] it. This system has never faced public [scrutiny|scrutiny].\" She pushed the pages back quickly, as if they were hot."
+   ],
+   "words": [
+    {
+     "word": "flaw",
+     "say": "FLAW",
+     "meaning": "a weakness that makes something less good",
+     "example": "There is a serious flaw in your argument.",
+     "wrong": [
+      "harvest",
+      "bargain",
+      "rhythm"
+     ]
+    },
+    {
+     "word": "inherent",
+     "say": "in-HEER-unt",
+     "meaning": "existing as a natural part of something",
+     "example": "Risk is inherent in every new business.",
+     "wrong": [
+      "overdue",
+      "edible",
+      "fluent"
+     ]
+    },
+    {
+     "word": "underlying",
+     "say": "un-der-LY-ing",
+     "meaning": "real and important, but not easy to see",
+     "example": "We must treat the underlying cause of the pain.",
+     "wrong": [
+      "refreshing",
+      "outgoing",
+      "amusing"
+     ]
+    },
+    {
+     "word": "arbitrary",
+     "say": "AR-bi-truh-ree",
+     "meaning": "decided without a clear reason or system",
+     "example": "The rule seemed completely arbitrary.",
+     "wrong": [
+      "grateful",
+      "transparent",
+      "muscular"
+     ]
+    },
+    {
+     "word": "disclose",
+     "say": "dis-KLOHZ",
+     "meaning": "to make secret information known",
+     "example": "The company refused to disclose its profits.",
+     "wrong": [
+      "dismantle",
+      "inhale",
+      "nourish"
+     ]
+    },
+    {
+     "word": "scrutiny",
+     "say": "SKROO-ti-nee",
+     "meaning": "very careful and critical examination",
+     "example": "His past came under intense scrutiny.",
+     "wrong": [
+      "hospitality",
+      "laziness",
+      "gravity"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Why did rich streets always come first?",
+     "right": "HALO measured the cost of the damage",
+     "wrong": [
+      "The code was broken",
+      "Rich people called more often"
+     ]
+    },
+    {
+     "ask": "What does Ines find frightening?",
+     "right": "The system works exactly as it was designed",
+     "wrong": [
+      "The system is too slow",
+      "Nobody understands the code"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "Not only was it unfair, but it was also secret.",
+     "wrong": "Not only it was unfair, but it was also secret.",
+     "why": "After \"Not only\" at the start, the verb comes before the subject."
+    },
+    {
+     "right": "The report raises several questions.",
+     "wrong": "The report rises several questions.",
+     "why": "\"Raise\" needs an object; \"rise\" does not."
+    }
+   ],
+   "choice": {
+    "ask": "Ines is nervous. What do you offer?",
+    "options": [
+     [
+      "Keep her name out of the article",
+      "She breathes out. \"Then I will explain everything,\" she says."
+     ],
+     [
+      "Ask her to speak publicly",
+      "She shakes her head. \"Not yet. I have a daughter and a contract.\""
+     ]
+    ]
+   }
+  },
+  {
+   "id": "course-12",
+   "level": "C1",
+   "title": "Friendly warnings",
+   "story": [
+    "The pressure arrived politely. A large company, the newspaper's biggest advertiser, invited Paul to lunch. Their message was [tactful|tactful], almost warm: a careless article could [jeopardise|jeopardise] a long friendship.",
+    "\"They have [leverage|leverage],\" Paul admitted that evening. \"They pay for a third of this building.\" Mara had prepared a [compelling|compelling] argument, but she did not need it. Paul was looking at a photograph of the flooded harbour.",
+    "\"My mother grew up on that street,\" he said. \"There will be a [backlash|backlash], and it will be ugly. But I would rather [stand my ground|stand your ground] now than explain my silence later.\""
+   ],
+   "words": [
+    {
+     "word": "tactful",
+     "say": "TAKT-ful",
+     "meaning": "careful not to upset people",
+     "example": "She found a tactful way to say no.",
+     "wrong": [
+      "clumsy",
+      "reckless",
+      "stubborn"
+     ]
+    },
+    {
+     "word": "jeopardise",
+     "say": "JEP-er-dyz",
+     "meaning": "to put something in danger of being lost",
+     "example": "One mistake could jeopardise the whole project.",
+     "wrong": [
+      "illustrate",
+      "summarise",
+      "commemorate"
+     ]
+    },
+    {
+     "word": "leverage",
+     "say": "LEE-vuh-rij",
+     "meaning": "power to influence what people do",
+     "example": "Having another job offer gives you leverage.",
+     "wrong": [
+      "nostalgia",
+      "shelter",
+      "homework"
+     ]
+    },
+    {
+     "word": "compelling",
+     "say": "kum-PEL-ing",
+     "meaning": "so strong or interesting that you believe it or want more",
+     "example": "She made a compelling case for change.",
+     "wrong": [
+      "tedious",
+      "trivial",
+      "outdated"
+     ]
+    },
+    {
+     "word": "backlash",
+     "say": "BAK-lash",
+     "meaning": "a strong negative public reaction",
+     "example": "The new tax caused a public backlash.",
+     "wrong": [
+      "milestone",
+      "shortcut",
+      "masterpiece"
+     ]
+    },
+    {
+     "word": "stand your ground",
+     "say": "stand yor GROWND",
+     "meaning": "to refuse to change your position under pressure",
+     "example": "Stay calm and stand your ground.",
+     "wrong": [
+      "lose your temper",
+      "miss the point",
+      "change the subject"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "How did the company put pressure on the paper?",
+     "right": "Politely, over lunch",
+     "wrong": [
+      "With a lawyer's letter",
+      "By closing the building"
+     ]
+    },
+    {
+     "ask": "Why did Paul decide to continue?",
+     "right": "He would regret staying silent",
+     "wrong": [
+      "He wanted more advertisers",
+      "Mara threatened to leave"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "I'd rather you didn't mention my name.",
+     "wrong": "I'd rather you don't mention my name.",
+     "why": "After \"I'd rather you\", use the past form."
+    },
+    {
+     "right": "Had I known, I would have called.",
+     "wrong": "Had I knew, I would have called.",
+     "why": "\"Had I known\" is a formal way to say \"If I had known\"."
+    }
+   ],
+   "choice": {
+    "ask": "How should Mara answer the company?",
+    "options": [
+     [
+      "Invite them to comment",
+      "They send two careful sentences. Even that is useful: they do not deny it."
+     ],
+     [
+      "Ignore them",
+      "You save time, but later they say that nobody asked them."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "course-13",
+   "level": "C1",
+   "title": "The man with the card",
+   "story": [
+    "Mara found the business card in an old coat: Viktor Hale, deputy mayor. When she rang, he suggested a [discreet|discreet] place, the back row of an empty cinema.",
+    "\"I sent you the drawing,\" he said. He had helped to build HALO, and he was deeply [ambivalent|ambivalent] about it: proud of the idea, ashamed of the result. He had no [incentive|incentive] to lie; the truth would probably end his career.",
+    "Still, Mara had to protect her [credibility|credibility]. \"I need a second source to [corroborate|corroborate] this,\" she said. Hale nodded slowly. \"Tomas knows who else was in the room. She has waited thirty years to [come forward|come forward].\""
+   ],
+   "words": [
+    {
+     "word": "discreet",
+     "say": "dis-KREET",
+     "meaning": "careful not to attract attention or share secrets",
+     "example": "Please be discreet about our meeting.",
+     "wrong": [
+      "talkative",
+      "radiant",
+      "spacious"
+     ]
+    },
+    {
+     "word": "ambivalent",
+     "say": "am-BIV-uh-lunt",
+     "meaning": "having mixed feelings about something",
+     "example": "I feel ambivalent about moving abroad.",
+     "wrong": [
+      "punctual",
+      "identical",
+      "fluent"
+     ]
+    },
+    {
+     "word": "incentive",
+     "say": "in-SEN-tiv",
+     "meaning": "something that encourages you to act",
+     "example": "Money is not the only incentive to work hard.",
+     "wrong": [
+      "obstacle",
+      "apology",
+      "souvenir"
+     ]
+    },
+    {
+     "word": "credibility",
+     "say": "kred-uh-BIL-i-tee",
+     "meaning": "the quality of being trusted and believed",
+     "example": "The error damaged the scientist's credibility.",
+     "wrong": [
+      "geography",
+      "appetite",
+      "humidity"
+     ]
+    },
+    {
+     "word": "corroborate",
+     "say": "kuh-ROB-uh-rayt",
+     "meaning": "to give facts that support a claim",
+     "example": "Two witnesses were able to corroborate her story.",
+     "wrong": [
+      "exaggerate",
+      "interrupt",
+      "postpone"
+     ]
+    },
+    {
+     "word": "come forward",
+     "say": "come FOR-werd",
+     "meaning": "to offer help or information, often about a crime",
+     "example": "Police asked witnesses to come forward.",
+     "wrong": [
+      "wear off",
+      "drop out",
+      "dress up"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Who sent the envelope?",
+     "right": "Viktor Hale",
+     "wrong": [
+      "Tomas Reyl",
+      "Ines Duarte"
+     ]
+    },
+    {
+     "ask": "Why does Mara believe that Hale may be honest?",
+     "right": "He has a lot to lose",
+     "wrong": [
+      "He offers her money",
+      "He never worked on HALO"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "It was Hale who sent the drawing.",
+     "wrong": "It was Hale which sent the drawing.",
+     "why": "Use \"who\" for a person when you give emphasis with \"It was\"."
+    },
+    {
+     "right": "She denied having seen the report.",
+     "wrong": "She denied to have seen the report.",
+     "why": "\"Deny\" is followed by an -ing form."
+    }
+   ],
+   "choice": {
+    "ask": "Can you trust Hale?",
+    "options": [
+     [
+      "Yes, but check every word",
+      "That is how good reporters work. Two of his dates are wrong, but his facts are right."
+     ],
+     [
+      "No, he helped to build it",
+      "Fair. But people who feel guilty often know the most."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "course-14",
+   "level": "C1",
+   "title": "Front page",
+   "story": [
+    "The story appeared on a Sunday: \"The Machine That Chose Who Waited.\" By noon, it had been read in forty countries. For a paper of nine people, this was [unprecedented|unprecedented].",
+    "The [outrage|outrage] was immediate. City hall tried to [downplay|downplay] it as \"a technical matter\" and promised to [mitigate|mitigate] any problems within a year. The families in the harbour did not want a technical matter. They wanted someone to be [accountable|accountable].",
+    "That night, Tomas telephoned. His voice was thin but happy. \"She read it,\" he said. \"My old colleague. She knows there will be [repercussions|repercussions], and she says she is ready.\""
+   ],
+   "words": [
+    {
+     "word": "unprecedented",
+     "say": "un-PRESS-i-den-tid",
+     "meaning": "never having happened before",
+     "example": "The city saw an unprecedented amount of rain.",
+     "wrong": [
+      "predictable",
+      "seasonal",
+      "second-hand"
+     ]
+    },
+    {
+     "word": "outrage",
+     "say": "OWT-rayj",
+     "meaning": "very strong public anger and shock",
+     "example": "The decision caused outrage across the country.",
+     "wrong": [
+      "courtesy",
+      "boredom",
+      "harmony"
+     ]
+    },
+    {
+     "word": "downplay",
+     "say": "down-PLAY",
+     "meaning": "to make something seem less important than it is",
+     "example": "Don't downplay your own success.",
+     "wrong": [
+      "memorise",
+      "purchase",
+      "unpack"
+     ]
+    },
+    {
+     "word": "mitigate",
+     "say": "MIT-i-gayt",
+     "meaning": "to make something bad less serious",
+     "example": "Trees can mitigate the heat in cities.",
+     "wrong": [
+      "imitate",
+      "congratulate",
+      "hesitate"
+     ]
+    },
+    {
+     "word": "accountable",
+     "say": "uh-KOWN-tuh-bul",
+     "meaning": "expected to explain and answer for your actions",
+     "example": "Leaders must be accountable to the public.",
+     "wrong": [
+      "portable",
+      "edible",
+      "comparable"
+     ]
+    },
+    {
+     "word": "repercussions",
+     "say": "ree-per-KUSH-unz",
+     "meaning": "the bad effects of an action, often much later",
+     "example": "His words had serious repercussions.",
+     "wrong": [
+      "decorations",
+      "instructions",
+      "rehearsals"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "How did city hall react at first?",
+     "right": "It made the problem sound small",
+     "wrong": [
+      "It apologised at once",
+      "It switched HALO off"
+     ]
+    },
+    {
+     "ask": "Who is ready to speak now?",
+     "right": "Tomas's old colleague",
+     "wrong": [
+      "The mayor",
+      "The company's director"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "No sooner had we published it than the phone rang.",
+     "wrong": "No sooner we had published it than the phone rang.",
+     "why": "After \"No sooner\" at the start, \"had\" comes before the subject."
+    },
+    {
+     "right": "The number of readers has doubled.",
+     "wrong": "The number of readers have doubled.",
+     "why": "\"The number of\" takes a singular verb."
+    }
+   ],
+   "choice": {
+    "ask": "What should the next article be about?",
+    "options": [
+     [
+      "The families",
+      "Letters arrive from cities you have never heard of: \"It happened here too.\""
+     ],
+     [
+      "The people who chose the rule",
+      "Doors close all over the city hall. You are getting near."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "course-15",
+   "level": "C2",
+   "title": "A quieter weapon",
+   "story": [
+    "Nobody sued the newspaper. What came instead was far more [insidious|insidious]. An article asked, with great concern, whether Mara was \"well\". Another wondered who was really paying her. It was all [innuendo|innuendo], and nothing that a lawyer could touch.",
+    "The aim was not to answer the story but to [discredit|discredit] the person who wrote it. A talk show host expressed sympathy so [disingenuous|disingenuous] that even his guests looked away.",
+    "Paul expected her to be hurt. She was, but in the office she appeared [unfazed|unfazed]. \"You don't [smear|smear] someone who is wrong,\" she said. \"You simply prove it.\""
+   ],
+   "words": [
+    {
+     "word": "insidious",
+     "say": "in-SID-ee-us",
+     "meaning": "causing harm slowly, without being noticed",
+     "example": "Prejudice can be insidious because it seems normal.",
+     "wrong": [
+      "festive",
+      "instantaneous",
+      "wholesome"
+     ]
+    },
+    {
+     "word": "innuendo",
+     "say": "in-yoo-EN-doh",
+     "meaning": "an indirect remark that suggests something bad",
+     "example": "The article was full of innuendo but no facts.",
+     "wrong": [
+      "gratitude",
+      "applause",
+      "stamina"
+     ]
+    },
+    {
+     "word": "discredit",
+     "say": "dis-KRED-it",
+     "meaning": "to make people stop trusting someone or something",
+     "example": "They tried to discredit the witness.",
+     "wrong": [
+      "rejuvenate",
+      "accompany",
+      "applaud"
+     ]
+    },
+    {
+     "word": "disingenuous",
+     "say": "dis-in-JEN-yoo-us",
+     "meaning": "pretending to be honest or to know less than you do",
+     "example": "It is disingenuous to say you never knew.",
+     "wrong": [
+      "hospitable",
+      "nutritious",
+      "infectious"
+     ]
+    },
+    {
+     "word": "unfazed",
+     "say": "un-FAYZD",
+     "meaning": "not surprised or worried by something difficult",
+     "example": "She was unfazed by the angry questions.",
+     "wrong": [
+      "exhausted",
+      "devoured",
+      "overjoyed"
+     ]
+    },
+    {
+     "word": "smear",
+     "say": "SMEER",
+     "meaning": "to damage someone's name with false stories",
+     "example": "They used fake photos to smear her.",
+     "wrong": [
+      "soothe",
+      "enrol",
+      "nurture"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "What makes the attacks hard to fight?",
+     "right": "They suggest things without stating them",
+     "wrong": [
+      "They come from a judge",
+      "They are completely true"
+     ]
+    },
+    {
+     "ask": "What does Mara mean at the end?",
+     "right": "Her critics attack her because they cannot prove her wrong",
+     "wrong": [
+      "She made a mistake",
+      "She wants to become a lawyer"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "Little did they know that she had kept copies.",
+     "wrong": "Little they knew that she had kept copies.",
+     "why": "After \"Little\" at the start, use \"did\" before the subject."
+    },
+    {
+     "right": "Were it not for Paul, I would have resigned.",
+     "wrong": "Was it not for Paul, I would have resigned.",
+     "why": "\"Were it not for\" is a fixed form of \"If it were not for\"."
+    }
+   ],
+   "choice": {
+    "ask": "How should Mara respond to the attacks?",
+    "options": [
+     [
+      "Publish every document",
+      "Now anyone can check. The whispers begin to sound foolish."
+     ],
+     [
+      "Say nothing",
+      "Silence has its own dignity, though some people take it for guilt."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "course-16",
+   "level": "C2",
+   "title": "Under oath",
+   "story": [
+    "The hearing was held in the old theatre, because no other room was large enough. Asked who had approved the rule, the mayor began to [equivocate|equivocate]: there had been \"conversations\", there had been \"advice\".",
+    "Then Edith Crane, eighty-one, walked slowly to the microphone. She had taken the notes when the first bridge was cancelled. With startling [candour|candour], she read them aloud. The lower bridge had been chosen to keep the harbour's buses, and its people, away from the beach.",
+    "\"Thirty years later, you taught a machine to do the same,\" she said. It was a [scathing|scathing] sentence, delivered without anger. The mayor's advisers had spent weeks trying to [obfuscate|obfuscate] that link. Now her position was [untenable|untenable], and at last she was forced to [concede|concede] it."
+   ],
+   "words": [
+    {
+     "word": "equivocate",
+     "say": "i-KWIV-uh-kayt",
+     "meaning": "to speak unclearly on purpose, to avoid the truth",
+     "example": "Don't equivocate: did you sign it or not?",
+     "wrong": [
+      "evacuate",
+      "germinate",
+      "embroider"
+     ]
+    },
+    {
+     "word": "candour",
+     "say": "KAN-der",
+     "meaning": "the quality of being open and honest",
+     "example": "I was grateful for her candour.",
+     "wrong": [
+      "clutter",
+      "thirst",
+      "scarcity"
+     ]
+    },
+    {
+     "word": "scathing",
+     "say": "SKAY-thing",
+     "meaning": "criticising in a very strong way",
+     "example": "The film received scathing reviews.",
+     "wrong": [
+      "soothing",
+      "bathing",
+      "lukewarm"
+     ]
+    },
+    {
+     "word": "obfuscate",
+     "say": "OB-fus-kayt",
+     "meaning": "to make something harder to understand on purpose",
+     "example": "Complicated words often obfuscate a simple truth.",
+     "wrong": [
+      "irrigate",
+      "applaud",
+      "refrigerate"
+     ]
+    },
+    {
+     "word": "untenable",
+     "say": "un-TEN-uh-bul",
+     "meaning": "impossible to defend or continue",
+     "example": "After the scandal, his position was untenable.",
+     "wrong": [
+      "unforgettable",
+      "waterproof",
+      "enviable"
+     ]
+    },
+    {
+     "word": "concede",
+     "say": "kun-SEED",
+     "meaning": "to admit, unwillingly, that something is true",
+     "example": "I must concede that you were right.",
+     "wrong": [
+      "conceal",
+      "recite",
+      "inhabit"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Why was the lower bridge chosen?",
+     "right": "To keep people from the harbour away from the beach",
+     "wrong": [
+      "To save money",
+      "To let ships pass"
+     ]
+    },
+    {
+     "ask": "What link does Edith Crane make?",
+     "right": "HALO repeats an old injustice",
+     "wrong": [
+      "HALO was designed by Tomas",
+      "The bridge caused the storm"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "Under no circumstances should this be hidden.",
+     "wrong": "Under no circumstances this should be hidden.",
+     "why": "After \"Under no circumstances\" at the start, the verb comes before the subject."
+    },
+    {
+     "right": "What struck me most was her calm.",
+     "wrong": "What struck me most it was her calm.",
+     "why": "\"What struck me most\" is already the subject, so do not add \"it\"."
+    }
+   ],
+   "choice": {
+    "ask": "The mayor asks to speak to you alone. Do you go?",
+    "options": [
+     [
+      "Yes, with a recorder on the table",
+      "She looks at it and gives a tired smile. \"You have learned,\" she says."
+     ],
+     [
+      "No, she can speak in public",
+      "She does, an hour later, and it is the first honest speech of her career."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "course-17",
+   "level": "C2",
+   "title": "The harder question",
+   "story": [
+    "It would have been easy to end there, with a villain and a victory. But Ines brought a file that spoiled the simple version. In the north of the city, HALO had found eleven people whom no human would have reached in time.",
+    "The system was [double-edged|double-edged]. [Ostensibly|ostensibly], the debate was about technology; in truth, it was about a [tacit|tacit] agreement that some lives could wait. Switching the machine off would be politically [expedient|expedient], but it might [exacerbate|exacerbate] the very danger everyone feared.",
+    "Mara rewrote her article four times. She wanted something [nuanced|nuanced], and she knew that nuance rarely makes the front page. \"Keep the machine,\" she wrote at last. \"Change the question. And let the harbour help to write it.\""
+   ],
+   "words": [
+    {
+     "word": "double-edged",
+     "say": "dub-ul-EJD",
+     "meaning": "having both good and bad effects",
+     "example": "Fame can be a double-edged gift.",
+     "wrong": [
+      "second-hand",
+      "left-handed",
+      "short-sleeved"
+     ]
+    },
+    {
+     "word": "ostensibly",
+     "say": "o-STEN-sib-lee",
+     "meaning": "seeming to be true, but perhaps not really",
+     "example": "He came ostensibly to help, but he only watched.",
+     "wrong": [
+      "alphabetically",
+      "deliciously",
+      "feverishly"
+     ]
+    },
+    {
+     "word": "tacit",
+     "say": "TASS-it",
+     "meaning": "understood by everyone but not said",
+     "example": "There was a tacit agreement not to discuss it.",
+     "wrong": [
+      "noisy",
+      "elastic",
+      "frantic"
+     ]
+    },
+    {
+     "word": "expedient",
+     "say": "ik-SPEE-dee-unt",
+     "meaning": "useful now, but perhaps not right",
+     "example": "It was expedient to blame the weather.",
+     "wrong": [
+      "extinct",
+      "exhausted",
+      "fragrant"
+     ]
+    },
+    {
+     "word": "exacerbate",
+     "say": "ig-ZASS-er-bayt",
+     "meaning": "to make a bad situation worse",
+     "example": "Shouting will only exacerbate the problem.",
+     "wrong": [
+      "alleviate",
+      "celebrate",
+      "resolve"
+     ]
+    },
+    {
+     "word": "nuanced",
+     "say": "NYOO-ahnst",
+     "meaning": "showing small but important differences",
+     "example": "We need a more nuanced view of history.",
+     "wrong": [
+      "deafening",
+      "spotless",
+      "breathless"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "What complicated the story?",
+     "right": "HALO had also saved lives",
+     "wrong": [
+      "Ines had lied",
+      "The mayor had won again"
+     ]
+    },
+    {
+     "ask": "What does Mara propose?",
+     "right": "Keep HALO, but change its rules with the harbour's help",
+     "wrong": [
+      "Switch HALO off forever",
+      "Move the harbour families north"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "Only then did I understand the cost.",
+     "wrong": "Only then I understood the cost.",
+     "why": "After \"Only then\" at the start, use \"did\" before the subject."
+    },
+    {
+     "right": "It is vital that everyone be heard.",
+     "wrong": "It is vital that everyone is being heard.",
+     "why": "After \"It is vital that\", formal English uses the basic verb."
+    }
+   ],
+   "choice": {
+    "ask": "Do you agree with Mara?",
+    "options": [
+     [
+      "Yes, keep it and change the rule",
+      "Then somebody must watch the watchers. Would you do it?"
+     ],
+     [
+      "No, switch it off",
+      "A strong position. Then who looks for the next eleven people?"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "course-18",
+   "level": "C2",
+   "title": "The bridge",
+   "story": [
+    "Two years later, a new bridge opened over Aldmouth harbour. It was high enough for buses. Tomas did not live to see it, but the red ink of his drawing had been cut into the stone.",
+    "The case had [galvanised|galvanise] people in other cities to ask what their own machines had been told. Hale taught at a university now, his warnings [vindicated|vindicated]. In [hindsight|hindsight], it all looked inevitable. It had never felt that way.",
+    "It was a [bittersweet|bittersweet] morning. The most [poignant|poignant] moment came when Edith Crane took the first bus to the beach, and waved. Things had [come full circle|come full circle]. Back at her desk, Mara lifted her keyboard. There was another brown envelope."
+   ],
+   "words": [
+    {
+     "word": "galvanise",
+     "say": "GAL-vuh-nyz",
+     "meaning": "to shock or excite people into taking action",
+     "example": "One speech can galvanise a whole nation.",
+     "wrong": [
+      "hypnotise",
+      "pacify",
+      "vaporise"
+     ]
+    },
+    {
+     "word": "vindicated",
+     "say": "VIN-di-kay-tid",
+     "meaning": "proved to be right after being doubted",
+     "example": "She felt vindicated when the truth came out.",
+     "wrong": [
+      "intimidated",
+      "dehydrated",
+      "outnumbered"
+     ]
+    },
+    {
+     "word": "hindsight",
+     "say": "HYND-syt",
+     "meaning": "understanding of an event only after it has happened",
+     "example": "In hindsight, I should have asked for help.",
+     "wrong": [
+      "daylight",
+      "moderation",
+      "transit"
+     ]
+    },
+    {
+     "word": "bittersweet",
+     "say": "BIT-er-sweet",
+     "meaning": "happy and sad at the same time",
+     "example": "Leaving school was a bittersweet moment.",
+     "wrong": [
+      "long-haired",
+      "bad-tempered",
+      "home-made"
+     ]
+    },
+    {
+     "word": "poignant",
+     "say": "POYN-yunt",
+     "meaning": "causing a deep feeling of sadness",
+     "example": "The film ends with a poignant farewell.",
+     "wrong": [
+      "pungent",
+      "reckless",
+      "sluggish"
+     ]
+    },
+    {
+     "word": "come full circle",
+     "say": "come ful SUR-kul",
+     "meaning": "to return to the starting point after many changes",
+     "example": "I teach at my old school, so life has come full circle.",
+     "wrong": [
+      "run out of steam",
+      "gone off the rails",
+      "missed the boat"
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "ask": "Why is the height of the new bridge important?",
+     "right": "Buses from the harbour can now reach the beach",
+     "wrong": [
+      "Bigger ships can enter",
+      "It is cheaper to repair"
+     ]
+    },
+    {
+     "ask": "How does the story end?",
+     "right": "With a sign that a new mystery is beginning",
+     "wrong": [
+      "With Mara leaving the paper",
+      "With HALO being switched off"
+     ]
+    }
+   ],
+   "fixes": [
+    {
+     "right": "Never have I felt so proud.",
+     "wrong": "Never I have felt so proud.",
+     "why": "After \"Never\" at the start, \"have\" comes before the subject."
+    },
+    {
+     "right": "However hard it was, she kept going.",
+     "wrong": "However it was hard, she kept going.",
+     "why": "Put the adjective straight after \"However\"."
+    }
+   ],
+   "choice": {
+    "ask": "There is another envelope. What does Mara do?",
+    "options": [
+     [
+      "Opens it at once",
+      "Of course she does. Some people never learn, luckily."
+     ],
+     [
+      "Makes a coffee first",
+      "Two years have taught her patience. Four minutes later, she opens it."
+     ]
+    ]
+   }
+  }
+ ]
+}
