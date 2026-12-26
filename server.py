@@ -9,6 +9,7 @@ import hashlib
 import hmac
 import json
 import os
+import random
 import re
 import secrets
 import shutil
@@ -509,26 +510,34 @@ def chapter_problems(u, known):
     return bad
 
 
+# Every new adventure gets its own subject, so that two adventures are never alike.
+SUBJECTS = ["a cooking competition", "a night train", "a robot that helps in a school", "a lost language", "an island with one shop", "a film crew", "a chess tournament", "a satellite", "a market that opens only once a year", "a dance class", "a very old tree", "a hospital radio station", "a missing invention", "a bee farm", "a museum of failures", "a desert race", "an unusual election", "a library on a boat", "a computer game that becomes too popular", "a weather station in the snow", "a theatre with no actors", "a family restaurant", "a dinosaur bone", "a school exchange", "a bicycle factory", "an underground river", "a talking parrot in court", "a music festival", "a secret recipe", "a trip to Mars, practised on Earth"]
+
+
 def new_chapter(folder, level):
     with LOCK:
         c = course(folder)
         known = {w["word"].lower() for part in [u["words"] for u in c["units"]] + list(c["more"].values()) for w in part}
         known |= {r["Word"].lower() for _, r in table(read(folder, "new-words/all-words.md"), ["Date", "Word"])}
     plain = lambda u: " ".join(re.sub(r"\[([^\]|]+)\|[^\]]+\]", r"\1", p) for p in u["story"])
-    sample = next(u for u in c["units"] if u["level"] == level)
-    extra = [u for u in c["units"] if u.get("extra")]
+    sample = random.choice([u for u in c["units"] if u["level"] == level and not u.get("extra")])
+    extra = [u for u in c["units"] if int(u["id"][7:]) > 1000]  # written for this learner
     people = "; ".join(f"{n} is {d}" for n, d in PEOPLE.items())
-    rules = f"""You write chapters for a story-based English course, for children and adults. The story is set in the seaside city of Aldmouth. The people: {people}. In the main story, Mara discovered that a bridge was built low on purpose to keep harbour families from the beach, and that a computer called HALO sent help to rich streets first. That is solved now. New chapters are fresh adventures with these people: funny, mysterious, technological, historical or everyday. Every chapter ends in a way that makes the reader want more. Keep everything suitable for children.
+    rules = f"""You write chapters for a story-based English course, for children and adults. The story is set in the seaside city of Aldmouth. The people: {people}. In the main story, Mara discovered that a bridge was built low on purpose to keep harbour families from the beach, and that a computer called HALO sent help to rich streets first. That is solved now. New chapters are fresh adventures with these people: funny, technological, historical, sporty, scientific or everyday. Let a different person lead each new adventure, and leave the city sometimes. An adventure has four chapters: a problem, a surprise, a turning point, and a real ending where every question is answered.
+
+Never repeat yourself. Do not use an idea, place, object, twist or joke from the adventures listed below. These are worn out, so never use them: a lighthouse, flashing lights or signals, strange knocks, bells or voices, keys, locked or hidden doors, old letters, photos, drawings or notes with a message for somebody, footprints, a coat, soup, a promise from fifty years ago, a face that turns white or pale. Do not end two chapters in the same way, and do not start with midnight, a phone call or the weather. Keep everything suitable for children.
 
 Write for CEFR level {level}: the grammar, the sentences and the six new words must fit {level}. Choose words people really use, not rare ones. Use British spelling. Every word must mean in the story exactly what its meaning says.
 
 Answer with one JSON object only, in exactly this shape. Here is a finished {level} chapter as a model:
-{json.dumps({k: sample[k] for k in ("title", "story", "words", "questions", "fixes", "choice")}, ensure_ascii=False)}
+{json.dumps({**{k: sample[k] for k in ("title", "story", "questions", "fixes", "choice")}, "words": [{k: w[k] for k in ("word", "say", "meaning", "example", "wrong")} for w in sample["words"]]}, ensure_ascii=False)}
 
 Rules: three paragraphs, 95 to 130 words in total. Exactly six words, each marked once in the story as [form used|word]. Each example uses exactly the form in "word", in under twelve words, and the word is not in its own meaning. "say" is a simple sound guide with the stressed part in capitals. "wrong" has three words that clearly cannot fit the example. Two questions, two grammar pairs with a typical learner mistake, and one choice with two options and what happens next. There must be only one possible right answer to each question."""
     before = [u for u in extra if u["level"] == level]
+    now = before[len(before) // 4 * 4:]  # the chapters of the adventure that is still open
     ask = ("Titles already used: " + ", ".join(u["title"] for u in c["units"]) + ".\n"
-           + (f"The last chapter of this adventure was: {plain(before[-1])}\nContinue from it.\n" if before else "Start a new adventure.\n")
+           + "How the earlier adventures went, in short:\n" + "\n".join(f"- {u['title']}: {plain(u)[:170]}" for u in c["units"]) + "\n\n"
+           + (f"The adventure so far:\n" + "\n".join(plain(u) for u in now) + f"\nContinue from it. This is chapter {len(now) + 1} of 4.{' It is the last one, so finish the adventure.' if len(now) == 3 else ''}\n" if now else f"Start a new adventure about {SUBJECTS[len(extra) * 7 % len(SUBJECTS)]}. It has no link to the earlier adventures: no sequel, no returning object, club, building or guest character. This is chapter 1 of 4.\n")
            + f"Do not teach any of these words: {', '.join(sorted(known))}.\n\nWrite the next chapter.")
     problems = []
     for _ in range(3):

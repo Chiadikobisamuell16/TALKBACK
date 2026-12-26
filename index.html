@@ -174,13 +174,15 @@ body.playing main { max-width: 800px; min-height: calc(100vh - 128px); margin: 3
 .line.near, .slot.near { background: var(--notebg); } .line { border-radius: 10px 10px 0 0; transition: background-color .15s; }
 .slot { display: inline-flex; align-items: center; justify-content: center; min-width: 112px; min-height: 40px; margin: 0 4px; padding: 0 12px; border-radius: 10px; border: 2px dashed var(--edge); vertical-align: middle; font: 500 18px/24px "Figtree", system-ui, sans-serif; transition: background-color .15s; } .slot.full { border: 0; background: var(--card); box-shadow: inset 0 0 0 1px var(--edge); } .slot.yes { background: var(--rightbg); color: var(--right); } .slot.no { background: var(--wrongbg); color: var(--wrong); }
 .pick { justify-content: center; gap: 12px; padding: 16px 0; } .pick .tile.yes, .words-line .yes { background: var(--rightbg); box-shadow: inset 0 0 0 2px var(--right); } .pick .tile.used { visibility: hidden; }
-.letters { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0 24px; } .letters span { display: grid; place-items: center; width: 44px; height: 56px; border-radius: 22px 22px 4px 4px; background: var(--raise); box-shadow: inset 0 0 0 1px var(--line); font: 500 24px/32px var(--serif); } .letters .on { background: var(--lamp); color: #3b2706; box-shadow: none; } .letters .given { background: var(--notebg); } .letters + .bank { justify-content: center; } .letters + .bank .tile { min-width: 48px; padding: 8px; text-align: center; }
-.words-line { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 24px; } .words-line .tile.cut { opacity: .5; text-decoration: line-through; background: none; } .words-line .tile.no { background: var(--wrongbg); box-shadow: inset 0 0 0 2px var(--wrong); text-decoration: line-through; }
+.letters { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0 24px; } .letters span { display: grid; place-items: center; width: 44px; height: 56px; border-radius: 22px 22px 4px 4px; background: var(--raise); box-shadow: inset 0 0 0 1px var(--line); font: 500 24px/32px var(--serif); } .letters .on { background: var(--rightbg); color: var(--right); box-shadow: inset 0 0 0 2px var(--right); } .letters .given { background: var(--wrongbg); color: var(--wrong); } .letters + .bank { justify-content: center; } .letters + .bank .tile { min-width: 48px; padding: 8px; text-align: center; }
+.words-line { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 24px; } .words-line .tile.cut { opacity: .5; text-decoration: line-through; background: none; } .words-line .tile.no { opacity: 1; background: var(--wrongbg); box-shadow: inset 0 0 0 2px var(--wrong); }
+.line.yes { background: var(--rightbg); border-color: var(--right); } .line.no { background: var(--wrongbg); border-color: var(--wrong); } input.yes { background: var(--rightbg); border-color: var(--right); color: var(--right); opacity: 1; } input.no { background: var(--wrongbg); border-color: var(--wrong); color: var(--wrong); opacity: 1; }
+.tile.shake, .option.shake { background: var(--wrongbg); box-shadow: inset 0 0 0 2px var(--wrong); }
 .deck { position: relative; height: 240px; display: grid; place-items: center; } .swipe { position: relative; z-index: 1; grid-area: 1 / 1; width: min(400px, 100%); min-height: 200px; display: grid; align-content: center; justify-items: center; gap: 12px; padding: 24px; border-radius: 16px; background: var(--card); box-shadow: inset 0 0 0 1px var(--edge); text-align: center; cursor: grab; } .swipe b { font: 500 32px/40px var(--serif); } .swipe.under { z-index: 0; transform: translateY(12px) scale(.96); background: var(--raise); } .swipe.under > * { visibility: hidden; } .swipe.right { background: var(--rightbg); } .swipe.wrong { background: var(--wrongbg); } .judge { display: flex; justify-content: center; gap: 12px; margin-top: 16px; } .judge .big { min-width: 144px; }
 .track.lamps { display: flex; gap: 4px; height: 20px; background: none; overflow: visible; border-radius: 0; } .track.lamps i { flex: 1; height: 20px; border-radius: 6px 6px 1px 1px; background: var(--raise); box-shadow: inset 0 0 0 1px var(--line); transform: none; transition: background-color .3s; } .track.lamps i.on { background: var(--lamp); box-shadow: none; }
 .spark { position: fixed; width: 16px; height: 16px; margin: -8px; border-radius: 50%; background: var(--lamp); z-index: 9; pointer-events: none; }
 .sea { position: relative; height: min(56vh, 440px); border-radius: 16px; overflow: hidden; background: linear-gradient(#4d5873, #d6a07f 19.8%, #3b4a63 20%, #26324a); touch-action: manipulation; } .sea::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: #1d222b; }
-.sail { position: absolute; left: 0; width: 168px; display: grid; justify-items: center; color: #f7f0e3; will-change: transform; } .sail svg { width: 88px; display: block; margin-bottom: -4px; } .sail span { width: 100%; padding: 8px 12px; border-radius: 6px 6px 20px 20px; background: #5a3227; text-align: center; font-weight: 500; overflow-wrap: anywhere; } .sail.yes span { background: #f2b84b; color: #3b2706; } .sail.no span { background: #7d2a33; } .sail.yes svg path:first-child { fill: #f2b84b; }
+.sail { position: absolute; left: 0; width: 168px; display: grid; justify-items: center; color: #f7f0e3; will-change: transform; } .sail svg { width: 88px; display: block; margin-bottom: -4px; } .sail span { width: 100%; padding: 8px 12px; border-radius: 6px 6px 20px 20px; background: #5a3227; text-align: center; font-weight: 500; overflow-wrap: anywhere; } .sail.yes span { background: #1c7a44; color: #fff; } .sail.no span { background: #b3303a; color: #fff; } .sail.yes svg path:first-child { fill: #6fd09a; } .sail.no svg path:first-child { fill: #f2939a; }
 .gamebar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 20px 0 12px; } .gamebar .speech { flex: 1; } .lives { display: flex; gap: 4px; } .lives i { width: 16px; height: 24px; border-radius: 8px 8px 2px 2px; background: var(--raise); box-shadow: inset 0 0 0 1px var(--edge); } .lives i.on { background: var(--lamp); box-shadow: none; } .gamebar .score { margin: 0; min-width: 48px; font-size: 32px; line-height: 40px; }
 @media (max-width: 760px) { .sail { width: 132px; font-size: 14px; } .sail svg { width: 64px; } .sail span { padding: 8px; } .letters span { width: 36px; height: 48px; } .judge .big { min-width: 0; flex: 1; } }
 
@@ -765,6 +767,14 @@ function withGap(w) {
   const g = w.example.replace(new RegExp(`\\b${w.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i"), "_____");
   return g === w.example ? null : g;
 }
+// Every word has three sentences. Each exercise takes the next one, so the same sentence does not come back at once.
+const TURN = new Map();
+function vary(w) {
+  if (!w.more?.length) return w;
+  const n = w.more.length + 1, k = TURN.get(w.word) ?? Math.floor(Math.random() * n), x = w.more[k - 1];
+  TURN.set(w.word, (k + 1) % n);
+  return x ? { ...w, example: x.text, wrong: x.wrong, also: x.also } : w;
+}
 const LOOKS = [{ id: "sea", name: "Sea blue", price: 15, slot: "colour", fill: "#7cc4ff" }, { id: "mint", name: "Mint green", price: 15, slot: "colour", fill: "#8fe0b5" }, { id: "rose", name: "Rose pink", price: 15, slot: "colour", fill: "#ffa8bd" }, { id: "violet", name: "Violet", price: 30, slot: "colour", fill: "#c9b3ff" },
   { id: "flower", name: "A flower", price: 10, slot: "extra" }, { id: "moustache", name: "A moustache", price: 20, slot: "extra" }, { id: "pirate", name: "A pirate hat", price: 40, slot: "hat" }, { id: "space", name: "A space helmet", price: 80, slot: "hat" }];
 function buddy(mood = "", wear = info?.play.wearing || {}) { // Talkback's own character: a speech bubble with a face
@@ -815,9 +825,10 @@ const HOW = {
   "Which one sounds right?": "Only one sentence is correct. Click it.", "Which one is right?": "Only one sentence is correct. Click it.",
   "Which one is clearer?": "Click the sentence that says exactly what the person means.", "Put the ideas in order": "Drag or click the parts to build a clear answer.",
   "Listen, then say it": "Listen to the sentence. Then click the microphone and say it.", "Find the mistake": "Something is wrong in this sentence. Click the wrong word.",
+  "What did the story say?": "This sentence is from the story. Click the word that is missing.", "Put the story in order": "Drag or click the sentences. Start with what happened first.",
   "Cut the extra words": "Somebody said this too quickly. Click the words that aren't needed."
 };
-const card = w => () => ({ heading: "A new word", label: "Continue", say: w.word,
+const card = w => () => (TURN.set(w.word, 1), { heading: "A new word", label: "Continue", say: w.word,
   node: el("div", {}, talk(sound(w)), el("div", { style: "display:flex;align-items:center;gap:8px" }, el("p", { className: "word" }, w.word), starButton(w)), el("p", {}, w.meaning), el("p", { className: "example" }, w.example)),
   check: () => ({ skip: true }) });
 
@@ -893,7 +904,7 @@ const fillGap = (w, wrong) => ready => {
 };
 // Light the word letter by letter. Two slips are fine.
 const canSpell = w => /^[a-z]{4,12}$/i.test(w.word);
-const spell = w => about(w, ready => {
+const spell = v => spellTask(vary(v)), spellTask = w => about(w, ready => {
   const word = w.word.toLowerCase(), boxes = [...word].map(() => el("span")), bank = el("div", { className: "bank" });
   let at = 0, slips = 0, over = false;
   const node = el("div", {}, talk(...clue(w)), el("div", { className: "letters" }, ...boxes), bank);
@@ -922,7 +933,7 @@ function wrongPart(f) {
   const a = f.wrong.split(/\s+/), b = f.right.split(/\s+/); let p = 0, q = 0;
   while (p < Math.min(a.length, b.length) && a[p] === b[p]) p++;
   while (q < Math.min(a.length, b.length) - p && a[a.length - 1 - q] === b[b.length - 1 - q]) q++;
-  const n = a.length - q - p; return n === 1 || n === 2 ? { words: a, from: p, to: p + n } : null;
+  const n = a.length - q - p; return n === 1 || n === 2 ? { words: a, from: p, to: p + n, fix: b.slice(p, b.length - q).join(" ") } : null;
 }
 const spot = f => {
   const part = wrongPart(f);
@@ -932,8 +943,12 @@ const spot = f => {
     const words = part.words.map((t, i) => { const b = el("button", { className: "tile", type: "button", onclick() { picked = i; words.forEach(x => x.setAttribute("aria-pressed", x === b)); words.forEach(x => x.style.outline = x === b ? "2px solid var(--ink)" : ""); ready(); } }, t); b.setAttribute("aria-pressed", false); return b; });
     return { heading: "Find the mistake", node: el("div", {}, el("div", { className: "words-line" }, ...words)),
       check() {
-        words.forEach((b, i) => { b.disabled = true; b.style.outline = ""; if (i >= part.from && i < part.to) b.classList.add("no"); });
         const right = picked >= part.from && picked < part.to;
+        words.forEach(b => { b.disabled = true; b.style.outline = ""; });
+        // Red only marks a wrong choice. The corrected word is green.
+        if (!right) words[picked]?.classList.add("no");
+        const fixed = words[part.from]; fixed.classList.add("yes"); if (part.fix) fixed.textContent = part.fix; else fixed.classList.add("cut");
+        words.slice(part.from + 1, part.to).forEach(b => part.fix ? b.remove() : b.classList.add("yes", "cut"));
         return { right, show: f.right, note: right ? `${f.right} ${f.why}` : f.why, said: f.wrong, ask: "Which sentence is correct?" };
       } };
   };
@@ -952,15 +967,15 @@ const judge = list => ready => {
     const wait = ok ? 120 : 1400;
     setTimeout(() => { if (!deck.isConnected) return; if (lively()) c.node.animate([{ transform: "none", opacity: 1 }, { transform: `translateX(${says ? 320 : -320}px) rotate(${says ? 12 : -12}deg)`, opacity: 0 }], { duration: 220, easing: EASE, fill: "forwards" }); setTimeout(go, lively() ? 220 : 0); }, wait);
   }
-  cards.forEach(c => drag(c.node, { onlyX: true, over: (x, y, dx) => { c.node.classList.toggle("right", dx > 80); c.node.classList.toggle("wrong", dx < -80); }, end: (x, y, dx) => { c.node.classList.remove("right", "wrong"); if (Math.abs(dx) > 80) answer(dx > 0); return false; } }));
+  cards.forEach(c => drag(c.node, { onlyX: true, end: (x, y, dx) => { if (Math.abs(dx) > 80) answer(dx > 0); return false; } }));
   lay();
   return { heading: "Does the meaning fit?", node: el("div", {}, el("p", { className: "lead" }, "Swipe right if it fits, and left if it doesn't. You can use the arrow keys too."), deck, left, el("div", { className: "judge" }, no, yes)), swipe: answer,
-    check: () => ({ right: true, free: true, praise: `${good} of ${cards.length} right`, note: wrong.map(w => `${upper(w.word)}: ${short(w)}.`).join(" ") }) };
+    check: () => ({ right: true, free: true, mixed: wrong.length > 0, praise: `${good} of ${cards.length} right`, note: wrong.map(w => `${upper(w.word)}: ${short(w)}.`).join(" ") }) };
 };
 const about = (w, make) => Object.assign(make, { word: w.word });
 const meaningOf = w => about(w,  choose("What does it mean?", () => talk(sound(w), el("p", {}, w.word)), upper(short(w)), others(w, 3).map(x => upper(short(x))), { say: w.word, ask: `What does "${w.word}" mean?` }));
-const wordFor = w => about(w, choose("Which word is missing?", () => talk(...clue(w)), w.word, wrongWords(w, 3), { ask: clueText(w), note: w.example }));
-const gapFor = w => about(w, fillGap(w, w.wrong || others(w, 3).map(x => x.word)));
+const wordFor = v => { const w = vary(v); return about(w, choose("Which word is missing?", () => talk(...clue(w)), w.word, wrongWords(w, 3), { ask: clueText(w), note: w.example })); };
+const gapFor = v => { const w = vary(v); return about(w, fillGap(w, w.wrong || others(w, 3).map(x => x.word))); };
 const hear = w => choose("What do you hear?", () => talk(listen(w.word)), w.word, others(w, 3).map(x => x.word), { say: w.word, audioOnly: true, ask: "Which word did you hear?" });
 
 const build = (sentence, prompt, more = {}) => ready => {
@@ -988,24 +1003,25 @@ const build = (sentence, prompt, more = {}) => ready => {
       // "Today I caught up..." is as good as "I caught up... today".
       const plain = sentence.replace(/\*\*/g, ""), moved = /^(today|now)$/i.test(target.at(-1)) && !more.audioOnly && same(mine, [target.at(-1), ...target.slice(0, -1)]);
       const other = !more.audioOnly && !same(mine, target) && (moved || (more.also || []).some(x => same(mine, x.split(" "))));
-      const answer = ok => ({ right: ok, show: plain, note: more.note || (ok && !same(mine, target) ? `That order is right too. Another way: ${plain}` : ""), said: mine.join(" "), ask: more.audioOnly ? "Build what you hear" : null });
+      const answer = ok => (line.classList.add(ok ? "yes" : "no"), { right: ok, show: plain, note: more.note || (ok && !same(mine, target) ? `That order is right too. Another way: ${plain}` : ""), said: mine.join(" "), ask: more.audioOnly ? "Build what you hear" : null });
       const sorted = a => a.map(x => x.toLowerCase()).sort().join(" ");
       // The orders of the course sentences are known. For other sentences, Claude checks an unusual order.
       if (same(mine, target) || other || more.audioOnly || more.also || !info.canTalk || sorted(mine) !== sorted(target)) return answer(same(mine, target) || other);
       return post("/api/order", { sentence: plain, mine: mine.join(" ") }).then(a => answer(a.ok), () => answer(false));
     } };
 };
-const sentenceOf = w => build(w.example, () => talk(`Make a sentence with "${w.word}"`, el("p", { className: "example" }, "It means: " + short(w))), { also: w.also });
-const dictation = w => {
+const sentenceOf = v => sentenceTask(vary(v)), sentenceTask = w => build(w.example, () => talk(`Make a sentence with "${w.word}"`, el("p", { className: "example" }, "It means: " + short(w))), { also: w.also });
+const dictation = v => {
+  const w = vary(v);
   const used = new Set(tokens(w.example).map(t => t.toLowerCase()));
   const extra = [...new Set(others(w, 4).flatMap(x => tokens(x.example)))].filter(t => !used.has(t.toLowerCase()));
   return build(w.example, () => talk(listen(w.example)), { heading: "Build what you hear", say: w.example, audioOnly: true, extra: shuffle(extra).slice(0, 3) });
 };
-const aloud = w => () => ({ heading: "Listen, then say it aloud", label: "I said it", say: w.example,
+const aloud = v => aloudTask(vary(v)), aloudTask = w => () => ({ heading: "Listen, then say it aloud", label: "I said it", say: w.example,
   node: el("div", {}, talk(w.example, el("p", { className: "example" }, "Say it twice: first slowly, then at normal speed.")), listen(w.example)),
   check: () => ({ skip: true }) });
 
-const typed = (w, review) => about(w, ready => {
+const typed = (v, review) => typedTask(vary(v), review), typedTask = (w, review) => about(w, ready => {
   const input = el("input", { type: "text", autocomplete: "off", spellcheck: false, oninput: () => ready(!!clean(input.value)) });
   input.setAttribute("aria-label", "Your answer"); input.setAttribute("autocapitalize", "off");
   let tries = 0;
@@ -1016,7 +1032,7 @@ const typed = (w, review) => about(w, ready => {
         input.select();
         return { again: target.length > 4 && distance(said, target) <= 2 ? "Very close. Check the spelling." : "Not this one. Try once more." };
       }
-      input.disabled = true;
+      input.disabled = true; if (input.value.trim()) input.classList.add(right ? "yes" : "no");
       return { right, show: w.word, note: w.example, said: gaveUp ? "" : input.value.trim(), ask: clueText(w) };
     } };
 });
@@ -1038,11 +1054,11 @@ const pairs = list => ready => {
 };
 
 function unitLesson(u, i) {
-  const w = shuffle(u.words), gaps = w.filter(withGap), four = w.slice(0, 4);
+  const w = shuffle(u.words), four = w.slice(0, 4);
   if (i === 0) return [...w.flatMap((x, n) => n % 2 ? [card(x), meaningOf(w[n - 1]), meaningOf(x)] : n === w.length - 1 ? [card(x), meaningOf(x)] : [card(x)]), pairs(four)];
-  if (i === 1) return [...shuffle([...w.map(sentenceOf), ...gaps.map(gapFor)]), pairs(four)];
+  if (i === 1) return [...shuffle([...w.map((x, k) => k % 2 && withGap(x) ? gapFor(x) : sentenceOf(x)), ...w.slice(0, 2).map(hear)]), judge(w)];
   if (i === 2) return [...w.slice(0, 3).map(hear), ...w.slice(0, 3).map(dictation), ...w.slice(-3).map(canSpeak() ? sayIt : aloud)];
-  return shuffle([...w.map(x => typed(x)), ...w.slice(0, 2).map(sentenceOf), ...w.slice(2, 4).map(dictation), ...w.slice(-1).map(wordFor), pairs(four)]);
+  return shuffle([...w.map((x, k) => k % 2 && canSpell(x) ? spell(x) : typed(x)), pairs(four)]);
 }
 const byDate = (a, b) => a.next < b.next ? -1 : a.next > b.next ? 1 : 0;
 const isoToday = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
@@ -1098,7 +1114,7 @@ function compare(target, said) { // which words of the sentence were heard, in o
   while (i < a.length) { if (j < b.length && a[i] === b[j]) { hit.push(true); i++; j++; } else if (j < b.length && t[i][j + 1] >= t[i + 1][j]) j++; else { hit.push(false); i++; } }
   return { score: hit.filter(Boolean).length / a.length, node: el("p", { className: "heard" }, ...show.flatMap((w, n) => [el("span", { className: hit[n] ? "hit" : "lost" }, w), " "])) };
 }
-const sayIt = w => ready => {
+const sayIt = v => sayTask(vary(v)), sayTask = w => ready => {
   let best = 0, tries = 0, last = "";
   const result = el("div");
   return { heading: "Listen, then say it", say: w.example, cannot: "I can't speak now",
@@ -1472,13 +1488,30 @@ const retell = u => () => ({ heading: "Tell the story", label: "I told it",
     el("div", { className: "bank" }, ...u.words.map(w => el("button", { className: "tile", type: "button", onclick: () => speak(w.word) }, w.word)))),
   check: () => ({ skip: true }) });
 const natural = f => choose("Which one sounds right?", () => el("div"), f.right, [f.wrong], { note: f.why });
+// Two exercises made from the story itself: what the story said, and what happened first.
+const readable = p => p.replace(/\[([^\]|]+)\|[^\]]+\]/g, "$1"), sentencesOf = p => p.split(/(?<=[.!?]["”]?)\s+(?=["“A-Z\[])/);
+function storyGap(u, w) {
+  const line = u.story.flatMap(sentencesOf).find(x => x.includes(`|${w.word}]`)), forms = [...u.story.join(" ").matchAll(/\[([^\]|]+)\|([^\]]+)\]/g)];
+  if (!line) return gapFor(w);
+  const [a, b] = line.split(new RegExp(`\\[[^\\]|]+\\|${w.word}\\]`)).map(readable), form = forms.find(f => f[2] === w.word)[1];
+  return about(w, choose("What did the story say?", () => talk(a, el("span", { className: "slot" }, "?"), b), form, shuffle(forms.filter(f => f[2] !== w.word)).slice(0, 2).map(f => f[1]), { ask: `${a}_____${b}`, note: `${a}${form}${b}` }));
+}
+function storyOrder(u) {
+  const parts = u.steps;
+  if (!parts) return pairs(shuffle(u.words).slice(0, 4));
+  return build(parts.join(" "), () => talk("What happened first in the story?"), { heading: "Put the story in order", parts, also: [] });
+}
 function courseLesson(u, n, i) {
   const w = shuffle(u.words), old = shuffle(course.slice(0, n).flatMap(x => x.words)).slice(0, 3);
-  if (i === 0) return [storyCard(u), judge(w.slice(0, 5)), ...u.questions.map(q => choose("About the story", () => talk(q.ask), q.right, q.wrong)), decide(u.choice)];
+  // The mix of exercises changes from chapter to chapter.
+  if (i === 0) {
+    const ask = u.questions.map(q => choose("About the story", () => talk(q.ask), q.right, q.wrong)), extra = [judge(w.slice(0, 5)), storyOrder(u), pairs(w.slice(0, 4))][n % 3];
+    return [storyCard(u), ...(n % 2 ? [...ask, extra] : [extra, ...ask]), decide(u.choice)];
+  }
   if (i === 1) return unitLesson(u, 0);
-  if (i === 2) return [...shuffle([...w.map(gapFor), ...w.filter(x => tokens(x.example).length < 11).slice(0, 3).map(sentenceOf), ...u.fixes.map(spot)])];
-  if (i === 3) return [...w.slice(0, 3).map(hear), ...w.filter(x => tokens(x.example).length < 11).slice(0, 3).map(dictation), ...w.slice(-2).map(canSpeak() ? sayIt : aloud), canSpeak() ? tellIt(u) : retell(u)];
-  return [...shuffle([...w.map((x, k) => k % 2 && canSpell(x) ? spell(x) : typed(x)), ...old.map(gapFor), pairs(w.slice(0, 4))]), judge(shuffle([...w, ...old]).slice(0, 6))];
+  if (i === 2) return [...shuffle([...w.slice(0, 3).map(gapFor), ...w.slice(3).map(x => storyGap(u, x)), ...w.filter(x => tokens(x.example).length < 11).slice(-3).map(sentenceOf), ...u.fixes.map(spot)])];
+  if (i === 3) return [hear(w[0]), dictation(w[1]), hear(w[2]), dictation(w[3]), ...[w[4], w[5] || w[0]].map(canSpeak() ? sayIt : aloud), dictation(w[0]), canSpeak() ? tellIt(u) : retell(u)];
+  return [...shuffle([...w.map((x, k) => k % 3 === 1 && canSpell(x) ? spell(x) : k % 3 === 2 ? wordFor(x) : typed(x)), ...old.map(n % 2 ? gapFor : wordFor), n % 2 ? pairs(w.slice(0, 4)) : null].filter(Boolean)), n % 2 ? judge(shuffle([...w, ...old]).slice(0, 6)) : n % 4 ? storyOrder(u) : pairs(shuffle([...w, ...old]).slice(0, 5))];
 }
 const jumpTest = first => shuffle(course.slice(0, first).flatMap(u => u.words)).slice(0, 10).map((w, i) => i % 2 ? gapFor(w) : wordFor(w));
 // New words without end: five at a time, from your level up to C2, then the ones you know least again.
@@ -1555,7 +1588,7 @@ function rush() {
   const bar = el("div", { className: "track" }, el("i")), points = el("p", { className: "score" }, "0"), stage = el("div", { className: "stage" }), how = el("p", { className: "lead how" }, "Which word is missing? Click it. The clock starts after your first answer.");
   main.replaceChildren(el("div", { className: "top" }, close, bar), points, how, stage);
   function next() {
-    let w; do w = pool[Math.floor(Math.random() * pool.length)]; while (w === target); target = w;
+    let w; do w = pool[Math.floor(Math.random() * pool.length)]; while (w.word === target?.word); target = w = vary(w);
     const say = talk(...clue(w));
     stage.replaceChildren(say, el("div", { className: "options" }, ...shuffle([w.word, ...wrongWords(w, 2)]).map(word => {
       const b = el("button", { className: "option", type: "button" }, word);
@@ -1602,7 +1635,7 @@ function boats() {
   const sentence = (word, cls = "") => ask.replaceChildren(...clue(target, word, cls));
   function round() {
     if (over) return;
-    let w; do w = pool[Math.floor(Math.random() * pool.length)]; while (w === target && pool.length > 1); target = w;
+    let w; do w = pool[Math.floor(Math.random() * pool.length)]; while (w.word === target?.word && pool.length > 1); target = w = vary(w);
     sentence("?"); sea.replaceChildren();
     how.textContent = first ? "Which word is missing? Click the boat that carries it. The boats wait for you this time." : "Click the boat with the missing word before it sails away.";
     const high = sea.clientHeight, wide = sea.clientWidth, speed = lively() && !first ? wide / Math.max(4.5, 11 - score * .35) : 0;
@@ -1703,7 +1736,7 @@ const trim = ([text, why, other]) => ready => {
   return { heading: "Cut the extra words", node: el("div", {}, el("div", { className: "words-line" }, ...words)),
     check() {
       const left = words.filter(b => !b.classList.contains("cut")).map(b => b.textContent), ok = [right, other || right].some(x => same(left) === same([x]));
-      words.forEach((b, i) => { b.disabled = true; if (!ok) b.classList.toggle("cut", parts[i].extra); });
+      words.forEach((b, i) => { const cut = b.classList.contains("cut"); b.disabled = true; if (!ok) b.classList.toggle("cut", parts[i].extra); if (!ok && cut !== parts[i].extra) b.classList.add("no"); else if (!b.classList.contains("cut")) b.classList.add("yes"); });
       return { right: ok, show: right, note: ok ? `${same(left) === same([right]) ? right : other} ${why}` : why, said: left.join(" "), ask: "Say it without extra words" };
     } };
 };
@@ -1875,7 +1908,7 @@ function step() {
       if (!L || L.queue[0] !== item || !button.isConnected) return; // the lesson was closed
     }
     if (res.skip) { L.done++; return next(); }
-    if (res.again) { message.replaceChildren(...[el("p", { className: "result bad" }, res.again), quit].filter(Boolean)); return; }
+    if (res.again) { message.replaceChildren(...[el("p", { className: "result" }, res.again), quit].filter(Boolean)); return; }
     button.disabled = true;
     let later = "";
     if (ex.review) {
@@ -1893,9 +1926,10 @@ function step() {
     if (res.right || ex.review) L.done++; else L.queue.push({ make: item.make, first: false });
     if (res.right) { spark(button, bar.children[L.done - 1]); setTimeout(show, lively() ? 420 : 0); } else show();
     tone(res.right ? [660, 880].map(f => f * (1 + Math.min(L.combo, 8) * .04)) : [240, 190]);
-    foot.classList.add(res.right ? "yes" : "no");
+    if (!res.mixed) foot.classList.add(res.right ? "yes" : "no");
     const praise = ["Yes, that's right", "Well done", "Exactly", "Great"][L.done % 4];
-    message.replaceChildren(el("p", { className: "result " + (res.right ? "good" : "bad") }, res.praise ? res.praise : res.free ? "Your choice" : res.right ? praise : `Correct answer: ${res.show}`),
+    message.replaceChildren(el("p", { className: "result " + (res.mixed ? "" : res.right ? "good" : "bad") }, res.praise ? res.praise : res.free ? "Your choice" : res.right ? praise : "Not quite"),
+      res.right ? "" : el("p", { className: "good" }, "Right answer: ", el("strong", {}, res.show)),
       res.right && !res.free && L.combo >= 3 ? el("p", { className: "combo" }, `${L.combo} in a row`) : "",
       ...[res.note, later].filter(Boolean).map(t => el("p", {}, t)));
     const mood = speaker(res.right ? "happy" : "sad"); main.querySelector(".buddy")?.replaceWith(mood);
