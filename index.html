@@ -151,7 +151,7 @@ body.playing main { max-width: 800px; min-height: calc(100vh - 128px); margin: 3
 .slot { display: inline-flex; align-items: center; justify-content: center; min-width: 112px; min-height: 40px; margin: 0 4px; padding: 0 12px; border-radius: 10px; border: 2px dashed var(--edge); vertical-align: middle; font: 500 18px/24px "Figtree", system-ui, sans-serif; transition: background-color .15s; } .slot.full { border: 0; background: var(--card); box-shadow: inset 0 0 0 1px var(--edge); } .slot.yes { background: var(--rightbg); color: var(--right); } .slot.no { background: var(--wrongbg); color: var(--wrong); }
 .pick { justify-content: center; gap: 12px; padding: 16px 0; } .pick .tile.yes, .words-line .yes { background: var(--rightbg); box-shadow: inset 0 0 0 2px var(--right); } .pick .tile.used { visibility: hidden; }
 .letters { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0 24px; } .letters span { display: grid; place-items: center; width: 44px; height: 56px; border-radius: 22px 22px 4px 4px; background: var(--raise); box-shadow: inset 0 0 0 1px var(--line); font: 500 24px/32px var(--serif); } .letters .on { background: var(--lamp); color: #3b2706; box-shadow: none; } .letters .given { background: var(--notebg); } .letters + .bank { justify-content: center; } .letters + .bank .tile { min-width: 48px; padding: 8px; text-align: center; }
-.words-line { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 24px; } .words-line .tile.no { background: var(--wrongbg); box-shadow: inset 0 0 0 2px var(--wrong); text-decoration: line-through; }
+.words-line { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 24px; } .words-line .tile.cut { opacity: .5; text-decoration: line-through; background: none; } .words-line .tile.no { background: var(--wrongbg); box-shadow: inset 0 0 0 2px var(--wrong); text-decoration: line-through; }
 .deck { position: relative; height: 240px; display: grid; place-items: center; } .swipe { position: relative; z-index: 1; grid-area: 1 / 1; width: min(400px, 100%); min-height: 200px; display: grid; align-content: center; justify-items: center; gap: 12px; padding: 24px; border-radius: 16px; background: var(--card); box-shadow: inset 0 0 0 1px var(--edge); text-align: center; cursor: grab; } .swipe b { font: 500 32px/40px var(--serif); } .swipe.under { z-index: 0; transform: translateY(12px) scale(.96); background: var(--raise); } .swipe.under > * { visibility: hidden; } .swipe.right { background: var(--rightbg); } .swipe.wrong { background: var(--wrongbg); } .judge { display: flex; justify-content: center; gap: 12px; margin-top: 16px; } .judge .big { min-width: 144px; }
 .track.lamps { display: flex; gap: 4px; height: 20px; background: none; overflow: visible; border-radius: 0; } .track.lamps i { flex: 1; height: 20px; border-radius: 6px 6px 1px 1px; background: var(--raise); box-shadow: inset 0 0 0 1px var(--line); transform: none; transition: background-color .3s; } .track.lamps i.on { background: var(--lamp); box-shadow: none; }
 .spark { position: fixed; width: 16px; height: 16px; margin: -8px; border-radius: 50%; background: var(--lamp); z-index: 9; pointer-events: none; }
@@ -572,6 +572,7 @@ const pages = {
       game("zap", "Word rush", info.play.best ? `60 seconds. Your best score is ${info.play.best}.` : "60 seconds. How many words can you get?", rush),
       game("sprout", "New words", `As many as you like. You have met ${metMore().length} of these ${Object.values(more).flat().length}.`, newWords),
       game("infinity", "Keep going", "Mixed practice that never ends.", () => keepGoing()),
+      game("message-circle", "Say it clearly", "Cut extra words, choose the clearer sentence and put ideas in order.", clearGame),
       game("search", "Find the mistake", "One word is wrong in every sentence.", spotGame),
       game("puzzle", "Light the word", "Spell words letter by letter.", spellGame),
       canSpeak() ? game("mic", "Speak up", "Talk to the people in the story. Talkback listens to you.", speakGame) : null,
@@ -817,7 +818,7 @@ const gapFor = w => about(w, fillGap(w, w.wrong || others(w, 3).map(x => x.word)
 const hear = w => choose("What do you hear?", () => talk(listen(w.word)), w.word, others(w, 3).map(x => x.word), { say: w.word, audioOnly: true, ask: "Which word did you hear?" });
 
 const build = (sentence, prompt, more = {}) => ready => {
-  const target = tokens(sentence);
+  const target = more.parts || tokens(sentence);
   const line = el("div", { className: "line" }), bank = el("div", { className: "bank" });
   line.setAttribute("role", "group"); line.setAttribute("aria-label", "Your sentence");
   const same = (a, b) => a.join(" ").toLowerCase() === b.join(" ").toLowerCase();
@@ -1078,10 +1079,10 @@ const TOPICS = {
   Edith: ["Your dreams for the future", "A brave moment", "Standing up for someone"]
 };
 const TASKS = {
-  B1: ["Describe your best friend.", "What did you do last weekend?", "Write a message to invite a friend to dinner.", "What makes you happy, and why?"],
-  B2: ["Describe a decision that changed your life.", "Write an email to ask your boss for a day off.", "Is it better to live in a city or a village?", "Complain politely about a product that broke."],
-  C1: ["Should social media be banned for children?", "Write a cover letter for a job you would love.", "Describe a tradition that is slowly disappearing.", "What does success mean to you?"],
-  C2: ["Is it ever right to break the law?", "Argue against an opinion that you actually hold.", "How should a city remember an unfair past?", "Write the opening of a novel set in Aldmouth."]
+  B1: ["Describe your best friend.", "What did you do last weekend?", "Write a message to invite a friend to dinner.", "What makes you happy, and why?", "Ask a friend for help. Say what, when and why."],
+  B2: ["Describe a decision that changed your life.", "Write an email to ask your boss for a day off.", "Is it better to live in a city or a village?", "Complain politely about a product that broke.", "Explain a problem in an app: what you did, what happened, what you want."],
+  C1: ["Should social media be banned for children?", "Write a cover letter for a job you would love.", "Describe a tradition that is slowly disappearing.", "What does success mean to you?", "Suggest one change at work: your point, one reason, one example."],
+  C2: ["Is it ever right to break the law?", "Argue against an opinion that you actually hold.", "How should a city remember an unfair past?", "Write the opening of a novel set in Aldmouth.", "Explain a complicated idea to a child in five sentences."]
 };
 function writePage(task) {
   hush();
@@ -1447,10 +1448,79 @@ function boats() {
   round();
 }
 
+// Say it clearly: problems that many learners have when they speak. In TRIM, the words in brackets are not needed.
+const TRIM = [
+  ["[I want, I want you to,] I want you to check my report.", "Start once. A short pause is better than saying the start again."],
+  ["[Tell me, just] tell me before you change anything.", "Say the request once. It sounds more confident."],
+  ["We need [like] a bigger room for the party.", "\"Like\" is only a filler here."],
+  ["The film was long, [it was very long,] but I enjoyed it.", "The second part repeats the same idea.", "It was very long, but I enjoyed it."],
+  ["[The thing is that] the shop closes at six.", "The sentence is stronger without a long start."],
+  ["Can you send me [some few] a few photos?", "Say \"some\" or \"a few\", not both."],
+  ["[Maybe] maybe we could meet on Friday [or something].", "One \"maybe\" is enough. \"Or something\" makes the plan unclear."],
+  ["The app [it] stops when I press the button.", "\"The app\" is already the subject, so you don't need \"it\"."],
+  ["[In my opinion,] I think the second design is easier to use.", "\"In my opinion\" and \"I think\" say the same thing.", "In my opinion, the second design is easier to use."],
+  ["She explained the plan [again and she explained it] to the whole team.", "Say each idea once."],
+  ["I'm calling because [of the reason that] my order is late.", "\"Because\" already introduces the reason."],
+  ["We should [basically just sort of] start again with a simpler idea.", "Fillers hide a good idea."],
+  ["[What I want to say is,] the price is fair, [you know,] but the delivery is slow.", "Go straight to your point."],
+  ["Prices rose [up] sharply last winter.", "\"Rose\" already means \"went up\"."]
+];
+// [situation, clear, two unclear ones, why]
+const CLEAR = [
+  ["You want a designer to change a page.", "Please make the title bigger and move the photo to the left.", ["Please make the page better and add some things.", "Please change this, because it's not good like this."], "Say exactly what should change."],
+  ["You report a problem in an app.", "When I click Save, the page goes white.", ["The app has a problem and it's not working.", "Something happened and I don't like it."], "Say what you did, then what happened."],
+  ["You ask for more time.", "Could I have until Friday? I'm still waiting for the numbers.", ["I need more time because of some reasons.", "It's not finished yet, so maybe later."], "Give a day and a reason."],
+  ["You explain why you like a game.", "I like it because each level is a little harder than the last.", ["I like it because it's very fun and it's interesting.", "I like it because of how it is."], "One real detail is stronger than three general words."],
+  ["You ask a colleague for help.", "Could you read this email and tell me if it sounds polite?", ["Could you help me with something?", "Could you check this and do the thing we said?"], "Say what kind of help you need."],
+  ["You give directions to a friend.", "Get off at the library and cross the road. The café is opposite.", ["Go there and then it's near the other place.", "It's easy to find, you will see it."], "Use names of places, not \"there\"."],
+  ["You disagree politely in a meeting.", "I see your point, but I'm worried about the cost.", ["No, because that's not how it is.", "Maybe, but I don't know, it's just my feeling."], "Show that you listened, then name one worry."],
+  ["You describe a delay to a customer.", "Your parcel left today and should arrive by Thursday.", ["Your parcel is coming, so don't worry about it.", "There were some issues with some parcels."], "People want to know when."],
+  ["You suggest an idea.", "We could open an hour earlier, so people can visit before work.", ["We could do something about the time, so it's better.", "We could make everything much better."], "Say the idea, then the result."],
+  ["You say what you learned from a course.", "I learned to listen first and ask one question at a time.", ["I learned many things that were useful for me.", "I learned a lot of stuff in which I can use."], "Name one thing."]
+];
+// Ideas in a clear order: the main point, a reason, an example.
+const IDEAS = [
+  [["I'd like to change my course,", "because the lessons are too easy.", "Last week, I knew every word."], "The point comes first, then the reason, then an example.", "Put the main point first, then the reason, then the example."],
+  [["The new bus line is a success.", "It saves people a lot of time.", "My neighbour now gets to work in ten minutes."], "Start with your opinion. Then prove it.", "Put the main point first, then the reason, then the example."],
+  [["When I open the map,", "the app closes by itself,", "so I can't find the address."], "First what you did, then what happened, then why it matters.", "Tell somebody about a problem, step by step."],
+  [["Could we meet on Monday instead?", "I have a doctor's appointment on Friday.", "Any time after ten is fine for me."], "Ask first. Then give the reason and make it easy to say yes.", "Ask first, then give the reason, then offer a time."],
+  [["Phones should stay out of the classroom.", "They make it hard to concentrate.", "In my class, one message can disturb everyone."], "One point, one reason, one example.", "Put the main point first, then the reason, then the example."],
+  [["I agree that the plan is cheap.", "However, it would take two years.", "For that reason, I prefer the smaller bridge."], "Agree first, then disagree, then say what you prefer.", "Agree first, then name a problem, then give your choice."]
+];
+const SPEAKFIXES = [
+  { right: "This is the word that you gave me.", wrong: "This is the word in which you gave me.", why: "Use \"that\" for a thing. \"In which\" means \"inside this\"." },
+  { right: "These are the lessons that I like.", wrong: "These are the lessons in which I like.", why: "Use \"that\", or nothing: \"the lessons I like\"." },
+  { right: "I'd like to share this photo with my sister.", wrong: "I'd like to share this photo to my sister.", why: "We share something \"with\" a person." },
+  { right: "What do you recommend I try?", wrong: "What do you recommend me trying?", why: "After \"recommend\", say \"I try\", or \"that I try\"." },
+  { right: "Check the page for errors or mistakes.", wrong: "Check the page for errors or mistake.", why: "Two plural ideas need two plural words." },
+  { right: "These kinds of stories are fun.", wrong: "This kind of stories are fun.", why: "Use \"these kinds\" with a plural word and \"are\"." },
+  { right: "People who want to learn can join us.", wrong: "People who wants to learn can join us.", why: "\"People\" is plural, so say \"want\"." },
+  { right: "Two radios are playing at the same time.", wrong: "Two radios is playing at the same time.", why: "Two things need \"are\"." }
+];
+const trim = ([text, why, other]) => ready => {
+  const parts = [], clean = text.replace(/\[[^\]]*\]\s*/g, "").replace(/\s+([.,?])/g, "$1"), right = clean[0].toUpperCase() + clean.slice(1), same = list => plainWords(list.join(" ")).join(" ");
+  let extra = false;
+  text.split(/\s+/).forEach(t => { if (t.startsWith("[")) extra = true; const ends = t.includes("]"); parts.push({ text: t.replace(/[\[\]]/g, ""), extra }); if (ends) extra = false; });
+  const words = parts.map(p => { const b = el("button", { className: "tile", type: "button", onclick() { ready(b.classList.toggle("cut") || words.some(x => x.classList.contains("cut"))); b.setAttribute("aria-pressed", b.classList.contains("cut")); } }, p.text); b.setAttribute("aria-pressed", false); return b; });
+  return { heading: "Cut the extra words", node: el("div", {}, talk("Somebody said this too quickly. Click the words that aren't needed."), el("div", { className: "words-line" }, ...words)),
+    check() {
+      const left = words.filter(b => !b.classList.contains("cut")).map(b => b.textContent), ok = [right, other || right].some(x => same(left) === same([x]));
+      words.forEach((b, i) => { b.disabled = true; if (!ok) b.classList.toggle("cut", parts[i].extra); });
+      return { right: ok, show: right, note: ok ? `${same(left) === same([right]) ? right : other} ${why}` : why, said: left.join(" "), ask: "Say it without extra words" };
+    } };
+};
+const clearly = ([ask, right, wrong, why]) => choose("Which one is clearer?", () => talk(ask), right, wrong, { note: why });
+const ideas = ([parts, why, how]) => build(parts.join(" "), () => talk(how), { heading: "Put the ideas in order", parts, also: [], note: why });
+function clearGame() {
+  const some = (list, n) => shuffle(list).slice(0, n);
+  start("Say it clearly", shuffle([...some(TRIM, 4).map(trim), ...some(CLEAR, 3).map(clearly), ...some(IDEAS, 2).map(ideas), ...some(SPEAKFIXES, 2).map(spot)]), {}, clearGame);
+}
+
 function mistakeLesson() {
   const plain = s => s.replace(/\*\*/g, "");
   return shuffle([...info.mistakes].sort((a, b) => b.Times - a.Times).slice(0, 10)).slice(0, 7).flatMap((m, i) => {
-    const pick = choose("Which one is right?", () => el("div"), plain(m.Better), [plain(m["I said"])], { note: m.Why });
+    const f = { right: plain(m.Better), wrong: plain(m["I said"]), why: m.Why };
+    const pick = !m.Better.includes("/") && !m["I said"].includes("/") && wrongPart(f) ? spot(f) : choose("Which one is right?", () => el("div"), f.right, [f.wrong], { note: m.Why });
     const n = tokens(m.Better).length;
     return i % 3 === 2 && n > 3 && n < 12 && !m.Better.includes("/")
       ? [pick, build(plain(m.Better), () => talk(m.Why), { note: m.Why })] : [pick];
@@ -1484,7 +1554,7 @@ function step() {
   if (ex.label) button.disabled = false;
   const message = el("div", { role: "status" }), foot = el("div", { className: "foot" }, message, button);
   const bar = el("div", { className: "track lamps", role: "progressbar" }, ...Array.from({ length: L.total }, () => el("i")));
-  const show = () => { [...bar.children].forEach((x, i) => x.classList.toggle("on", i < L.done)); bar.setAttribute("aria-valuenow", Math.round(L.done / L.total * 100)); };
+  const show = () => { if (!L) return; [...bar.children].forEach((x, i) => x.classList.toggle("on", i < L.done)); bar.setAttribute("aria-valuenow", Math.round(L.done / L.total * 100)); };
   bar.setAttribute("aria-label", "Lesson progress"); show();
   const next = () => { if (button.disabled) return; button.disabled = true; L.queue.shift(); step(); }; // never count a double click
   let quit = null;
