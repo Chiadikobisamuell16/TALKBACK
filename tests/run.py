@@ -264,13 +264,26 @@ def nothing_personal():
     return bad
 
 
+def web_sound():
+    """Every story, word and sentence has its recorded sound in the web version"""
+    c, bad = course(), []
+    words = [w for u in c["units"] for w in u["words"]] + [w for v in c["more"].values() for w in v]
+    need = {x for w in words for x in [w["word"], w["example"]] + [m["text"] for m in w.get("more", [])]}
+    need |= {"".join(re.sub(r"\[([^\]|]+)\|[^\]]+\]", r"\1", p) + " " for p in u["story"]) for u in c["units"]}
+    for name in ("audio-index.json", "audio-index-us.json"):
+        index = read_json("web/site/" + name)
+        bad += [f"{name}: no sound for \"{x[:60]}\"" for x in sorted(need - set(index))]
+        bad += [f"{name}: the file {f}.mp4 is missing" for f in sorted({v[0] for v in index.values()}) if not os.path.exists(os.path.join(APP, "web/site/audio", f + ".mp4"))]
+    return bad
+
+
 def checksums():
     return {f: hashlib.sha256(open(os.path.join(APP, f), "rb").read()).hexdigest() for f in OWN if os.path.exists(os.path.join(APP, f))}
 
 
 def main():
     began, before, failed = time.time(), checksums(), 0
-    tests = [course_structure, words_once, right_not_wrong, extra_sentences, sentences_have_word, sentences_once, javascript, python, nothing_personal]
+    tests = [course_structure, words_once, right_not_wrong, extra_sentences, sentences_have_word, sentences_once, javascript, python, nothing_personal, web_sound]
 
     def own_files():
         """game.json and chapters.json did not change during the run"""

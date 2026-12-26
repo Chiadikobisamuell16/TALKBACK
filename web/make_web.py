@@ -1,7 +1,7 @@
 """Builds the web version of Talkback in web/site: one page, the course, the small dictionary and the recorded voice.
 
 It never reads the learner's own files: no words, mistakes, points or chapters written for them.
-Usage: make_web.py [FOLDER_WITH_RECORDINGS]   (a WAV and a JSON list for each pack)
+Usage: make_web.py   (it always includes the sound, and converts only recordings that changed)
 """
 import json
 import os
@@ -64,12 +64,14 @@ def main():
     for f in ("index.json", "uk.mp4", "us.mp4"):  # the real voices of the Sounds page
         shutil.copy(os.path.join(APP, "sounds", f), os.path.join(SITE, "sounds", f))
 
-    # The recorded stories and words: python3 web/make_web.py data/recordings-uk data/recordings-us
-    for folder, before, where in zip(sys.argv[1:3], ("", "us-"), ("audio-index.json", "audio-index-us.json")):
+    # The recorded stories and words: a WAV and a JSON list for each pack
+    folders = [os.path.join(APP, "data", "recordings-" + x) for x in ("uk", "us")]
+    for folder, before, where in zip(folders, ("", "us-"), ("audio-index.json", "audio-index-us.json")):
         index = {}
         for name in sorted(f[:-5] for f in os.listdir(folder) if f.endswith(".json")):
-            subprocess.run(["afconvert", "-f", "mp4f", "-d", "aac", "-b", "40000", os.path.join(folder, name + ".wav"),
-                            os.path.join(SITE, "audio", before + name + ".mp4")], check=True)
+            wav, mp4 = os.path.join(folder, name + ".wav"), os.path.join(SITE, "audio", before + name + ".mp4")
+            if not os.path.exists(mp4) or os.path.getmtime(mp4) <= os.path.getmtime(wav):
+                subprocess.run(["afconvert", "-f", "mp4f", "-d", "aac", "-b", "40000", wav, mp4], check=True)
             for words, start, length in json.loads(text(folder, name + ".json")):
                 index.setdefault(words, [before + name, start, length])
         save(where, json.dumps(index, ensure_ascii=False, separators=(",", ":")))
