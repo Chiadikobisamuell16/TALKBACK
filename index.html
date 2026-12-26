@@ -145,6 +145,7 @@ body.playing main { max-width: 800px; min-height: calc(100vh - 128px); margin: 3
 .party { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .party .face { width: 60px; } .badge { width: 96px; height: 116px; border-radius: 48px 48px 4px 4px; display: grid; place-items: center; font: 500 36px/40px var(--serif); background: linear-gradient(#fbdc9c, #efb04a); color: #3b2706; border: 6px solid #dccdb2; }
 .score { font: 500 44px/48px var(--serif); text-align: center; margin: 24px auto 0; font-variant-numeric: tabular-nums; }
 
+.stage .how { margin: -8px 0 24px; } .speech .slot { min-width: 88px; }
 /* Missions */
 .missions { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin: 16px 0 24px; } .mission { display: grid; grid-template-columns: 56px 1fr 20px; gap: 16px; align-items: center; padding: 12px 16px 12px 12px; border-radius: 16px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); text-align: left; transition: background-color .15s; } .mission:hover { background: var(--raise); } .mission .face { border-radius: 28px 28px 4px 4px; } .mission b { display: block; font-weight: 500; } .mission span span { color: var(--soft); font-size: 14px; line-height: 20px; }
 .mission > i, .goals i { display: block; flex: none; width: 20px; height: 28px; border-radius: 10px 10px 2px 2px; background: var(--raise); box-shadow: inset 0 0 0 1px var(--edge); transition: background-color .3s; } .mission > i.on, .goals i.on { background: var(--lamp); box-shadow: none; }
@@ -584,15 +585,15 @@ const pages = {
     return [...title("Play", "Choose a game. You can play as often as you like."), el("div", { className: "games" },
       game("sailboat", "Catch the boat", "A word is missing from a sentence. Catch the boat that carries it.", boats),
       game("dices", "Randomizer", canFilm() ? "Get a random word and make a video about it." : "Get a random word and talk about it.", () => randomizer()),
-      game("zap", "Word rush", info.play.best ? `60 seconds. Your best score is ${info.play.best}.` : "60 seconds. How many words can you get?", rush),
+      game("zap", "Word rush", info.play.best ? `Find the missing words in 60 seconds. Your best score is ${info.play.best}.` : "Find the missing word in each sentence. You have 60 seconds.", rush),
       game("sprout", "New words", `As many as you like. You have met ${metMore().length} of these ${Object.values(more).flat().length}.`, newWords),
-      game("infinity", "Keep going", "Mixed practice that never ends.", () => keepGoing()),
+      game("infinity", "Keep going", "All the exercises, mixed. Stop when you like.", () => keepGoing()),
       game("message-circle", "Say it clearly", "Cut extra words, choose the clearer sentence and put ideas in order.", clearGame),
-      game("search", "Find the mistake", "One word is wrong in every sentence.", spotGame),
-      game("puzzle", "Light the word", "Spell words letter by letter.", spellGame),
-      canSpeak() ? game("mic", "Speak up", "Talk to the people in the story. Talkback listens to you.", speakGame) : null,
-      game("ear", "Ship or sheep?", "Hear the difference between similar sounds.", soundGame),
-      info.play.errors.some(e => !e.mended) ? game("bandage", "Mend your mistakes", "Turn your red answers green.", mendLesson) : null,
+      game("search", "Find the mistake", "One word in each sentence is wrong. Click it.", spotGame),
+      game("puzzle", "Light the word", "Spell the missing word, letter by letter.", spellGame),
+      canSpeak() ? game("mic", "Speak up", "Listen to a sentence and say it. Talkback listens to you.", speakGame) : null,
+      game("ear", "Ship or sheep?", "Two words sound almost the same. Which one do you hear?", soundGame),
+      info.play.errors.some(e => !e.mended) ? game("bandage", "Mend your mistakes", "Try the questions you got wrong once more.", mendLesson) : null,
       info.mistakes.length ? game("wrench", "Fix your mistakes", "Your own sentences from our chats.", () => start("Fix your mistakes", mistakeLesson(), {})) : null,
       due ? game("brain", "Word review", `${plural(due, "word")} to remember today, just before you forget them.`, review) : null)];
   },
@@ -686,6 +687,28 @@ function tone(notes) {
 }
 
 // Every exercise gives its screen, and check(), which returns { right, show, note } or { again } to try once more.
+// The same clue in every game: a sentence with a missing word, and its meaning as a hint.
+const label = w => w.word === "hint" ? "Meaning" : "Hint"; // the label must not give the word away
+const clue = (w, word = "?", cls = "") => {
+  const gap = withGap(w), hint = short(w);
+  if (!gap) return ["Which word means this?", el("p", { className: "example" }, upper(hint))];
+  const [a, b = ""] = gap.split("_____");
+  return [a, el("span", { className: "slot " + cls }, word), b, el("p", { className: "example" }, `${label(w)}: ${hint}`)];
+};
+const clueText = w => withGap(w) ? `${withGap(w)} ${label(w)}: ${short(w)}` : short(w);
+const wrongWords = (w, n) => w.wrong?.length >= n ? shuffle(w.wrong).slice(0, n) : others(w, n).map(x => x.word);
+// One line under the title of an exercise says what to do.
+const HOW = {
+  "What does it mean?": "Click the right meaning.", "Which word is missing?": "Click the word that fits the sentence.",
+  "Drag the missing word into the sentence": "You can also just click the word.", "Put the words in order": "Drag or click the words to build the sentence.",
+  "Match the pairs": "Click a word, then click its meaning.", "What do you hear?": "Listen, then click the word you heard.",
+  "Build what you hear": "Listen, then drag or click the words you heard. Some words are extra.", "Write the missing word": "Type the word that fits the sentence.",
+  "Spell the missing word": "Click the letters in the right order, or type them.", "Which word do you hear?": "Listen, then click one word. The two words sound almost the same.",
+  "Which one sounds right?": "Only one sentence is correct. Click it.", "Which one is right?": "Only one sentence is correct. Click it.",
+  "Which one is clearer?": "Click the sentence that says exactly what the person means.", "Put the ideas in order": "Drag or click the parts to build a clear answer.",
+  "Listen, then say it": "Listen to the sentence. Then click the microphone and say it.", "Find the mistake": "Something is wrong in this sentence. Click the wrong word.",
+  "Cut the extra words": "Somebody said this too quickly. Click the words that aren't needed."
+};
 const card = w => () => ({ heading: "A new word", label: "Continue", say: w.word,
   node: el("div", {}, talk(sound(w)), el("div", { style: "display:flex;align-items:center;gap:8px" }, el("p", { className: "word" }, w.word), starButton(w)), el("p", {}, w.meaning), el("p", { className: "example" }, w.example)),
   check: () => ({ skip: true }) });
@@ -765,7 +788,7 @@ const canSpell = w => /^[a-z]{4,12}$/i.test(w.word);
 const spell = w => about(w, ready => {
   const word = w.word.toLowerCase(), boxes = [...word].map(() => el("span")), bank = el("div", { className: "bank" });
   let at = 0, slips = 0, over = false;
-  const node = el("div", {}, talk(upper(short(w)), el("p", { className: "example" }, "Click the letters, or type them.")), el("div", { className: "letters" }, ...boxes), bank);
+  const node = el("div", {}, talk(...clue(w)), el("div", { className: "letters" }, ...boxes), bank);
   node.querySelector(".letters").setAttribute("role", "img");
   const name = () => node.querySelector(".letters").setAttribute("aria-label", `${at} of ${word.length} letters: ${word.slice(0, at)}`); name();
   const press = b => {
@@ -782,9 +805,9 @@ const spell = w => about(w, ready => {
     if (free.length) press(free.find(b => b.textContent === c && c === word[at]) || free.find(b => b.textContent === c) || free.find(b => b.textContent !== word[at]));
   };
   setTimeout(() => { if (node.isConnected) addEventListener("keydown", keys); });
-  return { heading: "Light the word", node, giveUp: true,
+  return { heading: "Spell the missing word", node, giveUp: true,
     check(gaveUp) { over = true; if (gaveUp === true) boxes.forEach((b, i) => b.textContent = word[i]); bank.querySelectorAll("button").forEach(b => b.disabled = true);
-      return { right: gaveUp !== true && slips <= 2, show: w.word, note: w.example, said: "", ask: `Spell: ${short(w)}` }; } };
+      return { right: gaveUp !== true && slips <= 2, show: w.word, note: w.example, said: "", ask: clueText(w) }; } };
 });
 // Find the one or two words that are wrong in a sentence.
 function wrongPart(f) {
@@ -799,7 +822,7 @@ const spot = f => {
   return ready => {
     let picked = -1;
     const words = part.words.map((t, i) => { const b = el("button", { className: "tile", type: "button", onclick() { picked = i; words.forEach(x => x.setAttribute("aria-pressed", x === b)); words.forEach(x => x.style.outline = x === b ? "2px solid var(--ink)" : ""); ready(); } }, t); b.setAttribute("aria-pressed", false); return b; });
-    return { heading: "Find the mistake", node: el("div", {}, talk("Something is wrong in this sentence. Click the wrong word."), el("div", { className: "words-line" }, ...words)),
+    return { heading: "Find the mistake", node: el("div", {}, el("div", { className: "words-line" }, ...words)),
       check() {
         words.forEach((b, i) => { b.disabled = true; b.style.outline = ""; if (i >= part.from && i < part.to) b.classList.add("no"); });
         const right = picked >= part.from && picked < part.to;
@@ -828,7 +851,7 @@ const judge = list => ready => {
 };
 const about = (w, make) => Object.assign(make, { word: w.word });
 const meaningOf = w => about(w,  choose("What does it mean?", () => talk(sound(w), el("p", {}, w.word)), upper(short(w)), others(w, 3).map(x => upper(short(x))), { say: w.word, ask: `What does "${w.word}" mean?` }));
-const wordFor = w => about(w, choose("Which word is it?", () => talk(upper(short(w))), w.word, others(w, 3).map(x => x.word)));
+const wordFor = w => about(w, choose("Which word is missing?", () => talk(...clue(w)), w.word, wrongWords(w, 3), { ask: clueText(w), note: w.example }));
 const gapFor = w => about(w, fillGap(w, w.wrong || others(w, 3).map(x => x.word)));
 const hear = w => choose("What do you hear?", () => talk(listen(w.word)), w.word, others(w, 3).map(x => x.word), { say: w.word, audioOnly: true, ask: "Which word did you hear?" });
 
@@ -864,7 +887,7 @@ const build = (sentence, prompt, more = {}) => ready => {
       return post("/api/order", { sentence: plain, mine: mine.join(" ") }).then(a => answer(a.ok), () => answer(false));
     } };
 };
-const sentenceOf = w => build(w.example, () => talk(`Use "${w.word}"`, el("p", { className: "example" }, short(w))), { also: w.also });
+const sentenceOf = w => build(w.example, () => talk(`Make a sentence with "${w.word}"`, el("p", { className: "example" }, "It means: " + short(w))), { also: w.also });
 const dictation = w => {
   const used = new Set(tokens(w.example).map(t => t.toLowerCase()));
   const extra = [...new Set(others(w, 4).flatMap(x => tokens(x.example)))].filter(t => !used.has(t.toLowerCase()));
@@ -878,8 +901,7 @@ const typed = (w, review) => about(w, ready => {
   const input = el("input", { type: "text", autocomplete: "off", spellcheck: false, oninput: () => ready(!!clean(input.value)) });
   input.setAttribute("aria-label", "Your answer"); input.setAttribute("autocapitalize", "off");
   let tries = 0;
-  const useGap = Math.random() < .5 && withGap(w);
-  return { heading: "Write the word", node: el("div", {}, talk(useGap || upper(short(w)), review ? null : el("p", { className: "example" }, `It starts with "${w.word[0]}".`)), input), focus: input, giveUp: true, review: review && w.word,
+  return { heading: "Write the missing word", node: el("div", {}, talk(...clue(w), review ? null : el("p", { className: "example" }, `It starts with "${w.word[0]}".`)), input), focus: input, giveUp: true, review: review && w.word,
     check(gaveUp) {
       const said = clean(input.value).replace(/^(to|a|an|the) /, ""), target = clean(w.word), right = !gaveUp && said === target;
       if (!right && !gaveUp && ++tries < 2) {
@@ -887,7 +909,7 @@ const typed = (w, review) => about(w, ready => {
         return { again: target.length > 4 && distance(said, target) <= 2 ? "Very close. Check the spelling." : "Not this one. Try once more." };
       }
       input.disabled = true;
-      return { right, show: w.word, note: w.example, said: gaveUp ? "" : input.value.trim() };
+      return { right, show: w.word, note: w.example, said: gaveUp ? "" : input.value.trim(), ask: clueText(w) };
     } };
 });
 const pairs = list => ready => {
@@ -1415,29 +1437,33 @@ function milestone(before, after) {
   return hundred > Math.floor(before.total / 100) ? `You passed ${hundred * 100} points` : null;
 }
 function rush() {
-  let score = 0, left = 60, target = null, over = false;
+  let score = 0, left = 60, target = null, over = false, going = false;
   const pool = known().filter(w => w.meaning), missed = [], got = [];
   L = { stop() { over = true; clearInterval(timer); } };
   document.body.classList.add("playing"); scrollTo(0, 0);
   const close = el("button", { type: "button", onclick: leave }, icon("x")); close.setAttribute("aria-label", "Leave this game");
-  const bar = el("div", { className: "track" }, el("i")), points = el("p", { className: "score" }, "0"), stage = el("div", { className: "stage" });
-  main.replaceChildren(el("div", { className: "top" }, close, bar), points, stage);
+  const bar = el("div", { className: "track" }, el("i")), points = el("p", { className: "score" }, "0"), stage = el("div", { className: "stage" }), how = el("p", { className: "lead how" }, "Which word is missing? Click it. The clock starts after your first answer.");
+  main.replaceChildren(el("div", { className: "top" }, close, bar), points, how, stage);
   function next() {
     let w; do w = pool[Math.floor(Math.random() * pool.length)]; while (w === target); target = w;
-    stage.replaceChildren(talk(upper(short(w))), el("div", { className: "options" }, ...shuffle([w, ...others(w, 2)]).map(o => {
-      const b = el("button", { className: "option", type: "button" }, o.word);
+    const say = talk(...clue(w));
+    stage.replaceChildren(say, el("div", { className: "options" }, ...shuffle([w.word, ...wrongWords(w, 2)]).map(word => {
+      const b = el("button", { className: "option", type: "button" }, word);
       b.onclick = () => {
         if (over || stage.dataset.wait) return;
-        const right = o.word === w.word;
+        const right = word === w.word;
+        if (!going) { going = true; how.textContent = "Which word is missing? Click it. A wrong word costs 3 seconds."; }
+        say.querySelector(".speech").replaceChildren(...clue(w, w.word, "full yes"));
         b.classList.add(right ? "yes" : "no"); tone(right ? [600 + Math.min(score, 20) * 30] : [200]);
         if (right) { points.textContent = ++score; got.push(w.word); } else { left = Math.max(0, left - 3); missed.push(w.word); [...stage.querySelectorAll(".option")].find(x => x.textContent === w.word)?.classList.add("yes"); }
         stage.dataset.wait = 1;
-        setTimeout(() => { delete stage.dataset.wait; if (!over) next(); }, right ? 180 : 1100);
+        setTimeout(() => { delete stage.dataset.wait; if (!over) next(); }, right ? 350 : 1600);
       };
       return b;
     })));
   }
   const timer = setInterval(async () => {
+    if (!going) return;
     left -= .25; bar.firstChild.style.setProperty("--part", Math.max(0, left) / 60);
     if (left > 0 || over) return;
     over = true; clearInterval(timer);
@@ -1463,14 +1489,14 @@ function boats() {
   const ask = el("div", { className: "speech", role: "status" }), how = el("p", { className: "lead", style: "margin:16px 0 0" }), points = el("p", { className: "score" }, "0"), lamps = el("div", { className: "lives", role: "img" }, el("i"), el("i"), el("i")), sea = el("div", { className: "sea" });
   const showLives = () => { [...lamps.children].forEach((x, i) => x.classList.toggle("on", i < lives)); lamps.setAttribute("aria-label", `${lives} of 3 lamps left`); }; showLives();
   main.replaceChildren(el("div", { className: "top" }, close, el("strong", {}, "Catch the boat"), el("span", { style: "flex:1" }), lamps), how, el("div", { className: "gamebar" }, ask, points), sea, el("p", { className: "example", style: "margin-top:12px" }, "A wrong boat, or a boat that sails away, puts out one of your three lamps."));
-  const sentence = (word, cls = "") => { const [a, b = ""] = withGap(target).split("_____"); ask.replaceChildren(a, el("span", { className: "slot " + cls }, word), b, el("p", { className: "example" }, "Hint: " + short(target))); };
+  const sentence = (word, cls = "") => ask.replaceChildren(...clue(target, word, cls));
   function round() {
     if (over) return;
     let w; do w = pool[Math.floor(Math.random() * pool.length)]; while (w === target && pool.length > 1); target = w;
     sentence("?"); sea.replaceChildren();
     how.textContent = first ? "Which word is missing? Click the boat that carries it. The boats wait for you this time." : "Click the boat with the missing word before it sails away.";
     const high = sea.clientHeight, wide = sea.clientWidth, speed = lively() && !first ? wide / Math.max(4.5, 11 - score * .35) : 0;
-    ships = shuffle([w, ...(w.wrong?.length > 1 ? shuffle(w.wrong).slice(0, 2).map(word => ({ word })) : others(w, 2))]).map((o, i) => {
+    ships = shuffle([w, ...wrongWords(w, 2).map(word => ({ word }))]).map((o, i) => {
       const b = el("button", { className: "sail", type: "button" }), size = innerWidth < 760 ? 132 : 168, left = i % 2 === 1;
       b.innerHTML = '<svg viewBox="0 0 88 64" aria-hidden="true"><path d="M46 4v52h34z" fill="#efe5d2"/><path d="M40 14v42H12z" fill="#cdbfa6"/><path d="M42 2h3v60h-3z" fill="#2a2420"/></svg>'; b.append(el("span", {}, o.word));
       b.style.top = 16 + i * (high - 130) / 2 + "px";
@@ -1564,7 +1590,7 @@ const trim = ([text, why, other]) => ready => {
   let extra = false;
   text.split(/\s+/).forEach(t => { if (t.startsWith("[")) extra = true; const ends = t.includes("]"); parts.push({ text: t.replace(/[\[\]]/g, ""), extra }); if (ends) extra = false; });
   const words = parts.map(p => { const b = el("button", { className: "tile", type: "button", onclick() { ready(b.classList.toggle("cut") || words.some(x => x.classList.contains("cut"))); b.setAttribute("aria-pressed", b.classList.contains("cut")); } }, p.text); b.setAttribute("aria-pressed", false); return b; });
-  return { heading: "Cut the extra words", node: el("div", {}, talk("Somebody said this too quickly. Click the words that aren't needed."), el("div", { className: "words-line" }, ...words)),
+  return { heading: "Cut the extra words", node: el("div", {}, el("div", { className: "words-line" }, ...words)),
     check() {
       const left = words.filter(b => !b.classList.contains("cut")).map(b => b.textContent), ok = [right, other || right].some(x => same(left) === same([x]));
       words.forEach((b, i) => { b.disabled = true; if (!ok) b.classList.toggle("cut", parts[i].extra); });
@@ -1772,7 +1798,7 @@ function step() {
   if (ex.cannot) message.append(el("button", { className: "plain", type: "button", onclick() { stopAll(); L.done++; button.disabled = false; next(); } }, ex.cannot));
   if (ex.skipAudio) message.append(el("button", { className: "plain", type: "button", onclick() { stopAll(); L.done++; button.disabled = false; next(); } }, "I can't listen now"));
   const close = el("button", { type: "button", onclick: leave }, icon("x")); close.setAttribute("aria-label", "Leave this lesson");
-  main.replaceChildren(el("div", { className: "top" }, close, bar), el("div", { className: "stage" }, el("h1", { tabIndex: -1 }, ex.heading), ex.node), foot);
+  main.replaceChildren(el("div", { className: "top" }, close, bar), el("div", { className: "stage" }, el("h1", { tabIndex: -1 }, ex.heading), HOW[ex.heading] ? el("p", { className: "lead how" }, HOW[ex.heading]) : null, ex.node), foot);
   (ex.focus || main.querySelector("h1")).focus();
   if (ex.say) speak(ex.say);
 }
