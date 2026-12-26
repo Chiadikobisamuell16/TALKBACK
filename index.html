@@ -648,7 +648,7 @@ const pages = {
       if (onRoad && next) new IntersectionObserver(([x]) => { back.hidden = x.isIntersecting; }).observe(next);
     });
     return [el("div", { className: "home" },
-      el("div", { className: "hero" }, ...title("Light up Aldmouth", `${lit} of ${course.length * 5} windows lit`),
+      el("div", { className: "hero" }, ...title("Light up Aldmouth", !lit && onRoad ? "Press Start to read your first story. Each lesson lights a window." : `${lit} of ${course.length * 5} windows lit`),
         el("div", { className: "hud" }, el("div", { className: "levels" }, ...levels.map(l => {
           const b = el("button", { type: "button", onclick() { level = l; toLesson = true; scrollTo(0, 0); draw(); } }, l);
           b.setAttribute("aria-pressed", l === level); return b;
@@ -816,6 +816,8 @@ const clue = (w, word = "?", cls = "") => {
 const clueText = w => withGap(w) ? `${withGap(w)} ${label(w)}: ${short(w)}` : short(w);
 const wrongWords = (w, n) => w.wrong?.length >= n ? shuffle(w.wrong).slice(0, n) : others(w, n).map(x => x.word);
 // One line under the title of an exercise says what to do.
+// Phones have no mouse, so the instructions say "tap" there.
+const touch = matchMedia("(pointer: coarse)").matches, tap = t => touch ? t.replace(/\bClick\b/g, "Tap").replace(/\bclick\b/g, "tap") : t;
 const HOW = {
   "What does it mean?": "Click the right meaning.", "Which word is missing?": "Click the word that fits the sentence.",
   "Drag the missing word into the sentence": "You can also just click the word.", "Put the words in order": "Drag or click the words to build the sentence.",
@@ -969,7 +971,7 @@ const judge = list => ready => {
   }
   cards.forEach(c => drag(c.node, { onlyX: true, end: (x, y, dx) => { if (Math.abs(dx) > 80) answer(dx > 0); return false; } }));
   lay();
-  return { heading: "Does the meaning fit?", node: el("div", {}, el("p", { className: "lead" }, "Swipe right if it fits, and left if it doesn't. You can use the arrow keys too."), deck, left, el("div", { className: "judge" }, no, yes)), swipe: answer,
+  return { heading: "Does the meaning fit?", node: el("div", {}, el("p", { className: "lead" }, "Is this what the word means? Press a button, swipe the card or use the arrow keys."), deck, left, el("div", { className: "judge" }, no, yes)), swipe: answer,
     check: () => ({ right: true, free: true, mixed: wrong.length > 0, praise: `${good} of ${cards.length} right`, note: wrong.map(w => `${upper(w.word)}: ${short(w)}.`).join(" ") }) };
 };
 const about = (w, make) => Object.assign(make, { word: w.word });
@@ -1461,7 +1463,7 @@ function dictionary() {
 
 // ---------- Story lessons
 const storyCard = u => () => {
-  const say = [], hint = el("p", { role: "status" }, "Click any word to see its meaning. Click the star to keep it.");
+  const say = [], hint = el("p", { role: "status" }, tap("Click any word to see its meaning. Click the star to keep it."));
   const text = el("div", { className: "story" }, ...u.story.map(par => {
     const line = el("p");
     par.split(/(\[[^\]]+\])/).forEach(part => {
@@ -1474,7 +1476,7 @@ const storyCard = u => () => {
     say.push(" ");
     return line;
   }));
-  return { heading: u.title, label: "Continue", check: () => ({ skip: true }), hint,
+  return { heading: u.title, how: "Read the story, then press Continue. Questions come next.", label: "Continue", check: () => ({ skip: true }), hint,
     node: el("div", { className: "storybox" }, el("div", { className: "scene-cast" }, ...castOf(u).map(c => el("figure", {}, face(c), el("figcaption", {}, c === "Voss" ? "The mayor" : c)))), text, el("button", { className: "big", type: "button", onclick: () => speak(say.join("")) }, "Listen to the story")) };
 };
 const decide = c => ready => {
@@ -1506,6 +1508,8 @@ function courseLesson(u, n, i) {
   // The mix of exercises changes from chapter to chapter.
   if (i === 0) {
     const ask = u.questions.map(q => choose("About the story", () => talk(q.ask), q.right, q.wrong)), extra = [judge(w.slice(0, 5)), storyOrder(u), pairs(w.slice(0, 4))][n % 3];
+    // The very first lesson has only the story and its questions: its words are taught in the next lesson.
+    if (!n) return [storyCard(u), ...ask, decide(u.choice)];
     return [storyCard(u), ...(n % 2 ? [...ask, extra] : [extra, ...ask]), decide(u.choice)];
   }
   if (i === 1) return unitLesson(u, 0);
@@ -1721,10 +1725,10 @@ const IDEAS = [
 const SPEAKFIXES = [
   { right: "This is the word that you gave me.", wrong: "This is the word in which you gave me.", why: "Use \"that\" for a thing. \"In which\" means \"inside this\"." },
   { right: "These are the lessons that I like.", wrong: "These are the lessons in which I like.", why: "Use \"that\", or nothing: \"the lessons I like\"." },
-  { right: "I'd like to share this photo with my sister.", wrong: "I'd like to share this photo to my sister.", why: "We share something \"with\" a person." },
-  { right: "What do you recommend I try?", wrong: "What do you recommend me trying?", why: "After \"recommend\", say \"I try\", or \"that I try\"." },
+  { right: "I'd like to share this photo with my sister.", wrong: "I'd like to share this photo to my sister.", why: "The person comes after \"with\", not \"to\"." },
+  { right: "What do you recommend I try?", wrong: "What do you recommend me trying?", why: "Put a subject and a verb next: \"recommend that I try\"." },
   { right: "Check the page for errors or mistakes.", wrong: "Check the page for errors or mistake.", why: "Two plural ideas need two plural words." },
-  { right: "These kinds of stories are fun.", wrong: "This kind of stories are fun.", why: "Use \"these kinds\" with a plural word and \"are\"." },
+  { right: "These kinds of stories are fun.", wrong: "This kind of stories are fun.", why: "\"Stories\" is plural, so say \"these kinds\"." },
   { right: "People who want to learn can join us.", wrong: "People who wants to learn can join us.", why: "\"People\" is plural, so say \"want\"." },
   { right: "Two radios are playing at the same time.", wrong: "Two radios is playing at the same time.", why: "Two things need \"are\"." }
 ];
@@ -1942,7 +1946,7 @@ function step() {
   if (ex.cannot) message.append(el("button", { className: "plain", type: "button", onclick() { stopAll(); L.done++; button.disabled = false; next(); } }, ex.cannot));
   if (ex.skipAudio) message.append(el("button", { className: "plain", type: "button", onclick() { stopAll(); L.done++; button.disabled = false; next(); } }, "I can't listen now"));
   const close = el("button", { type: "button", onclick: leave }, icon("x")); close.setAttribute("aria-label", "Leave this lesson");
-  main.replaceChildren(el("div", { className: "top" }, close, bar), el("div", { className: "stage" }, el("h1", { tabIndex: -1 }, ex.heading), HOW[ex.heading] ? el("p", { className: "lead how" }, HOW[ex.heading]) : null, ex.node), foot);
+  main.replaceChildren(el("div", { className: "top" }, close, bar), el("div", { className: "stage" }, el("h1", { tabIndex: -1 }, ex.heading), ex.how || HOW[ex.heading] ? el("p", { className: "lead how" }, tap(ex.how || HOW[ex.heading])) : null, ex.node), foot);
   (ex.focus || main.querySelector("h1")).focus();
   if (ex.say) speak(ex.say);
 }

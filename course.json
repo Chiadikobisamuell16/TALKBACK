@@ -7,7 +7,7 @@
    "title": "A new city",
    "story": [
     "Mara Linden arrived in Aldmouth with two bags and no umbrella. She [moved in|move in] on a Saturday. Her new home was a small flat above a bakery. It smelled of warm bread, and she could hear the sea.",
-    "She was [nervous|nervous] about her new job, so she went out to [explore|explore] the city. After ten minutes, she [got lost|get lost]. An old woman with a red coat laughed kindly. \"Everybody does that here,\" she said. \"You will soon [get used to|get used to] it.\"",
+    "She was [nervous|nervous] about her new job, so she went out to [explore|explore] the city. After ten minutes, she [got lost|get lost]. An old woman in a red coat laughed kindly. \"Everybody does that here,\" she said. \"You will soon [get used to|get used to] it.\"",
     "That night, Mara called her brother. \"I [miss|miss] you already,\" she said. \"But I think I like this place.\""
    ],
    "words": [
@@ -30,7 +30,7 @@
        "wrong": [
         "boil over",
         "wake up",
-        "take off"
+        "switch on"
        ],
        "also": [
         "next friday our new neighbours will move in"
@@ -54,8 +54,8 @@
      "example": "I always feel nervous before an interview.",
      "wrong": [
       "wooden",
-      "empty",
-      "cheap"
+      "square",
+      "plastic"
      ],
      "also": [
       "before an interview i always feel nervous"
@@ -90,7 +90,7 @@
      "example": "On Sunday we want to explore the old town.",
      "wrong": [
       "cook",
-      "repair",
+      "sneeze",
       "shout"
      ],
      "also": [
@@ -198,15 +198,13 @@
      ],
      "more": [
       {
-       "text": "I really miss my best friend since she moved away.",
+       "text": "I really miss my best friend, who lives in Canada.",
        "wrong": [
         "boil",
         "fold",
         "spell"
        ],
-       "also": [
-        "since she moved away i really miss my best friend"
-       ]
+       "also": []
       },
       {
        "text": "Do you miss your dad when he works abroad?",
@@ -370,7 +368,7 @@
       {
        "text": "Mum is having lunch with a colleague from the hospital.",
        "wrong": [
-        "spoon",
+        "window",
         "timetable",
         "ceiling"
        ],
@@ -436,8 +434,8 @@
       {
        "text": "He got useful experience by working on a farm.",
        "wrong": [
-        "furniture",
-        "luggage",
+        "weather",
+        "midnight",
         "traffic"
        ],
        "also": [
@@ -474,8 +472,8 @@
       {
        "text": "Did the artist run out of blue paint?",
        "wrong": [
-        "get on with",
-        "grow out of",
+        "belong to",
+        "listen to",
         "fall out with"
        ],
        "also": []
@@ -618,7 +616,7 @@
      "wrong": [
       "arrive",
       "belong",
-      "explain"
+      "sleep"
      ],
      "also": [],
      "more": [
@@ -659,7 +657,7 @@
       {
        "text": "The bus driver waited for one more passenger.",
        "wrong": [
-        "sandwich",
+        "weather",
         "ceiling",
         "kilometre"
        ],
@@ -702,7 +700,7 @@
       {
        "text": "The teacher didn't notice that I was late.",
        "wrong": [
-        "shout",
+        "borrow",
         "sit",
         "lend"
        ],
@@ -799,7 +797,7 @@
    "story": [
     "The woman with the red coat was called Rosa, and she lived next door. One evening she [invited|invite] Mara to dinner. The soup was wonderful, and they [got on well|get on well] from the first minute.",
     "\"I [grew up|grow up] in the harbour,\" said Rosa. \"We had nothing, but we were [proud|proud] of our street.\" She showed Mara a photo of children in front of a boat.",
-    "One child had a serious face and a pencil in his hand. \"He [reminds|remind] me of my grandson,\" Rosa said. \"That's Tomas. He wanted to build a bridge. This photo used to [belong|belong] to him.\""
+    "One child had a serious face and a pencil in his hand. \"That's Tomas,\" Rosa said. \"He [reminds|remind] me of my grandson. Tomas wanted to build a bridge. This photo used to [belong|belong] to him.\""
    ],
    "words": [
     {
@@ -1173,14 +1171,14 @@
      "meaning": "to suddenly understand something",
      "example": "I didn't realise that you were waiting.",
      "wrong": [
-      "recognise",
+      "repair",
       "prepare",
       "promise"
      ],
      "also": [],
      "more": [
       {
-       "text": "When I opened my bag, did I realise my mistake?",
+       "text": "When did you realise your mistake?",
        "wrong": [
         "sneeze",
         "arrive",
@@ -1323,7 +1321,7 @@
    "title": "Her first article",
    "story": [
     "Paul gave Mara one page. \"It's a good [opportunity|opportunity],\" he said, \"so make it simple and true.\" She wrote about the bus, the bridge and Rosa's photo.",
-    "She had to [deal with|deal with] many small problems. Two people didn't want their names in the paper, and the first text was too long. But Sam [encouraged|encourage] her, and he helped her to [improve|improve] the beginning.",
+    "She had to [deal with|deal with] many small problems. Two people didn't want their names in the paper, and the first draft was too long. But Sam [encouraged|encourage] her, and he helped her to [improve|improve] the beginning.",
     "They [published|publish] it on a Friday. On Monday there were sixty letters on her desk. A school asked its students to [take part in|take part in] a walk to the beach. \"Not bad,\" said Paul. For him, that was a lot."
    ],
    "words": [
@@ -1333,7 +1331,7 @@
      "meaning": "a chance to do something good",
      "example": "This job is a great opportunity for me.",
      "wrong": [
-      "difficulty",
+      "sandwich",
       "university",
       "emergency"
      ],
@@ -1388,7 +1386,7 @@
        "text": "How do you deal with noisy neighbours at night?",
        "wrong": [
         "fall off",
-        "wake up",
+        "grow up",
         "consist of"
        ],
        "also": [
@@ -1504,7 +1502,7 @@
      "meaning": "to join an activity with other people",
      "example": "Would you like to take part in the race?",
      "wrong": [
-      "take care of",
+      "run out of",
       "take off",
       "take after"
      ],
@@ -1593,7 +1591,7 @@
      "wrong": [
       "give up",
       "run out",
-      "look after"
+      "grow up"
      ],
      "also": [
       "at home i often come across old photos"
@@ -2290,7 +2288,7 @@
      "wrong": [
       "decorate",
       "export",
-      "delay"
+      "recycle"
      ],
      "also": [],
      "more": [
@@ -2483,7 +2481,7 @@
      "meaning": "carefully and completely",
      "example": "Please read the contract thoroughly.",
      "wrong": [
-      "loudly",
+      "yesterday",
       "rarely",
       "accidentally"
      ],
@@ -2497,7 +2495,7 @@
        "wrong": [
         "very",
         "ago",
-        "too"
+        "ever"
        ],
        "also": [
         "before you touch any food wash your hands thoroughly",
@@ -2510,7 +2508,7 @@
        "wrong": [
         "very",
         "ago",
-        "too"
+        "so"
        ],
        "also": [
         "before the match our coach thoroughly checked the equipment",
@@ -2921,9 +2919,9 @@
      "meaning": "careful not to upset people",
      "example": "She found a tactful way to say no.",
      "wrong": [
-      "clumsy",
+      "edible",
       "reckless",
-      "stubborn"
+      "liquid"
      ],
      "also": [],
      "more": [
@@ -4257,7 +4255,7 @@
        "also": []
       },
       {
-       "text": "Fame is a double-edged gift, exciting but never private.",
+       "text": "Living near the school is double-edged: quick to reach, but noisy.",
        "wrong": [
         "edible",
         "knitted",
@@ -4287,7 +4285,7 @@
        "text": "She phoned, ostensibly about homework, but really wanted some gossip.",
        "wrong": [
         "loudly",
-        "yesterday",
+        "upside down",
         "twice"
        ],
        "also": []
@@ -4668,8 +4666,8 @@
      "meaning": "to return to the starting point after many changes",
      "example": "I teach at my old school, so life has come full circle.",
      "wrong": [
-      "run out of steam",
-      "gone off the rails",
+      "gone mouldy",
+      "grown a beard",
       "missed the boat"
      ],
      "also": [],
@@ -4987,8 +4985,8 @@
      "why": "Use \"for\" with a length of time and \"since\" with a starting point."
     },
     {
-     "right": "He took a torch in case it was dark.",
-     "wrong": "He took a torch in case it would be dark.",
+     "right": "He took a torch in case it was dark inside.",
+     "wrong": "He took a torch in case it would be dark inside.",
      "why": "After \"in case\", we do not usually use \"would\"."
     }
    ],
@@ -4997,7 +4995,7 @@
     "options": [
      [
       "Climb the stairs",
-      "At the top, she finds an old radio. It is still warm, and it says Tomas's name."
+      "At the top, she finds an old tape machine. It is still warm, and it says Tomas's name."
      ],
      [
       "Answer the voice",
@@ -5210,7 +5208,7 @@
       {
        "text": "I started to shiver after swimming in the cold lake.",
        "wrong": [
-        "cook",
+        "bloom",
         "borrow",
         "spell"
        ],
@@ -5264,8 +5262,8 @@
     "ask": "The girl is cold and wet. What is most important now?",
     "options": [
      [
-      "Give the girl her warm jacket",
-      "The girl smiles and puts it on. Then she takes an old brass key out of her wet pocket."
+      "Ask the girl if she is cold",
+      "The girl nods. Her teeth are chattering, and one hand stays inside her coat pocket."
      ],
      [
       "Play the rest of the tape",
@@ -5406,7 +5404,7 @@
      "wrong": [
       "turn into",
       "fall off",
-      "shout at"
+      "set off"
      ],
      "also": [
       "this weekend can you look after my cat",
@@ -5417,8 +5415,8 @@
       {
        "text": "Nurses look after people who are ill in hospital.",
        "wrong": [
-        "listen to",
-        "wake up",
+        "belong to",
+        "break down",
         "run out"
        ],
        "also": []
@@ -5426,7 +5424,7 @@
       {
        "text": "I often look after my little sister while Dad cooks.",
        "wrong": [
-        "depend on",
+        "consist of",
         "grow up",
         "give up"
        ],
@@ -5542,7 +5540,7 @@
     "options": [
      [
       "Shine her phone light down the stairs",
-      "The steps stop. A man's voice says, \"Please, don't let him use that key!\""
+      "The steps stop. A woman's voice calls, \"Have you still got that key?\""
      ],
      [
       "Hide with Pip behind the lamp",
@@ -5577,13 +5575,15 @@
      ],
      "more": [
       {
-       "text": "Can you hold your breath for thirty seconds under water?",
+       "text": "Try to hold your breath while I count to ten.",
        "wrong": [
         "open your book",
         "tie your shoes",
         "paint your fence"
        ],
-       "also": []
+       "also": [
+        "while i count to ten try to hold your breath"
+       ]
       },
       {
        "text": "You have to hold your breath when you dive underwater.",
@@ -5846,7 +5846,7 @@
       {
        "text": "Soft music helps the baby calm down at night.",
        "wrong": [
-        "wake up",
+        "depend on",
         "speed up",
         "fall over"
        ],
@@ -6074,7 +6074,7 @@
     "options": [
      [
       "Row across to the cranes",
-      "A worker shows her the plan. On it, someone has drawn a tiny red boat."
+      "A worker shows Mara the plan. On it, someone has drawn a tiny red boat."
      ],
      [
       "Check the signature at the city hall",
@@ -6264,7 +6264,7 @@
       {
        "text": "The band didn't expect so many people to turn up.",
        "wrong": [
-        "run out",
+        "consist of",
         "set off",
         "break down"
        ],
@@ -6357,8 +6357,8 @@
   {
    "title": "The goalkeeper's secret",
    "story": [
-    "Sam found Benny in a café at the railway station. A strike had left him [stranded|stranded] there since breakfast. \"I know how it looks,\" said Benny, \"but I have an [alibi|alibi]. When the cup disappeared, I was at my dance class.\"",
-    "\"Your what?\" said Sam. Benny went red. At last, he [confessed|confess] that he was learning to tango for his wedding, and nobody in the team knew. On Monday evening, he had gone back to the club for his shoes. He had heard the floor [creak|creak], and somebody had walked past with a big bag. It was too dark to [make out|make out] a face. \"But they were whistling,\" he added.",
+    "Sam found Benny in a café at the railway station. His car had broken down, and a train strike had left him [stranded|stranded] there since breakfast. \"I know how it looks,\" said Benny, \"but I have an [alibi|alibi]. I spent Monday evening at my dance class.\"",
+    "\"Your what?\" said Sam. Benny went red. At last, he [confessed|confess] that he was learning to tango for his wedding, and nobody in the team knew. On his way to the class, he had gone back to the club for his shoes. He had heard the floor [creak|creak], and somebody had walked past with a big bag. It was too dark to [make out|make out] a face. \"But they were whistling,\" he added.",
     "Then Sam's phone rang. It was Paul, and it was [urgent|urgent]. \"Drive to Norwick,\" he said. \"Now somebody has taken their goat.\""
    ],
    "words": [
@@ -6637,7 +6637,7 @@
     {
      "word": "insist",
      "say": "in-SIST",
-     "meaning": "to say very firmly that something must happen",
+     "meaning": "to say very firmly that something is true or must happen",
      "example": "My parents insist that I wear a helmet.",
      "wrong": [
       "melt",
@@ -6658,9 +6658,9 @@
       {
        "text": "If you insist, I'll have another slice of cake.",
        "wrong": [
-        "arrive",
-        "vanish",
-        "sneeze"
+        "consist",
+        "resemble",
+        "contain"
        ],
        "also": [
         "i'll have another slice of cake if you insist"
@@ -6984,7 +6984,7 @@
        "wrong": [
         "consist of",
         "belong to",
-        "run out of"
+        "depend on"
        ],
        "also": []
       },
@@ -7161,9 +7161,9 @@
   {
    "title": "One cup, two names",
    "story": [
-    "Dolores [gripped|grip] the cup with both hands. \"Gil and I played together once,\" she said. \"Then the towns began to hate each other. Last year, a boy was hurt in a fight between fans. So we made a [vow|vow] to end it.\" If both clubs lost something they loved, they would have to search for it together.",
+    "Dolores [gripped|grip] the cup with both hands. \"Gil and I played together once,\" she said. \"Then the old rivalry turned into hate. Last year, a boy was hurt in a fight between fans. So we made a [vow|vow] to end it.\" If both clubs lost something they loved, they would have to search for it together.",
     "\"Instead, everybody just got angrier,\" Gil [muttered|mutter]. \"We've [let everyone down|let down].\" Sam could have had the front page of his dreams. He made two phone calls first.",
-    "On Saturday, both teams walked out in mixed shirts, half Aldmouth and half Norwick. The crowd was too [startled|startled] to speak. Then somebody started to clap. After the match, Sam [overheard|overhear] two old fans arguing about the best goal, while they shared a bag of chips. The cup has both names on it now, and Benny danced at his wedding until three in the morning."
+    "On Saturday, both teams walked out in mixed shirts, half Aldmouth and half Norwick. The crowd was too [startled|startled] to speak. Then somebody started to clap. After the match, Sam [overheard|overhear] two old fans, one from each town, arguing about the best goal, while they shared a bag of chips. The cup has both names on it now, and Benny danced at his wedding until three in the morning."
    ],
    "words": [
     {
@@ -7375,7 +7375,7 @@
        "wrong": [
         "melt",
         "boil",
-        "freeze"
+        "bloom"
        ],
        "also": []
       }
@@ -7674,8 +7674,8 @@
      "why": "Use \"since\" with a starting point and \"for\" with a length of time."
     },
     {
-     "right": "Hardly had they arrived when Rask appeared.",
-     "wrong": "Hardly they had arrived when Rask appeared.",
+     "right": "Hardly had they sorted the bills when Rask appeared.",
+     "wrong": "Hardly they had sorted the bills when Rask appeared.",
      "why": "After \"Hardly\" at the start, \"had\" comes before the subject."
     }
    ],
@@ -7800,7 +7800,7 @@
       {
        "text": "Anyone who tries to tamper with the computer will be caught.",
        "wrong": [
-        "arrive",
+        "yawn",
         "sneeze",
         "belong"
        ],
@@ -8480,7 +8480,7 @@
     }
    ],
    "choice": {
-    "ask": "Rask is waiting at the jetty. How should Paul receive him?",
+    "ask": "Rask has arrived. How should Paul receive him?",
     "options": [
      [
       "Politely, with coffee",
@@ -8506,7 +8506,7 @@
    "story": [
     "Rask left quickly, by cable car, with his lawyer behind him. They were halfway down when the car [lurched|lurch] and stopped. The wind was [relentless|relentless], and the lawyer was already being sick into his briefcase.",
     "Anton picked up the emergency telephone. \"It does that,\" he said cheerfully. \"It needs a new motor. Madam asked you for the money, Mr Rask, but you bought a boat.\" He glanced at the [taut|taut] cable, which was perfectly safe. \"[Brace|brace] yourselves. The engineer is at lunch.\"",
-    "An hour is a long time above a valley that you have robbed. By the time the brake [slackened|slacken] and the car slid gently home, the door was barely [ajar|ajar] before Rask began to confess: the rent, the accounts, the invented boiler. Mara wrote it all down. The hotel reopened in May. The village hangs in the lobby again, the real one this time, and Dr Wolf has a free room for life."
+    "An hour is a long time above a valley that you have robbed. When the brake at last [slackened|slacken] and the car slid gently home, the door was barely [ajar|ajar] before Rask began to confess: the rent, the accounts, the invented boiler. Mara wrote it all down. The hotel reopened in May. The village hangs in the lobby again, the real one this time, and Dr Wolf has a free room for life."
    ],
    "words": [
     {
@@ -8798,7 +8798,7 @@
       {
        "text": "My new neighbour is an unassuming man who avoids any attention.",
        "wrong": [
-        "arrogant",
+        "wooden",
         "edible",
         "underground"
        ],
@@ -9158,8 +9158,8 @@
        "text": "I stepped onto the small plane with some trepidation.",
        "wrong": [
         "furniture",
-        "homework",
-        "luggage"
+        "grammar",
+        "spelling"
        ],
        "also": [
         "with some trepidation i stepped onto the small plane"
@@ -9566,7 +9566,7 @@
    "story": [
     "There was, Vera remembered, some proof: forty years of receipts, buried in a metal box beneath the greenhouse. The box was so [corroded|corroded] that Edith had to [prise|prise] it open with a garden fork. The damp had got there first. Nothing was left but grey pulp.",
     "With the hearing only a day away, Mara was filled with [foreboding|foreboding]. Vera was quite [unperturbed|unperturbed]. \"They want to [ascertain|ascertain] who wrote the books,\" she said. \"Paper can't tell them that. The books can.\"",
-    "In court she asked for nothing but a chair. Casper's lawyer was to open any novel he liked, read from any page, and stop wherever he pleased. He chose the most obscure of them all, and broke off in the middle of a sentence. Vera finished it. Then she went on, without a pause, for eleven pages, and when at last she stopped, the silence seemed to [reverberate|reverberate] around the room."
+    "In court she asked for nothing but a chair. Casper's lawyer was to open any novel he liked, read from any page, and stop wherever he pleased. He chose the most obscure of them all, and broke off in the middle of a sentence. Vera finished it. Then she went on, without a pause, for eleven pages, and when at last she stopped, her last words seemed to [reverberate|reverberate] around the silent room."
    ],
    "words": [
     {
@@ -9870,7 +9870,7 @@
        "wrong": [
         "tomorrow",
         "nowhere",
-        "hardly ever"
+        "next year"
        ],
        "also": [
         "gingerly the children stepped across the frozen playground",
@@ -10019,7 +10019,7 @@
      "meaning": "looking lonely and unhappy",
      "example": "A forlorn puppy waited by the gate.",
      "wrong": [
-      "triumphant",
+      "rectangular",
       "metallic",
       "punctual"
      ],

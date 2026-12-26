@@ -15,6 +15,22 @@ The main session is the lead. When the owner asks for the team, or names a helpe
 
 Small tasks don't need helpers, because each one uses more of the owner's plan.
 
+## Which model does which job
+
+The owner wants Opus 5.6 as the lead and other models for the smaller jobs.
+
+| Model | Jobs |
+|---|---|
+| **Opus 5.6** | The lead: plans, gives orders, checks every result, decides |
+| **Sonnet 5.6** | story-writer, designer, builder and tester |
+| **Haiku 5.5** | quick-helper: running tests, counting, searching, comparing files |
+
+- Give each job to the cheapest model that does it well. Do not start a helper on Opus.
+- The lead checks the work itself, not only the helper's report.
+- If a helper's result is wrong or incomplete, explain the problem and let it try once more. If it fails again, give the job to the next stronger model. The lead does it if no other helper can.
+- Never use Fable: the owner does not have it.
+- After each job, add a row to `../TEAM-RESULTS.md`. After about five rows for one kind of job, move that job to the model that did it best for the least use, and change `model:` in `../.claude/agents/`.
+
 ## Always
 
 - Finish the current stage before adding features from a later one.
