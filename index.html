@@ -256,7 +256,7 @@ body.still *, body.still *::before { animation-play-state: paused !important; } 
 <main id="main" tabindex="-1"></main>
 <script>
 const main = document.querySelector("main");
-let info = null, page = "learn", L = null, course = null, level = null;
+let info = null, page = "learn", L = null, course = null, more = null, level = null;
 
 function el(tag, props = {}, ...kids) {
   const e = document.createElement(tag);
@@ -304,9 +304,9 @@ function wordTable(list) {
 }
 const ownWords = () => info.play.own.length ? [el("h2", {}, "Words you added"), wordTable([...info.play.own].reverse())] : [];
 function storyWords() {
-  const met = course.filter(u => (info.play.done[u.id] || 0) >= 2).flatMap(u => u.words);
+  const met = [...course.filter(u => (info.play.done[u.id] || 0) >= 2).flatMap(u => u.words), ...metMore()];
   if (!met.length) return [];
-  return [el("h2", {}, `${plural(met.length, "word")} from your story`), el("p", { className: "example" }, "The dots show how well you remember each word. Five dots means you know it."), wordTable(met)];
+  return [el("h2", {}, `${plural(met.length, "word")} you have met`), el("p", { className: "example" }, "The dots show how well you remember each word. Five dots means you know it."), wordTable(met)];
 }
 const VOWELS = [["iː", "sheep"], ["ɪ", "ship"], ["e", "bed"], ["æ", "cat"], ["ʌ", "cup"], ["ɑː", "car"], ["ɒ", "hot"], ["ɔː", "door"], ["ʊ", "book"], ["uː", "food"], ["ɜː", "bird"], ["ə", "about"], ["eɪ", "day"], ["aɪ", "time"], ["ɔɪ", "boy"], ["aʊ", "house"], ["əʊ", "home"], ["ɪə", "near"], ["eə", "chair"]];
 const CONSONANTS = [["θ", "think"], ["ð", "this"], ["ʃ", "shoe"], ["ʒ", "vision"], ["tʃ", "cheese"], ["dʒ", "job"], ["ŋ", "sing"], ["v", "very"], ["w", "west"], ["r", "red"], ["l", "light"], ["h", "hat"], ["j", "yes"], ["s", "see"], ["z", "zoo"], ["f", "five"], ["p", "pen"], ["b", "bad"], ["t", "tea"], ["d", "dog"], ["k", "key"], ["g", "go"], ["m", "man"], ["n", "nine"]];
@@ -426,7 +426,8 @@ const pages = {
         el("p", {}, p.today >= goal ? "You reached today's goal. Keep going if you want!" : p.today ? `${goal - p.today} more points to reach today's goal.` : "Do one lesson to start today."), bar,
         due ? el("button", { className: "big", type: "button", onclick: review }, `Review ${plural(due, "word")}`) : null,
         el("button", { className: "big" + (due ? " white" : ""), type: "button", onclick: () => keepGoing() }, "Keep going"),
-        el("p", { className: "example" }, "Mixed practice that never ends. It brings back the words you miss.")))];
+        el("button", { className: "big white", type: "button", onclick: newWords }, "New words"),
+        el("p", { className: "example" }, "No limits: stop when you are tired, not before.")))];
   },
   play() {
     const due = dueWords().length;
@@ -434,6 +435,7 @@ const pages = {
     const game = (icon, name, text, on) => el("button", { className: "game", type: "button", onclick: on, style: `--g:${["#ffc93c", "#a9e5c8", "#ffb9c6", "#bcd5ff", "#dcc8ff"][colour++ % 5]}` }, el("i", { ariaHidden: "true" }, icon), el("b", {}, name), el("span", {}, text));
     return [...title("Play", "Choose a game. You can play as often as you like."), el("div", { className: "games" },
       game("⚡", "Word rush", info.play.best ? `60 seconds. Your best score is ${info.play.best}.` : "60 seconds. How many words can you get?", rush),
+      game("🌱", "New words", `As many as you like. You have met ${metMore().length} of these ${Object.values(more).flat().length}.`, newWords),
       game("♾️", "Keep going", "Mixed practice that never ends.", () => keepGoing()),
       canSpeak() ? game("🎤", "Speak up", "Talk to the people in the story. Talkback listens to you.", speakGame) : null,
       game("👂", "Ship or sheep?", "Hear the difference between similar sounds.", soundGame),
@@ -626,7 +628,7 @@ const byDate = (a, b) => a.next < b.next ? -1 : a.next > b.next ? 1 : 0;
 const isoToday = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 function dueWords() {
   const m = info.play.memory, now = isoToday();
-  const story = [...course.flatMap(u => u.words), ...info.play.own].filter(w => m[w.word] && m[w.word].next <= now && m[w.word].last !== now).map(w => ({ w, next: m[w.word].next }));
+  const story = [...course.flatMap(u => u.words), ...Object.values(more).flat(), ...info.play.own].filter(w => m[w.word] && m[w.word].next <= now && m[w.word].last !== now).map(w => ({ w, next: m[w.word].next }));
   return [...info.reviews.filter(r => r.due).map(w => ({ w, next: w.next, chat: true })), ...story].sort(byDate);
 }
 // Spaced repetition: words come back after 1, 6, 14, 30 and 60 days. Ten at a time, until none are left.
@@ -760,9 +762,18 @@ function courseLesson(u, n, i) {
   return shuffle([...w.map(x => typed(x)), ...old.map(gapFor), pairs(w.slice(0, 4))]);
 }
 const jumpTest = first => shuffle(course.slice(0, first).flatMap(u => u.words)).slice(0, 10).map((w, i) => i % 2 ? gapFor(w) : wordFor(w));
+// New words without end: five at a time, from your level up to C2, then the ones you know least again.
+const metMore = () => Object.values(more).flat().filter(w => info.play.memory[w.word]);
+function newWords() {
+  const order = Object.keys(more), from = order.indexOf(course[current()].level);
+  const fresh = [...order.slice(from), ...order.slice(0, from)].map(l => more[l].filter(w => !info.play.memory[w.word])).find(l => l.length);
+  if (!fresh) return keepGoing();
+  const w = shuffle(fresh).slice(0, 5);
+  start(`New words, ${w[0].level}`, [...w.flatMap(x => [card(x), meaningOf(x)]), ...shuffle([...w.map(gapFor), ...w.slice(0, 2).map(x => typed(x)), pairs(w.slice(0, 4))])], {}, newWords);
+}
 function known() {
   const met = course.filter((u, n) => doneOf(n) >= 2 || n < (info.play.done["course-jump"] || 0));
-  return [...(met.length ? met : [course[0]]).flatMap(u => u.words), ...allWords()];
+  return [...(met.length ? met : [course[0]]).flatMap(u => u.words), ...metMore(), ...allWords()];
 }
 function keepGoing() {
   // Words you missed come first, then a random mix.
@@ -811,7 +822,7 @@ function milestone(before, after) {
 }
 function rush() {
   let score = 0, left = 60, target = null, over = false;
-  const pool = known(), missed = [], got = [];
+  const pool = known().filter(w => w.meaning), missed = [], got = [];
   L = { stop() { over = true; clearInterval(timer); } };
   document.body.classList.add("playing"); scrollTo(0, 0);
   const close = el("button", { type: "button", onclick: leave }, "×"); close.setAttribute("aria-label", "Leave this game");
@@ -962,7 +973,9 @@ async function load() {
     if (!r.ok) throw new Error(body.error);
     info = body;
     if (!course) {
-      course = (await (await fetch("/api/course")).json()).units;
+      const all = await (await fetch("/api/course")).json();
+      course = all.units; more = all.more;
+      for (const list of Object.values(more)) list.forEach(w => w.pool = list);
       course.forEach(u => u.words.forEach(w => w.pool = course.filter(x => x.level === u.level).flatMap(x => x.words)));
     }
     if (!L) draw();

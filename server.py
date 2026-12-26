@@ -122,7 +122,8 @@ def remember(memory, word, right):
 
 def story_words():
     with open(os.path.join(HERE, "course.json"), encoding="utf-8") as f:
-        return {w["word"] for u in json.load(f)["units"] for w in u["words"]}
+        course = json.load(f)
+    return {w["word"] for part in [u["words"] for u in course["units"]] + list(course["more"].values()) for w in part}
 
 
 def save_lesson(folder, unit, number, points, missed=(), known=(), rush=0):
