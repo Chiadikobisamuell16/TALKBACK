@@ -145,6 +145,13 @@ body.playing main { max-width: 800px; min-height: calc(100vh - 128px); margin: 3
 .party { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .party .face { width: 60px; } .badge { width: 96px; height: 116px; border-radius: 48px 48px 4px 4px; display: grid; place-items: center; font: 500 36px/40px var(--serif); background: linear-gradient(#fbdc9c, #efb04a); color: #3b2706; border: 6px solid #dccdb2; }
 .score { font: 500 44px/48px var(--serif); text-align: center; margin: 24px auto 0; font-variant-numeric: tabular-nums; }
 
+/* Missions */
+.missions { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin: 16px 0 24px; } .mission { display: grid; grid-template-columns: 56px 1fr 20px; gap: 16px; align-items: center; padding: 12px 16px 12px 12px; border-radius: 16px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); text-align: left; transition: background-color .15s; } .mission:hover { background: var(--raise); } .mission .face { border-radius: 28px 28px 4px 4px; } .mission b { display: block; font-weight: 500; } .mission span span { color: var(--soft); font-size: 14px; line-height: 20px; }
+.mission > i, .goals i { display: block; flex: none; width: 20px; height: 28px; border-radius: 10px 10px 2px 2px; background: var(--raise); box-shadow: inset 0 0 0 1px var(--edge); transition: background-color .3s; } .mission > i.on, .goals i.on { background: var(--lamp); box-shadow: none; }
+.goals { list-style: none; margin: 8px 0 16px; padding: 0; display: grid; gap: 12px; text-align: left; } .goals li { display: flex; gap: 12px; align-items: center; } .partner .goals { font-size: 14px; line-height: 20px; } .own { display: grid; gap: 8px; margin-bottom: 32px; } .own p { margin: 0; }
+.won { display: flex; gap: 8px; align-items: center; margin: 0; padding: 12px 16px; border-radius: 12px; background: var(--notebg); } .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 760px) { .partner .goals { grid-column: 1 / -1; gap: 8px; margin: 0; } }
+
 /* Randomizer */
 .random { display: grid; justify-items: center; gap: 16px; padding: 24px 0 32px; text-align: center; } .random > * { margin: 0; max-width: 100%; }
 .reel { width: min(480px, 100%); min-height: 96px; padding: 24px; border-radius: 48px 48px 8px 8px; background: var(--raise); box-shadow: inset 0 0 0 1px var(--line); font: 500 40px/48px var(--serif); overflow-wrap: anywhere; transition: background-color .3s; } .reel.on { background: var(--lamp); color: #3b2706; box-shadow: none; }
@@ -417,7 +424,7 @@ async function loadCourse() {
   course.forEach(u => u.words.forEach(w => w.pool = course.filter(x => x.level === u.level).flatMap(x => x.words)));
 }
 // Three quests a day, the same for the whole day. They invite, but never punish.
-const QUESTS = [["Earn 40 points", p => p.today / 40], ["Finish 2 lessons", p => ((p.acts.lesson || 0) + (p.acts.perfect || 0)) / 2], ["Talk to someone in Aldmouth", p => p.acts.talk || 0], ["Play Word rush once", p => p.acts.rush || 0], ["Get 8 words right", p => (p.acts.words || 0) / 8], ["Meet 5 new words", p => p.acts.new || 0], ["Finish a perfect lesson", p => p.acts.perfect || 0], ["Write a short text", p => p.acts.write || 0], ["Click something in the harbour", p => p.acts.toy || 0]];
+const QUESTS = [["Earn 40 points", p => p.today / 40], ["Finish 2 lessons", p => ((p.acts.lesson || 0) + (p.acts.perfect || 0)) / 2], ["Talk to someone in Aldmouth", p => (p.acts.talk || 0) + (p.acts.mission || 0)], ["Play Word rush once", p => p.acts.rush || 0], ["Get 8 words right", p => (p.acts.words || 0) / 8], ["Meet 5 new words", p => p.acts.new || 0], ["Finish a perfect lesson", p => p.acts.perfect || 0], ["Write a short text", p => p.acts.write || 0], ["Click something in the harbour", p => p.acts.toy || 0]];
 function todaysQuests() {
   const can = QUESTS.filter(q => info.canTalk || !/Talk|Write/.test(q[0])), day = Math.floor(new Date(isoToday()) / 864e5);
   return [0, 1, 2].map(i => can[(day * 2 + i * 3) % can.length]).filter((q, i, all) => all.indexOf(q) === i);
@@ -1131,10 +1138,29 @@ function writePage(task) {
     el("div", { className: "row" }, b, count, el("button", { className: "plain", type: "button", onclick: () => writePage() }, "Another topic")), out));
   scrollTo(0, 0); text.focus();
 }
+// Missions: a conversation with a situation and three goals. "role" is only for Claude.
+const MISSIONS = [
+  { id: "phone", who: "Sam", level: "B1", title: "The broken phone", scene: "You bought a phone last week, and now it doesn't work. You have no receipt. Sam is helping in the electronics shop today.", goals: ["Explain what is wrong with the phone", "Say when you bought it and why you have no receipt", "Agree on a repair, a new phone or your money back"], role: "Sam is a shop assistant who needs a receipt by the shop's rules, but can make an exception for a clear, polite customer." },
+  { id: "neighbour", who: "Rosa", level: "B1", title: "The noisy party", scene: "You had a party last night, and Rosa next door couldn't sleep. This morning she is at your door, and she isn't happy.", goals: ["Say sorry for the noise", "Explain what happened", "Promise something that will be different next time"], role: "Rosa is tired and annoyed at first, and becomes warm again when the learner is honest and kind." },
+  { id: "day-off", who: "Paul", level: "B1", title: "A day off", scene: "Your friend is getting married on Friday. You need a day off, but it is a busy week. Paul is your boss.", goals: ["Ask for the day off politely", "Give a clear reason", "Say how your work will still get done"], role: "Paul is the learner's boss. He is fair, but worried about Friday's newspaper." },
+  { id: "bag", who: "Mara", level: "B1", title: "The lost bag", scene: "You left your bag on the bus. Mara answers the phone at the lost property office.", goals: ["Describe the bag and what is in it", "Say where and when you lost it", "Agree when and how you will get it back"], role: "Mara works at the lost property office today. She has three similar bags and needs details to choose the right one." },
+  { id: "interview", who: "Ines", level: "B2", title: "The job interview", scene: "You really want a job in Ines's team. She has ten minutes for you. You can use your real work or studies.", goals: ["Describe one strength with a real example", "Talk honestly about something you want to improve", "Ask Ines a good question about the job"], role: "Ines is a friendly interviewer who asks for examples when an answer is too general." },
+  { id: "heating", who: "Tomas", level: "B2", title: "The cold flat", scene: "Your heating has been broken for four days. Tomas owns the flat, and he thinks it can wait until next week.", goals: ["Explain the problem and how long you have had it", "Say how it affects your life", "Agree on a day for the repair"], role: "Tomas is the landlord. He is kind but slow, and first suggests a warm jumper." },
+  { id: "park", who: "Voss", level: "B2", title: "Save the park", scene: "The city wants to build a car park where the children play. You have a short meeting with the mayor, Clara Voss.", goals: ["Say your main point and one reason", "Give an example of how people use the park", "Answer her worry about money or parking"], role: "Clara Voss wants the car park because shops are losing customers. She changes her mind a little when she hears a good argument." },
+  { id: "idea", who: "Hale", level: "C1", title: "That was my idea", scene: "In a meeting, Viktor Hale presented your idea as his own. Now you are alone with him.", goals: ["Say what happened without attacking him", "Explain why it matters to you", "Agree on what he will do about it"], role: "Viktor Hale did it without thinking. He is defensive at first, then honest." },
+  { id: "boat", who: "Edith", level: "C1", title: "The stubborn sailor", scene: "Edith, who is 81, wants to sail to the lighthouse alone tomorrow. The forecast is bad.", goals: ["Find out why the trip matters so much to her", "Explain the danger without treating her like a child", "Agree on a safer plan"], role: "Edith wants to put flowers at the lighthouse for an old friend, but only says so if she is asked. She hates being told what to do." },
+  { id: "bad-news", who: "Paul", level: "C2", title: "Bad news, well told", scene: "You promised Paul the front page story by six. A key fact turned out to be wrong, and it is already five.", goals: ["Tell him the bad news directly", "Take responsibility without too many excuses", "Persuade him to accept a new plan"], role: "Paul is the learner's editor. He asks sharp questions and respects people who don't hide." }
+];
+const missionDone = id => !!info.play.marks?.["mission-" + id];
 const personName = who => ({ Voss: "Clara Voss", Hale: "Viktor Hale" })[who] || who;
 function choosePerson() {
   if (!info.canTalk) return title("Talk", "To talk with the people in the story, install Claude Code on this Mac and sign in. Then open Talkback again.");
-  return [...title("Who do you want to talk to?", "Have a real conversation. Speak or type, for as long as you like."),
+  const own = el("input", { type: "text", maxLength: 280, placeholder: "I must call my bank about a lost card" }); own.setAttribute("aria-label", "A situation from your own life");
+  return [...title("Talk", "Choose a mission, or just talk for as long as you like."),
+    el("h2", { style: "margin-top:0" }, "Missions"), el("p", {}, `A conversation with something to achieve. You have finished ${MISSIONS.filter(m => missionDone(m.id)).length} of ${MISSIONS.length}.`),
+    el("div", { className: "missions" }, ...MISSIONS.map(m => el("button", { className: "mission", type: "button", onclick: () => briefing(m) }, face(m.who), el("span", {}, el("b", {}, m.title), el("span", {}, `${m.level}, with ${personName(m.who)}`)), el("i", { className: missionDone(m.id) ? "on" : "", role: "img", ariaLabel: missionDone(m.id) ? "Finished" : "Not finished yet" })))),
+    el("form", { className: "own", onsubmit(e) { e.preventDefault(); const t = own.value.trim(); if (t) briefing({ id: "", who: "Mara", level: course[current()].level, title: "Your own mission", scene: t, goals: ["Say clearly what you want or what happened", "Give a reason or a detail", "Agree on what happens next"], role: "Mara plays the other person in this situation, and never says that she is Mara." }); } }, el("p", {}, el("strong", {}, "Practise something real before you do it")), el("div", { className: "sayline" }, own, el("button", { className: "big" }, "Prepare"))),
+    el("h2", {}, "Or just talk"),
     el("div", { className: "people" }, ...Object.keys(CAST).map(who => el("button", { className: "person", type: "button", onclick: () => chooseTopic(who) }, face(who), el("span", {}, el("b", {}, personName(who)), JOBS[who])))),
     el("h2", {}, "Or write something"), el("p", {}, "Write a few sentences, and get clear and friendly corrections."), el("div", { className: "row" }, el("button", { className: "big", type: "button", onclick: () => writePage() }, icon("pen-line"), "Start writing")),
     el("p", { className: "example", style: "margin-top:24px" }, "Your recording stays on this Mac. What you say or write goes to Claude, an AI that plays the characters and can make mistakes.")];
@@ -1147,15 +1173,30 @@ function chooseTopic(who) {
     el("button", { className: "plain", type: "button", onclick: draw }, "Choose another person")));
   scrollTo(0, 0); main.querySelector(".option").focus();
 }
-function converse(who, topic) {
+// One of the learner's own mistakes comes back, so they can say it right this time.
+function oldMistake() {
+  const plain = s => s.replace(/\*\*/g, ""), list = [...info.mistakes.filter(m => !m.Better.includes("/")).map(m => ({ said: plain(m["I said"]), right: plain(m.Better), why: m.Why })), ...info.play.errors.filter(e => e.why && e.said && !e.mended && /^(Talking to|Your writing|Mission)/.test(e.from)).map(e => ({ said: e.said, right: e.right, why: e.why }))].filter(m => m.said.length < 200 && m.right.length < 200);
+  return shuffle(list)[0] || null;
+}
+function briefing(m) {
+  stay = true;
+  const old = oldMistake();
+  main.replaceChildren(el("div", { className: "sheet" }, el("div", { className: "talk" }, face(m.who), el("div", { className: "speech" }, m.title, el("p", { className: "lead", style: "margin-top:8px" }, m.scene))),
+    el("h2", {}, "Your goals"), el("ol", { className: "goals" }, ...m.goals.map(g => el("li", {}, el("i"), g))),
+    old ? el("p", { className: "example" }, "Say it right this time: ", el("strong", {}, old.right)) : null,
+    el("div", { className: "row" }, el("button", { className: "big", type: "button", id: "go", onclick: () => converse(m.who, m.title, { ...m, old }) }, "Start the mission"), el("button", { className: "plain", type: "button", onclick: draw }, "Choose another"))));
+  scrollTo(0, 0); document.getElementById("go").focus();
+}
+function converse(who, topic, mission) {
   stay = false;
-  const turns = [], fixes = [], used = new Set(), lv = course[current()].level;
-  const weak = info.play.memory, words = shuffle(known().filter(w => w.meaning)).sort((a, b) => (weak[a.word]?.step ?? 9) - (weak[b.word]?.step ?? 9)).slice(0, 5);
+  const turns = [], fixes = [], used = new Set(), lv = mission?.level || course[current()].level;
+  const weak = info.play.memory, words = shuffle(known().filter(w => w.meaning)).sort((a, b) => (weak[a.word]?.step ?? 9) - (weak[b.word]?.step ?? 9)).slice(0, mission ? 3 : 5), reached = new Set(), name = mission && !mission.id ? "The other person" : personName(who), place = mission ? `Mission: ${topic}`.slice(0, 80) : `Talking to ${name}`;
+  const won = () => reached.size === 3, forClaude = mission && { scene: mission.scene, goals: mission.goals, role: mission.role, old: mission.old ? { said: mission.old.said, right: mission.old.right } : null };
   let busy = false, over = false, free = false, mine = 0;
   let saved = false;
-  const points = () => Math.min(40, 10 + mine * 2);
-  const keepTalk = () => { saved = true; return post("/api/lesson", { unit: null, number: 0, points: points(), known: [...used], missed: [], act: "talk", errors: fixes.map(f => ({ ask: "", said: f.said, right: f.better, why: f.why, word: "", from: `Talking to ${personName(who)}` })) }); };
-  L = { from: `Talking to ${personName(who)}`, stop() {
+  const points = () => Math.min(40, 10 + mine * 2 + (mission && won() ? 10 : 0));
+  const keepTalk = () => { saved = true; return post("/api/lesson", { unit: null, number: 0, points: points(), known: [...used], missed: [], act: mission && won() ? "mission" : "talk", ...(mission?.id && won() ? { mark: "mission-" + mission.id, score: 1 } : {}), errors: fixes.map(f => ({ ask: "", said: f.said, right: f.better, why: f.why, word: "", from: place })) }); };
+  L = { from: place, stop() {
     over = true; free = false; micWatch = null; main.classList.remove("wide");
     if (mine && !saved) return keepTalk().then(p => { info.play = p; }).catch(() => {}); // the cross saves like Finish
   } };
@@ -1174,10 +1215,14 @@ function converse(who, topic) {
     busy = true; send.disabled = true; alertLine.textContent = "";
     const wait = add(el("p", { className: help ? "idea" : "bubbleline them" }, el("span", { className: "dotsrun" }, el("i"), el("i"), el("i")))); wait.setAttribute("aria-label", "Waiting for an answer");
     try {
-      const a = await post("/api/talk", { who, level: lv, topic, words: words.map(w => w.word), turns: turns.slice(-24), help });
+      const a = await post("/api/talk", { who, level: lv, topic, words: words.map(w => w.word), turns: turns.slice(-24), help, mission: forClaude || null });
       if (over) return;
       wait.remove();
       if (help) { add(el("div", { className: "idea" }, icon("lightbulb"), el("p", {}, a.reply))); return; }
+      if (mission && a.done?.some(n => !reached.has(n))) {
+        a.done.forEach(n => reached.add(n)); drawGoals(); tone(won() ? [523, 659, 784, 1047] : [660, 880]);
+        if (won()) { add(el("p", { className: "won", role: "status" }, icon("check"), "You reached all three goals. Finish now, or keep talking.")); finish.className = "big"; }
+      }
       if (a.better) { a.said = turns.at(-1).text; fixes.push(a); add(el("div", { className: "fix" }, el("p", {}, el("strong", {}, "Better: "), a.better), a.why ? el("p", {}, el("strong", {}, "Why: "), a.why) : null)); }
       turns.push({ me: false, text: a.reply }); mood(turns.length % 3 ? "happy" : ""); line(a.reply, false);
       speak(a.reply, who, listenNow);
@@ -1212,10 +1257,13 @@ function converse(who, topic) {
   const freeButton = el("button", { className: "plain", type: "button", onclick() { setFree(!free); if (free && !document.body.classList.contains("talking")) listenNow(); } });
   function setFree(on) { free = on; if (!on) micWatch = null; freeButton.textContent = on ? "Hands-free is on" : "Turn on hands-free"; freeButton.setAttribute("aria-pressed", on); }
   setFree(false); drawChips();
+  const goals = el("ol", { className: "goals" }), finish = el("button", { className: "plain", type: "button", onclick: end }, "Finish");
+  const drawGoals = () => goals.replaceChildren(...(mission?.goals || []).map((g, i) => { const li = el("li", {}, el("i", { className: reached.has(i + 1) ? "on" : "" }), g); if (reached.has(i + 1)) li.append(el("span", { className: "sr" }, " (reached)")); return li; }));
+  drawGoals();
   const tools = el("div", { className: "tools" }, mike ? freeButton : null,
     el("button", { className: "plain", type: "button", onclick: () => { if (!busy && turns.length) ask(true); } }, "Help me answer"),
     el("button", { className: "plain", type: "button", onclick: () => { const t = turns.filter(x => !x.me).at(-1); if (t) speak(t.text, who); } }, "Say that again"),
-    el("button", { className: "plain", type: "button", onclick: end }, "Finish"));
+    finish);
   async function end() {
     if (over) return;
     if (!mine) return leave();
@@ -1224,16 +1272,21 @@ function converse(who, topic) {
     try { info.play = await keepTalk(); } catch (e) { error = e.message; }
     if (!L) return;
     if (!error) { confetti(); tone([523, 659, 784, 1047]); }
+    const review = mission ? el("div", { className: "feedback", role: "status" }, el("p", {}, "Reading your conversation…")) : null;
+    if (mission) post("/api/debrief", { level: lv, mission: forClaude, turns: turns.slice(-30), reached: [...reached] }).then(a => {
+      const part = (head, ...body) => el("div", {}, el("strong", {}, head), ...body);
+      review.replaceChildren(...[a.good ? part("What worked", el("p", {}, a.good)) : null, a.better ? part("A better way to say it", a.said ? el("p", {}, el("s", {}, a.said)) : null, el("p", {}, a.better, " ", listen(a.better, "Listen"))) : null, a.next ? part("Next time", el("p", {}, a.next)) : null].filter(Boolean));
+    }).catch(() => review.remove());
     const best = fixes.slice(-3), mark = !error && milestone(before, info.play);
-    main.replaceChildren(el("div", { className: "end" }, face(who, "happy"), el("h1", {}, `${personName(who)} enjoyed talking to you`),
+    main.replaceChildren(el("div", { className: "end" }, face(who, "happy"), el("h1", {}, !mission ? `${name} enjoyed talking to you` : won() ? "Mission complete" : `You reached ${reached.size} of 3 goals`), mission ? el("ol", { className: "goals" }, ...mission.goals.map((g, i) => el("li", {}, el("i", { className: reached.has(i + 1) ? "on" : "" }), g))) : null, review,
       error ? el("p", { className: "bad" }, error) : el("p", { className: "points" }, `You earned ${points()} points and ${plural(info.play.newGems, "gem")}`), mark ? el("p", { className: "milestone" }, mark) : null,
       el("p", {}, `You said ${plural(mine, "thing")}.${used.size ? ` You used: ${[...used].join(", ")}.` : ""}`),
       best.length ? el("div", { style: "text-align:left" }, el("h2", {}, "Remember these"), ...best.map(f => el("p", { className: "fix", style: "max-width:none;margin-bottom:8px" }, el("strong", {}, f.better), f.why ? ` ${f.why}` : ""))) : null,
-      el("button", { className: "big", type: "button", id: "go", onclick: () => converse(who, topic) }, "Talk again"), el("button", { className: "plain", type: "button", onclick: leave }, "Stop")));
-    document.getElementById("go").focus();
+      el("button", { className: "big", type: "button", id: "go", onclick: () => mission ? briefing(mission) : converse(who, topic) }, mission ? "Try it again" : "Talk again"), el("button", { className: "plain", type: "button", onclick: leave }, "Stop")));
+    document.getElementById("go").focus({ preventScroll: true }); scrollTo(0, 0);
   }
   main.replaceChildren(el("div", { className: "top" }, close, el("strong", {}, topic)),
-    el("div", { className: "chat" }, el("div", { className: "partner" }, portrait, el("h1", {}, personName(who)), el("p", { className: "example" }, "Try to use these words:"), chips), log),
+    el("div", { className: "chat" }, el("div", { className: "partner" }, portrait, el("h1", {}, name), mission ? goals : null, el("p", { className: "example" }, "Try to use these words:"), chips), log),
     el("div", { className: "foot speakbar" }, alertLine, mike, el("div", { className: "sayline" }, input, send), tools));
   ask(false);
 }
@@ -1442,10 +1495,9 @@ function boats() {
   }
   async function finishGame() {
     if (over) return;
-    over = true; const earned = Math.min(20, score); let error = "";
-    try { info.play = await post("/api/lesson", { unit: null, number: 0, points: earned, act: "boats", missed: [...new Set(missed)], known: [...new Set(got)].filter(x => !missed.includes(x)) }); } catch (e) { error = e.message; }
+    over = true; const earned = Math.min(20, score), best = info.play.marks?.boats || 0; let error = "";
+    try { info.play = await post("/api/lesson", { unit: null, number: 0, points: earned, act: "boats", mark: "boats", score, missed: [...new Set(missed)], known: [...new Set(got)].filter(x => !missed.includes(x)) }); } catch (e) { error = e.message; }
     if (!L) return;
-    let best = 0; try { best = +localStorage.getItem("boats") || 0; if (score > best) localStorage.setItem("boats", score); } catch { /* only a record */ }
     if (score > best) confetti();
     main.classList.remove("wide"); main.replaceChildren(el("div", { className: "end" }, buddy("happy"), el("h1", {}, score > best ? "A new best score" : "The harbour is quiet again"), el("p", { className: "score" }, score),
       error ? el("p", { className: "bad" }, error) : el("p", { className: "points" }, `You earned ${plural(earned, "point")} and ${plural(info.play.newGems, "gem")}`),

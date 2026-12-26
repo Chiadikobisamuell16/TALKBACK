@@ -2,14 +2,14 @@ let BUILT_IN = null; // the course and the small dictionary, loaded with the pag
 // The web version has no server. This file does the same work inside the browser and keeps the progress there.
 const WEB = { key: "talkback", memory: null, works: true, ai: !!window.claude };
 const waitDays = { 1: 1, 2: 6, 3: 14, 4: 30, 5: 60 };
-const gemsFor = { lesson: 3, perfect: 5, new: 3, talk: 3, write: 3, rush: 2, boats: 2, video: 5, quests: 5 };
+const gemsFor = { lesson: 3, perfect: 5, new: 3, talk: 3, write: 3, rush: 2, boats: 2, video: 5, mission: 5, quests: 5 };
 const shopItems = { sea: ["colour", 15], mint: ["colour", 15], rose: ["colour", 15], violet: ["colour", 30], flower: ["extra", 10], moustache: ["extra", 20], pirate: ["hat", 40], space: ["hat", 80] };
 const localDay = (add = 0) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + add); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 function webGame() {
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(WEB.key)); } catch { WEB.works = false; }
   saved = saved && typeof saved === "object" && !Array.isArray(saved) ? saved : WEB.memory || {};
-  return { points: {}, done: {}, weak: {}, best: 0, memory: {}, own: [], acts: {}, errors: [], settings: {}, gems: 0, bought: [], wearing: {}, chapters: [], ...saved };
+  return { points: {}, done: {}, weak: {}, best: 0, memory: {}, own: [], acts: {}, errors: [], settings: {}, gems: 0, bought: [], wearing: {}, marks: {}, chapters: [], ...saved };
 }
 function webSave(g) {
   WEB.memory = g;
@@ -18,7 +18,7 @@ function webSave(g) {
 function webPlay(g = webGame()) {
   let count = 0, back = g.points[localDay()] ? 0 : -1;
   while (g.points[localDay(back)]) { count++; back--; }
-  return { today: g.points[localDay()] || 0, total: Object.values(g.points).reduce((a, b) => a + b, 0), streak: count, done: g.done, weak: g.weak, best: g.best, memory: g.memory, own: g.own, acts: g.acts[localDay()] || {}, errors: g.errors, settings: g.settings, gems: g.gems, bought: g.bought, wearing: g.wearing };
+  return { today: g.points[localDay()] || 0, total: Object.values(g.points).reduce((a, b) => a + b, 0), streak: count, done: g.done, weak: g.weak, best: g.best, memory: g.memory, own: g.own, acts: g.acts[localDay()] || {}, errors: g.errors, settings: g.settings, gems: g.gems, bought: g.bought, wearing: g.wearing, marks: g.marks };
 }
 function webRemember(memory, word, right) {
   const today = localDay(), old = memory[word] || { step: 0, last: "", next: "" };
@@ -26,7 +26,7 @@ function webRemember(memory, word, right) {
   const step = right ? Math.min(5, old.step + 1) : 0;
   memory[word] = { step, last: today, next: localDay(right ? waitDays[step] : 1) };
 }
-function webLesson({ unit = null, number = 0, points = 0, missed = [], known = [], rush = 0, act = "", errors = [], mended = [] }) {
+function webLesson({ unit = null, number = 0, points = 0, missed = [], known = [], rush = 0, act = "", errors = [], mended = [], mark = "", score = 0 }) {
   const g = webGame(), today = localDay();
   let gems = gemsFor[act] || 0;
   if (number === 6 && unit !== "course-jump") { gems = 10; if ((g.done[unit] || 0) >= 6) points = gems = 0; }
@@ -50,6 +50,7 @@ function webLesson({ unit = null, number = 0, points = 0, missed = [], known = [
   for (const w of new Set(missed)) if (story.has(w)) webRemember(g.memory, w, false);
   for (const w of right) if (story.has(w)) webRemember(g.memory, w, true);
   g.best = Math.max(g.best, rush);
+  if (mark) g.marks[mark] = Math.max(g.marks[mark] || 0, score);
   if (unit) g.done[unit] = Math.max(g.done[unit] || 0, number);
   webSave(g);
   return { ...webPlay(g), newGems: gems };
@@ -87,6 +88,7 @@ async function webAnswer(path, body) {
     return aiMeaning(body);
   }
   if (path === "/api/talk") return aiTalk(body);
+  if (path === "/api/debrief") return aiDebrief(body);
   if (path === "/api/write") return aiWrite(body);
   if (path === "/api/chapter") return aiChapter(body);
   if (path === "/api/order") return aiOrder(body);
