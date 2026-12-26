@@ -21,6 +21,12 @@ def main(folder):
     db = sqlite3.connect(path)
     db.executescript("""create table sense(word text, kind text, place int, used int, meaning text, examples text, same text);
                         create table form(form text, word text);""")
+    often = {}  # WordNet counted each meaning in real texts
+    with open(os.path.join(folder, "index.sense"), encoding="latin-1") as f:
+        for line in f:
+            key, _, number, count = line.split()
+            word, rest = key.split("%")
+            often[word, "nvarr"["12345".index(rest[0])] if rest[0] != "5" else "a", int(number) - 1] = int(count)
     for name, kind in KINDS.items():
         lines, licence = {}, []
         with open(os.path.join(folder, "data." + name), encoding="latin-1") as f:
@@ -39,11 +45,11 @@ def main(folder):
                 if line.startswith("  "):
                     continue
                 p = line.split()
-                senses, used = int(p[2]), int(p[3 + int(p[3]) + 2])
+                senses = int(p[2])
                 for place, offset in enumerate(p[-senses:]):
                     meaning, examples, same = lines[offset]
                     db.execute("insert into sense values(?,?,?,?,?,?,?)",
-                               (p[0].replace("_", " "), kind, place, 1 if place < used else 0, meaning, examples, same))
+                               (p[0].replace("_", " "), kind, place, often.get((p[0], p[1], place), 0), meaning, examples, same))
         irregular = os.path.join(folder, name + ".exc")  # only in the full WordNet download
         for line in open(irregular, encoding="latin-1") if os.path.exists(irregular) else []:
             p = line.split()

@@ -4,3 +4,4 @@ game.json
 __pycache__/
 chapters.json
 data/voices/
+backup/

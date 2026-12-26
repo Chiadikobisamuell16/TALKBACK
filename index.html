@@ -332,6 +332,7 @@ body.still *, body.still *::before { animation-play-state: paused !important; } 
 <main id="main" tabindex="-1"></main>
 <script>
 const main = document.querySelector("main");
+let stay = false; // true while you write, choose a topic or read the dictionary: then nothing may redraw the page
 let info = null, page = "learn", L = null, course = null, more = null, level = null;
 
 function el(tag, props = {}, ...kids) {
@@ -809,11 +810,16 @@ const build = (sentence, prompt, more = {}) => ready => {
       line.querySelectorAll("button").forEach(b => b.disabled = true); bank.querySelectorAll("button").forEach(b => b.disabled = true);
       const mine = chosen.map(c => c.text);
       // "Today I caught up..." is as good as "I caught up... today".
-      const moved = /^(today|now)$/i.test(target.at(-1)) && !more.audioOnly && same(mine, [target.at(-1), ...target.slice(0, -1)]);
-      return { right: same(mine, target) || moved, show: sentence.replace(/\*\*/g, ""), note: more.note, said: mine.join(" "), ask: more.audioOnly ? "Build what you hear" : null };
+      const plain = sentence.replace(/\*\*/g, ""), moved = /^(today|now)$/i.test(target.at(-1)) && !more.audioOnly && same(mine, [target.at(-1), ...target.slice(0, -1)]);
+      const other = !more.audioOnly && !same(mine, target) && (moved || (more.also || []).some(x => same(mine, x.split(" "))));
+      const answer = ok => ({ right: ok, show: plain, note: more.note || (ok && !same(mine, target) ? `That order is right too. Another way: ${plain}` : ""), said: mine.join(" "), ask: more.audioOnly ? "Build what you hear" : null });
+      const sorted = a => a.map(x => x.toLowerCase()).sort().join(" ");
+      // The orders of the course sentences are known. For other sentences, Claude checks an unusual order.
+      if (same(mine, target) || other || more.audioOnly || more.also || !info.canTalk || sorted(mine) !== sorted(target)) return answer(same(mine, target) || other);
+      return post("/api/order", { sentence: plain, mine: mine.join(" ") }).then(a => answer(a.ok), () => answer(false));
     } };
 };
-const sentenceOf = w => build(w.example, () => talk(`Use "${w.word}"`, el("p", { className: "example" }, short(w))));
+const sentenceOf = w => build(w.example, () => talk(`Use "${w.word}"`, el("p", { className: "example" }, short(w))), { also: w.also });
 const dictation = w => {
   const used = new Set(tokens(w.example).map(t => t.toLowerCase()));
   const extra = [...new Set(others(w, 4).flatMap(x => tokens(x.example)))].filter(t => !used.has(t.toLowerCase()));
@@ -868,7 +874,8 @@ const isoToday = () => { const d = new Date(); return new Date(d - d.getTimezone
 function dueWords() {
   const m = info.play.memory, now = isoToday();
   const story = [...course.flatMap(u => u.words), ...Object.values(more).flat(), ...info.play.own].filter(w => m[w.word] && m[w.word].next <= now && m[w.word].last !== now).map(w => ({ w, next: m[w.word].next }));
-  return [...info.reviews.filter(r => r.due).map(w => ({ w, next: w.next, chat: true })), ...story].sort(byDate);
+  const all = [...info.reviews.filter(r => r.due).map(w => ({ w, next: w.next, chat: true })), ...story];
+  return all.filter((d, i) => all.findIndex(x => x.w.word.toLowerCase() === d.w.word.toLowerCase()) === i).sort(byDate);
 }
 // Spaced repetition: words come back after 1, 6, 14, 30 and 60 days. Ten at a time, until none are left.
 function review() { start("Word review", dueWords().slice(0, 10).map(d => typed(d.w, d.chat)), {}, dueWords().length > 10 ? review : null); }
@@ -879,16 +886,22 @@ let micWatch = null; // hands-free talking listens for the end of your sentence
 window.micLevel = v => { document.documentElement.style.setProperty("--lv", v); micWatch?.(v); };
 const plainWords = s => s.toLowerCase().replace(/[’]/g, "'").replace(/-/g, " ").replace(/[^a-z0-9' ]/g, "").split(/\s+/).filter(Boolean);
 function micBox(onText) {
-  let on = false, busy = false;
+  let on = false, busy = false, clock = null;
   const note = el("p", { role: "status" }, "Click the microphone and speak.");
   const b = el("button", { className: "micbutton", type: "button" }, "🎤");
-  const set = (recording, text) => { on = recording; b.classList.toggle("on", on); document.body.classList.toggle("recording", on); b.textContent = on ? "⏹" : "🎤"; b.setAttribute("aria-label", on ? "Stop recording" : "Start recording"); note.textContent = text; if (!on) micLevel(0); };
+  const set = (recording, text) => { on = recording; b.classList.toggle("on", on); document.body.classList.toggle("recording", on); b.textContent = on ? "⏹" : "🎤"; b.setAttribute("aria-label", on ? "Stop recording" : "Start recording"); note.textContent = text; if (!on) micLevel(0); clearInterval(clock); };
   b.setAttribute("aria-label", "Start recording");
   b.onclick = async () => {
     if (busy) return;
     busy = true;
     try {
-      if (!on) { hush(); await mic.postMessage("start"); set(true, "I'm listening. Click again when you finish."); }
+      if (!on) { hush(); await mic.postMessage("start"); set(true, "I'm listening. Click again when you finish.");
+        let left = 85; // the recording may last 90 seconds, so it is sent just before that
+        clock = setInterval(() => {
+          if (!b.isConnected) return clearInterval(clock);
+          if (--left <= 15 && left > 0) note.textContent = `${plural(left, "second")} left. Finish your sentence.`;
+          if (left <= 0) { clearInterval(clock); b.click(); }
+        }, 1000); }
       else {
         const sound = await mic.postMessage("stop"); set(false, "One moment…");
         const r = await fetch("/api/speech", { method: "POST", headers: { "Content-Type": "audio/wav" }, body: Uint8Array.from(atob(sound), c => c.charCodeAt(0)) }), body = await r.json();
@@ -1042,6 +1055,7 @@ const TASKS = {
   C2: ["Is it ever right to break the law?", "Argue against an opinion that you actually hold.", "How should a city remember an unfair past?", "Write the opening of a novel set in Aldmouth."]
 };
 function writePage(task) {
+  stay = true;
   const lv = level || course[current()].level, own = el("input", { type: "text", maxLength: 280, placeholder: "Or write your own topic…" });
   own.setAttribute("aria-label", "Your own topic");
   if (!task) {
@@ -1088,6 +1102,7 @@ function choosePerson() {
     el("p", { className: "example", style: "margin-top:24px" }, "Your recording stays on this Mac. What you say or write goes to Claude, an AI that plays the characters and can make mistakes.")];
 }
 function chooseTopic(who) {
+  stay = true;
   main.replaceChildren(el("div", { className: "sheet" }, el("div", { className: "talk" }, face(who, "happy"), el("div", { className: "speech" }, "What shall we talk about?")),
     el("div", { className: "topics" }, ...TOPICS[who].map(t => el("button", { className: "option", type: "button", onclick: () => converse(who, t) }, t)),
       el("button", { className: "option", type: "button", onclick: () => converse(who, shuffle(Object.values(TOPICS).flat())[0]) }, "🎲 Surprise me")),
@@ -1095,10 +1110,17 @@ function chooseTopic(who) {
   scrollTo(0, 0); main.querySelector(".option").focus();
 }
 function converse(who, topic) {
+  stay = false;
   const turns = [], fixes = [], used = new Set(), lv = course[current()].level;
   const weak = info.play.memory, words = shuffle(known().filter(w => w.meaning)).sort((a, b) => (weak[a.word]?.step ?? 9) - (weak[b.word]?.step ?? 9)).slice(0, 5);
   let busy = false, over = false, free = false, mine = 0;
-  L = { from: `Talking to ${personName(who)}`, stop() { over = true; free = false; micWatch = null; main.classList.remove("wide"); } };
+  let saved = false;
+  const points = () => Math.min(40, 10 + mine * 2);
+  const keepTalk = () => { saved = true; return post("/api/lesson", { unit: null, number: 0, points: points(), known: [...used], missed: [], act: "talk", errors: fixes.map(f => ({ ask: "", said: f.said, right: f.better, why: f.why, word: "", from: `Talking to ${personName(who)}` })) }); };
+  L = { from: `Talking to ${personName(who)}`, stop() {
+    over = true; free = false; micWatch = null; main.classList.remove("wide");
+    if (mine && !saved) return keepTalk().then(p => { info.play = p; }).catch(() => {}); // the cross saves like Finish
+  } };
   document.body.classList.add("playing"); main.classList.add("wide"); scrollTo(0, 0);
   const close = el("button", { type: "button", onclick: leave }, "×"); close.setAttribute("aria-label", "Leave this conversation");
   const portrait = el("div", {}, face(who)), log = el("div", { className: "log", role: "log" }), alertLine = el("p", { className: "bad", role: "alert" });
@@ -1159,14 +1181,14 @@ function converse(who, topic) {
   async function end() {
     if (over) return;
     if (!mine) return leave();
-    stopAll(); L.stop();
-    const before = info.play, points = Math.min(40, 10 + mine * 2); let error = "";
-    try { info.play = await post("/api/lesson", { unit: null, number: 0, points, known: [...used], missed: [], act: "talk", errors: fixes.map(f => ({ ask: "", said: f.said, right: f.better, why: f.why, word: "", from: `Talking to ${personName(who)}` })) }); } catch (e) { error = e.message; }
+    stopAll(); saved = true; L.stop();
+    const before = info.play; let error = "";
+    try { info.play = await keepTalk(); } catch (e) { error = e.message; }
     if (!L) return;
     if (!error) { confetti(); tone([523, 659, 784, 1047]); }
     const best = fixes.slice(-3), mark = !error && milestone(before, info.play);
     main.replaceChildren(el("div", { className: "end" }, face(who, "happy"), el("h1", {}, `${personName(who)} enjoyed talking to you!`),
-      error ? el("p", { className: "bad" }, error) : el("p", { className: "points" }, `You earned ${points} points and 💎 ${info.play.newGems}`), mark ? el("p", { className: "milestone" }, mark) : null,
+      error ? el("p", { className: "bad" }, error) : el("p", { className: "points" }, `You earned ${points()} points and 💎 ${info.play.newGems}`), mark ? el("p", { className: "milestone" }, mark) : null,
       el("p", {}, `You said ${plural(mine, "thing")}.${used.size ? ` You used: ${[...used].join(", ")}.` : ""}`),
       best.length ? el("div", { style: "text-align:left" }, el("h2", {}, "Remember these"), ...best.map(f => el("p", { className: "fix", style: "max-width:none;margin-bottom:8px" }, el("strong", {}, f.better), f.why ? ` ${f.why}` : ""))) : null,
       el("button", { className: "big", type: "button", id: "go", onclick: () => converse(who, topic) }, "Talk again"), el("button", { className: "plain", type: "button", onclick: leave }, "Stop")));
@@ -1183,7 +1205,7 @@ function dictionary() {
   const input = el("input", { type: "search", autocomplete: "off", spellcheck: false, placeholder: "resilient…" }), out = el("div", { role: "status" });
   input.setAttribute("aria-label", "Word to look up");
   async function find(word) {
-    input.value = word; out.replaceChildren();
+    input.value = word; out.replaceChildren(); stay = !!word.trim();
     if (!word.trim()) return;
     let list;
     try { list = await (await fetch("/api/word?q=" + encodeURIComponent(word))).json(); } catch { out.append(el("p", { className: "bad" }, "The dictionary did not open. Close Talkback and open it again.")); return; }
@@ -1348,6 +1370,7 @@ function mistakeLesson() {
 }
 
 function start(name, list, save, again) {
+  stay = false;
   L = { name, from: course.find(u => u.id === save.unit)?.title || name, save, again, queue: list.map(make => ({ make, first: true })), total: list.length, done: 0, right: 0, asked: 0, combo: 0, missed: new Set(), known: new Set(), errors: [], mended: [] };
   toyCard?.remove();
   document.body.classList.add("playing");
@@ -1356,8 +1379,13 @@ function start(name, list, save, again) {
 }
 function stopAll() { hush(); if (document.body.classList.contains("recording")) { mic.postMessage("stop").catch(() => {}); document.body.classList.remove("recording"); micLevel(0); } }
 function leave() {
-  if (L?.errors?.length && !document.querySelector(".end")) post("/api/lesson", { unit: null, number: 0, points: 0, errors: L.errors, missed: [...L.missed], mended: L.mended }).then(p => info.play = p).catch(() => {}); // mistakes stay, even when you stop early
-  stopAll(); L?.stop?.(); L = null; document.body.classList.remove("playing"); load(); }
+  let early = null;
+  if (L?.errors?.length && !document.querySelector(".end")) early = post("/api/lesson", { unit: null, number: 0, points: 0, errors: L.errors, missed: [...L.missed], mended: L.mended }).then(p => info.play = p).catch(() => {}); // mistakes stay, even when you stop early
+  stopAll();
+  const saving = L?.stop?.();
+  L = null; document.body.classList.remove("playing");
+  Promise.all([early, saving]).then(load); // first save, then show the new points
+}
 function step() {
   toyCard?.remove();
   if (!L.queue.length) return finish();
@@ -1373,7 +1401,12 @@ function step() {
   const next = () => { if (button.disabled) return; button.disabled = true; L.queue.shift(); step(); }; // never count a double click
   let quit = null;
   async function check(gaveUp) {
-    const res = ex.check(gaveUp === true);
+    let res = ex.check(gaveUp === true);
+    if (res instanceof Promise) {
+      button.disabled = true; button.textContent = "Checking…";
+      res = await res;
+      if (!L || L.queue[0] !== item || !button.isConnected) return; // the lesson was closed
+    }
     if (res.skip) { L.done++; return next(); }
     if (res.again) { message.replaceChildren(...[el("p", { className: "result bad" }, res.again), quit].filter(Boolean)); return; }
     button.disabled = true;
@@ -1432,6 +1465,7 @@ async function finish() {
 }
 async function post(url, body) {
   let r;
+  if (body.errors) body = { ...body, errors: body.errors.slice(-400).map(e => Object.fromEntries(Object.entries(e).map(([k, v]) => [k, String(v).slice(0, 2000)]))) };
   try { r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); }
   catch { throw new Error("Talkback lost its connection. Close it and open it again."); }
   const answer = await r.json();
@@ -1445,6 +1479,7 @@ addEventListener("keydown", e => {
   else if (!typing && /^[1-4]$/.test(e.key) && !main.querySelector(".pairs")) { const o = main.querySelectorAll(".option")[e.key - 1]; if (o && !o.disabled) { o.click(); o.focus(); } }
 });
 function draw() {
+  stay = false;
   document.querySelectorAll("nav button").forEach(b => b.dataset.page === page ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   const p = info.play;
   document.querySelector(".phone").hidden = info.onPhone;
@@ -1462,13 +1497,14 @@ async function load() {
     if (!course) {
       await loadCourse();
     }
-    if (!L) draw();
+    if (!L && !stay) draw();
   } catch (e) {
+    if (stay) return;
     main.replaceChildren(el("p", { className: "error", role: "alert" }, e instanceof TypeError && !info ? "Talkback cannot open your files. Close it and open it again." : e.message));
   }
 }
 const calm = document.getElementById("calm");
-document.querySelector(".phone").onclick = () => { page = "phone"; scrollTo(0, 0); load(); };
+document.querySelector(".phone").onclick = () => { page = "phone"; stay = false; scrollTo(0, 0); load(); };
 // The look and the moving picture are saved with your progress.
 const nightNow = matchMedia("(prefers-color-scheme: dark)"), lookButton = document.getElementById("look");
 let settings = { look: "auto", still: false };
@@ -1484,11 +1520,11 @@ lookButton.onclick = () => setSettings({ look: document.documentElement.classLis
 nightNow.addEventListener("change", applySettings);
 applySettings();
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
-  page = b.dataset.page; toyCard?.remove();
+  page = b.dataset.page; stay = false; toyCard?.remove();
   scrollTo(0, 0); load();
 });
 // Show changes made in the chat, but never interrupt a lesson.
-addEventListener("focus", () => { if (!L) load(); });
+addEventListener("focus", () => { if (!L && !stay) load(); });
 load();
 </script>
 </body>
