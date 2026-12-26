@@ -72,19 +72,31 @@ input, textarea { width: 100%; font: inherit; font-size: 18px; color: var(--ink)
 
 /* The street */
 #scene { position: fixed; inset: 0 0 0 248px; z-index: -1; overflow: hidden; } #scene svg { width: 100%; height: 100%; display: block; } body:not(.street-page):not(.playing) #scene { display: none; }
-main:has(.street) { max-width: none; padding: 0; }
+main:has(.road) { max-width: none; padding: 0; }
 .hero { padding: 40px 40px 0; color: var(--cream); } .hero h1 { font-size: 44px; line-height: 48px; letter-spacing: -.02em; } .hero .lead { color: #e4ddd0; margin: 8px 0 20px; font-size: 18px; line-height: 28px; }
 .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; } .hero .levels { background: rgb(13 16 22 / .5); } .hero .levels button { color: #e4ddd0; } .hero .levels button[aria-pressed=true] { background: var(--cream); color: #1d2430; }
 .hero .big { background: var(--cream); color: #1d2430; } .lights { margin-left: auto; font-variant-numeric: tabular-nums; }
-.street { display: flex; align-items: flex-end; gap: 28px; overflow-x: auto; scroll-snap-type: x proximity; padding: 32px 40px 0; scrollbar-width: none; position: relative; }
-.house { flex: none; width: min(408px, 84vw); scroll-snap-align: center; position: relative; color: var(--cream); --wall: #6b4036; --trim: #dccdb2; }
+.town { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; padding: 24px 40px 96px; align-items: start; } .legs { width: 100%; max-width: 440px; margin: 0 auto; }
+.leg { color: var(--cream); --wall: #6b4036; --trim: #dccdb2; } .leg + .leg, .plot { margin-top: 48px; }
+.banner { position: sticky; top: 12px; z-index: 4; display: flex; align-items: stretch; justify-content: space-between; gap: 12px; background: var(--wall); border-radius: 12px; padding: 16px 12px 16px 20px; box-shadow: 0 0 0 1px rgb(247 240 227 / .16), 0 4px 12px rgb(0 0 0 / .3); } .banner h2 { font-size: 24px; line-height: 28px; margin: 0; } .banner p { font-size: 14px; line-height: 20px; }
+.banner .lamps5 { display: flex; align-items: center; gap: 4px; margin-top: 8px; } .lamps5 i { width: 12px; height: 16px; border-radius: 6px 6px 1px 1px; background: rgb(13 16 22 / .45); } .lamps5 i.on { background: var(--lamp); } .lamps5 span { margin-left: 8px; } .notes { display: grid; place-items: center; align-self: center; flex: none; width: 48px; height: 48px; border-radius: 10px; background: rgb(13 16 22 / .3); }
+.road { position: relative; height: 800px; } .road > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; fill: none; } .road .dash { stroke: rgb(247 240 227 / .28); stroke-width: 3; stroke-dasharray: 12 12; } .road .way { stroke: var(--lamp); stroke-width: 5; stroke-linecap: round; transition: stroke-dashoffset 1.2s var(--ease); }
+.road > .window, .passer, .road > .guide { position: absolute; transform: translate(-50%, -50%); } .road > .window { width: 96px; justify-items: center; } .road .pane { width: 76px; height: 84px; margin: 0 auto; border-radius: 38px 38px 6px 6px; } .road .cap { min-height: 0; width: max-content; margin-top: 4px; justify-self: center; padding: 4px 8px; border-radius: 6px; background: rgb(13 16 22 / .82); }
+.window.shut .pane { background: #232a35; border-color: #8b8575; color: #8d97a6; } .window.shut .pane::after { opacity: .35; } .window.shut .pane .icon { background: #232a35; } .road .window.open { z-index: 2; } .road .window.open .pane { width: 92px; height: 100px; border-radius: 46px 46px 6px 6px; background: #1b222e; }
+.startflag { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); padding: 4px 16px; border-radius: 8px; background: var(--lamp); color: #2b1d02; font-size: 16px; line-height: 24px; font-weight: 600; } .startflag::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -6px; border: 6px solid transparent; border-top-color: var(--lamp); border-bottom: 0; }
+.passer { width: 64px; } .passer .face { border-radius: 32px 32px 6px 6px; border: 3px solid var(--trim); } .passer.shut { filter: brightness(.6) saturate(.4); }
+.tip { position: absolute; left: 50%; transform: translateX(-50%); z-index: 3; width: min(300px, 92%); display: grid; gap: 4px; justify-items: start; padding: 16px 20px; border-radius: 12px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgb(0 0 0 / .3); } .tip strong { font: 500 20px/28px var(--serif); } .tip .big { margin-top: 8px; width: 100%; }
+.home-end { position: relative; width: 264px; margin: -1px auto 0; } .home-end .roof { width: calc(100% + 20px); margin: 0 -10px -1px; } .home-end .wall { display: grid; grid-template-columns: 1fr 88px 1fr; gap: 16px; align-items: end; padding: 16px 16px 0; border-bottom-width: 8px; border-radius: 0; } .home-end .window { position: relative; } .home-end .window:not(.door) { align-self: start; } .home-end .window:not(.door) .pane { height: 56px; }
+.tolesson { position: fixed; right: 32px; bottom: 24px; z-index: 5; box-shadow: 0 4px 16px rgb(0 0 0 / .35); } .tolesson[hidden] { display: none; }
+.daily { order: 2; position: sticky; top: 24px; background: var(--bg); border-radius: 16px; padding: 24px; } .daily summary { display: none; } .daily h2 { margin-top: 0; } .daily .side { margin-top: 20px; } .daily .quests li { grid-template-columns: 16px 1fr 72px; gap: 12px; }
+.notesheet { width: min(520px, calc(100vw - 32px)); max-height: min(720px, 86vh); border: 0; border-radius: 16px; padding: 24px; background: var(--bg); color: var(--ink); } .notesheet::backdrop { background: rgb(13 16 22 / .6); } .notesheet li { display: flex; justify-content: space-between; gap: 12px; padding: 16px 0 8px; border-top: 1px solid var(--line); } .notesheet strong { font: 500 20px/28px var(--serif); } .sheethead { display: flex; justify-content: space-between; align-items: center; } .sheethead h2 { margin: 0; } .shutit { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -12px; }
+nav [data-page=more] { display: none; } .morelist { display: grid; margin-bottom: 8px; } .morerow { display: grid; grid-template-columns: 24px 1fr 20px; gap: 16px; align-items: center; min-height: 64px; border-top: 1px solid var(--line); } .morerow b, .setrow b { display: block; font-weight: 500; } .morerow span span { color: var(--soft); font-size: 14px; line-height: 20px; } .morerow > .icon { color: var(--mute); } .setrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 0; border-top: 1px solid var(--line); }
 .roof { display: block; width: calc(100% + 32px); margin: 0 -16px -1px; } .roof text { font: 500 21px var(--serif); letter-spacing: .02em; }
 .wall { background-color: var(--wall); padding: 16px 24px 0; border-bottom: 12px solid #22262f; }
 .k-gable .wall, .k-step .wall { background-image: linear-gradient(rgb(0 0 0 / .14) 1px, transparent 1px), linear-gradient(90deg, rgb(0 0 0 / .1) 1px, transparent 1px); background-size: 100% 12px, 24px 24px; }
 .k-boat .wall, .k-cottage .wall { background-image: linear-gradient(rgb(0 0 0 / .18) 1px, transparent 1px); background-size: 100% 16px; }
 .k-press { --wall: #3d4b62; } .k-depot { --wall: #705328; } .k-cottage { --wall: #475845; } .k-boat { --wall: #30455a; } .k-light { --wall: #555a67; } .k-step { --wall: #5b4350; }
 .wall h2 { font-size: 24px; line-height: 28px; margin: 0; } .wall > p { font-size: 14px; line-height: 20px; margin-top: 4px; color: #efe6d6; }
-.windows { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 20px; margin-top: 16px; align-items: end; }
 .window { display: grid; gap: 4px; width: 100%; text-align: center; font-size: 13px; line-height: 16px; font-weight: 500; color: var(--cream); } .cap { min-height: 32px; display: grid; place-items: start center; }
 .pane { position: relative; display: grid; place-items: center; height: 88px; border: 4px solid var(--trim); border-bottom-width: 8px; border-radius: 4px 4px 0 0; background: #1b222e; overflow: hidden; color: #aeb8c8; transition: background-color .15s, transform .15s var(--ease); }
 .k-gable .pane, .k-step .pane, .k-light .pane { border-radius: 44px 44px 0 0; }
@@ -94,13 +106,9 @@ main:has(.street) { max-width: none; padding: 0; }
 .window.open .pane { outline: 3px solid var(--lamp); outline-offset: 2px; color: var(--lamp); } .window.open .cap { color: #fbdc9c; }
 .door .pane { height: 120px; border-radius: 4px 4px 0 0; border-bottom-width: 0; background: #2a2f3a; } .door .pane::after { inset: 32px 12px 12px; background: none; border: 2px solid rgb(247 240 227 / .22); border-radius: 2px; box-shadow: 0 -24px 0 -2px rgb(247 240 227 / .12); }
 .door .pane .icon { background: none; } .door.lit .pane { background: linear-gradient(#fbdc9c, #efb04a); color: #4a3108; } .door.lit .pane::after { display: none; } .door .cap { display: none; } .knob { position: absolute; right: 20px; top: 64px; width: 8px; height: 8px; border-radius: 50%; background: #dccdb2; }
-.house.locked .wall, .house.locked .roof { filter: brightness(.74) saturate(.55); } .house.locked .cap { color: #fff; }
-.guide { position: absolute; right: -52px; bottom: 8px; width: 72px; cursor: pointer; z-index: 2; } .hey { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 176px; background: var(--card); color: var(--ink); border-radius: 10px; padding: 8px 12px; font-size: 14px; line-height: 20px; z-index: 3; }
-.post { pointer-events: none; flex: none; width: 24px; align-self: flex-end; } .post svg { display: block; width: 100%; }
-.plot { align-self: flex-end; background: var(--card); color: var(--ink); border-radius: 16px 16px 0 0; padding: 32px; display: grid; gap: 12px; justify-items: start; align-content: center; min-height: 320px; } .plot h2 { margin: 0; } .plot p { color: var(--soft); }
-.quay { height: 20px; background: linear-gradient(90deg, rgb(0 0 0 / .3) 2px, transparent 2px) 0 0 / 72px 100%, #4a505c; border-top: 4px solid #6a717e; }
-.below { position: relative; background: var(--bg); display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; padding: 40px 40px 80px; align-items: start; } .below h2 { margin-top: 0; }
-.streetnav { display: flex; gap: 8px; } .streetnav button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: rgb(13 16 22 / .5); color: var(--cream); }
+.leg.locked .banner, .leg.locked .home-end { filter: brightness(.74) saturate(.55); }
+.guide { width: 72px; cursor: pointer; z-index: 2; } .hey { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 176px; background: var(--card); color: var(--ink); border-radius: 10px; padding: 8px 12px; font-size: 14px; line-height: 20px; z-index: 3; }
+.plot { background: var(--card); color: var(--ink); border-radius: 16px; padding: 32px; display: grid; gap: 12px; justify-items: start; align-content: center; } .plot h2 { margin: 0; } .plot p { color: var(--soft); }
 .quests li { display: grid; grid-template-columns: 16px 1fr 112px; gap: 16px; align-items: center; min-height: 48px; border-top: 1px solid var(--line); } .quests li:first-child { border-top: 0; } .quests li > span:last-child { text-align: right; color: var(--mute); font-size: 14px; }
 .pip { width: 16px; height: 20px; border-radius: 8px 8px 2px 2px; background: var(--raise); box-shadow: inset 0 0 0 1px var(--edge); } .did .pip { background: var(--lamp); box-shadow: none; } .quests li.did { color: var(--soft); }
 .side { display: grid; gap: 12px; } .side .big { width: 100%; } .side .goal { margin-bottom: 8px; } .side .buddy { display: none; }
@@ -193,18 +201,19 @@ body.playing main { max-width: 800px; min-height: calc(100vh - 128px); margin: 3
   .lid { animation: blink 5s infinite; } @keyframes blink { 0%, 96%, 100% { opacity: 0; } 97%, 99% { opacity: 1; } } .shake { animation: shake .3s; } @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
   .switch .pane { animation: switchon 1.1s steps(1); } @keyframes switchon { 0%, 22%, 40% { background: #1b222e; } 12%, 31%, 55% { background: #f2b84b; } }
   .bus { animation: bus 40s infinite linear; } @keyframes bus { from { transform: translateX(-160px); } to { transform: translateX(1300px); } } .boat { animation: bob 5s infinite alternate ease-in-out; transform-origin: 860px 690px; } @keyframes bob { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg) translateY(3px); } } .cloud { animation: cloud 160s infinite linear; } @keyframes cloud { from { transform: translateX(-400px); } to { transform: translateX(1300px); } } .rain { animation: rain .9s infinite linear; } @keyframes rain { to { transform: translate(-20px, 80px); } }
-  .dotsrun i { animation: wait 1s infinite; } .dotsrun i:nth-child(2) { animation-delay: .15s; } .dotsrun i:nth-child(3) { animation-delay: .3s; } @keyframes wait { 50% { opacity: .3; } } .confetti { animation: fall 2.4s cubic-bezier(.3, .2, .7, 1) forwards; } @keyframes fall { to { transform: translateY(108vh) rotate(420deg); } } .street { scroll-behavior: smooth; }
+  .dotsrun i { animation: wait 1s infinite; } .dotsrun i:nth-child(2) { animation-delay: .15s; } .dotsrun i:nth-child(3) { animation-delay: .3s; } @keyframes wait { 50% { opacity: .3; } } .confetti { animation: fall 2.4s cubic-bezier(.3, .2, .7, 1) forwards; } @keyframes fall { to { transform: translateY(108vh) rotate(420deg); } }
 }
 @media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
 body.still *, body.still *::before { animation-play-state: paused !important; } body.still .stage { animation: none !important; }
-@media (max-width: 1080px) { .below { grid-template-columns: 1fr; gap: 40px; } .side { max-width: 420px; } }
+@media (max-width: 1080px) { .town { grid-template-columns: minmax(0, 1fr); gap: 20px; } .daily { order: 0; position: static; width: 100%; max-width: 440px; margin: 0 auto; padding: 0 20px; } .daily[open] { padding-bottom: 20px; }
+  .daily summary { display: grid; grid-template-columns: auto auto 1fr; gap: 12px; align-items: center; min-height: 52px; cursor: pointer; list-style: none; font-size: 14px; color: var(--soft); } .daily summary::-webkit-details-marker { display: none; } .daily summary span:first-child { font: 500 20px/28px var(--serif); color: var(--ink); } .side { max-width: none; } }
 @media (max-width: 760px) {
   #scene [data-toy=sky] { display: none; }
   body { padding: 0 0 72px; } body.playing { padding: 0; } #scene { left: 0; } main { padding: 24px 20px 48px; } h1 { font-size: 28px; line-height: 36px; }
   body > header { position: static; width: auto; flex-direction: row; align-items: center; padding: 12px 20px; gap: 16px; border: 0; border-bottom: 1px solid var(--line); overflow: visible; } .name { font-size: 20px; padding: 0; gap: 8px; } .logo { width: 20px; }
   .stats { display: flex; gap: 16px; margin-left: auto; padding: 0; } .stats > * { gap: 4px; width: auto; font-size: 0; } .stats b { font-size: 14px; margin: 0; } .calm { display: none; }
   nav { position: fixed; inset: auto 0 0 0; display: flex; justify-content: space-around; gap: 0; background: var(--deep); padding: 8px 4px calc(8px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); z-index: 6; } nav button { flex-direction: column; justify-content: center; gap: 4px; height: 48px; padding: 0 4px; font-size: 12px; line-height: 16px; } nav button[aria-current] { background: none; }
-  .hero { padding: 24px 20px 0; } .hero h1 { font-size: 36px; line-height: 40px; } .hero .lead { font-size: 16px; line-height: 24px; } .lights { margin-left: 0; } .streetnav { display: none; } .street { padding: 24px 20px 0; gap: 20px; } .wall { padding: 16px 16px 0; } .windows { gap: 12px; } .below { padding: 32px 20px 48px; } .guide { right: -32px; width: 56px; }
+  .hero { padding: 24px 20px 0; } .hero h1 { font-size: 36px; line-height: 40px; } .hero .lead { font-size: 16px; line-height: 24px; } .town { padding: 16px 16px 48px; } .banner { top: 8px; } .guide { width: 64px; } .tolesson { right: 16px; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } nav [data-page=sounds], nav [data-page=today], nav [data-page=progress] { display: none !important; } nav [data-page=more] { display: flex; } .hero .lead { margin: 4px 0 12px; }
   .games { grid-template-columns: 1fr; gap: 12px; } .game, .game:nth-child(-n+2) { grid-column: auto; padding: 20px; } .words > li { grid-template-columns: 1fr; } .quests li { grid-template-columns: 16px 1fr 72px; } .talk { gap: 16px; } .talk .buddy { width: 80px; } .talk .face { border-radius: 40px 40px 4px 4px; } .speech { font-size: 20px; line-height: 32px; } body.playing main { padding: 16px 20px 0; margin: 0; min-height: 100vh; border-radius: 0; box-shadow: none; } .foot { margin: 0 -20px; padding-left: 20px; padding-right: 20px; border-radius: 0; }
   .chat { grid-template-columns: 1fr; gap: 16px; padding: 16px 0; } .partner { grid-template-columns: 56px 1fr; justify-items: start; align-items: center; text-align: left; position: static; } .partner .face { width: 56px; border-radius: 28px 28px 4px 4px; } .partner .example { display: none; } .partner .bank { grid-column: 1 / -1; min-height: 0; padding: 0; justify-content: flex-start !important; } .log { min-height: 160px; } .bubbleline { font-size: 16px; line-height: 24px; }
 }
@@ -224,6 +233,7 @@ body.still *, body.still *::before { animation-play-state: paused !important; } 
     <button data-page="today"><i data-icon="book-open"></i>Words</button>
     <button data-page="notebook"><i data-icon="notebook-pen"></i>Notebook</button>
     <button data-page="progress"><i data-icon="chart-line"></i>Progress</button>
+    <button data-page="more"><i data-icon="menu"></i>More</button>
   </nav>
   <button class="calm phone" type="button"><i data-icon="smartphone"></i>Use it on your phone</button>
   <button class="calm" id="look" type="button"></button>
@@ -242,7 +252,7 @@ function el(tag, props = {}, ...kids) {
   return e;
 }
 // One set of line icons (Lucide, ISC licence).
-const ICONS = {"sailboat": "<path d=\"M22 18H2a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4Z\"/><path d=\"M21 14 10 2 3 14h18Z\"/><path d=\"M10 2v16\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>", "map": "<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"/><path d=\"M15 5.764v15\"/><path d=\"M9 3.236v15\"/>", "message-circle": "<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/>", "gamepad-2": "<line x1=\"6\" x2=\"10\" y1=\"11\" y2=\"11\"/><line x1=\"8\" x2=\"8\" y1=\"9\" y2=\"13\"/><line x1=\"15\" x2=\"15.01\" y1=\"12\" y2=\"12\"/><line x1=\"18\" x2=\"18.01\" y1=\"10\" y2=\"10\"/><path d=\"M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z\"/>", "audio-lines": "<path d=\"M2 10v3\"/><path d=\"M6 6v11\"/><path d=\"M10 3v18\"/><path d=\"M14 8v7\"/><path d=\"M18 5v13\"/><path d=\"M22 10v3\"/>", "book-open": "<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>", "notebook-pen": "<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>", "chart-line": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"m19 9-5 5-4-4-3 3\"/>", "smartphone": "<rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\"/><path d=\"M12 18h.01\"/>", "moon": "<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>", "pause": "<rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/>", "play": "<polygon points=\"6 3 20 12 6 21 6 3\"/>", "flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>", "gem": "<path d=\"M6 3h12l4 6-10 13L2 9Z\"/><path d=\"M11 3 8 9l4 13 4-13-3-6\"/><path d=\"M2 9h20\"/>", "zap": "<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/>", "infinity": "<path d=\"M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z\"/>", "mic": "<path d=\"M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><line x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\"/>", "square": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/>", "bandage": "<path d=\"M10 10.01h.01\"/><path d=\"M10 14.01h.01\"/><path d=\"M14 10.01h.01\"/><path d=\"M14 14.01h.01\"/><path d=\"M18 6v11.5\"/><path d=\"M6 6v12\"/><rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/>", "brain": "<path d=\"M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z\"/><path d=\"M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z\"/><path d=\"M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4\"/><path d=\"M17.599 6.5a3 3 0 0 0 .399-1.375\"/><path d=\"M6.003 5.125A3 3 0 0 0 6.401 6.5\"/><path d=\"M3.477 10.896a4 4 0 0 1 .585-.396\"/><path d=\"M19.938 10.5a4 4 0 0 1 .585.396\"/><path d=\"M6 18a4 4 0 0 1-1.967-.516\"/><path d=\"M19.967 17.484A4 4 0 0 1 18 18\"/>", "sprout": "<path d=\"M7 20h10\"/><path d=\"M10 20c5.5-2.5.8-6.4 3-10\"/><path d=\"M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z\"/><path d=\"M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z\"/>", "ear": "<path d=\"M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0\"/><path d=\"M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4\"/>", "volume-2": "<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\"/><path d=\"M16 9a5 5 0 0 1 0 6\"/><path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\"/>", "puzzle": "<path d=\"M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z\"/>", "headphones": "<path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\"/>", "trophy": "<path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\"/><path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\"/><path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\"/><path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\"/>", "dices": "<rect width=\"12\" height=\"12\" x=\"2\" y=\"10\" rx=\"2\" ry=\"2\"/><path d=\"m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6\"/><path d=\"M6 18h.01\"/><path d=\"M10 14h.01\"/><path d=\"M15 6h.01\"/><path d=\"M18 9h.01\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>", "chevron-left": "<path d=\"m15 18-6-6 6-6\"/>", "chevron-right": "<path d=\"m9 18 6-6-6-6\"/>", "pen-line": "<path d=\"M12 20h9\"/><path d=\"M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z\"/>", "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\"/>", "door-closed": "<path d=\"M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14\"/><path d=\"M2 20h20\"/><path d=\"M14 12v.01\"/>", "lightbulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>"};
+const ICONS = {"menu": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>", "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /><path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />", "sailboat": "<path d=\"M22 18H2a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4Z\"/><path d=\"M21 14 10 2 3 14h18Z\"/><path d=\"M10 2v16\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>", "map": "<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"/><path d=\"M15 5.764v15\"/><path d=\"M9 3.236v15\"/>", "message-circle": "<path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/>", "gamepad-2": "<line x1=\"6\" x2=\"10\" y1=\"11\" y2=\"11\"/><line x1=\"8\" x2=\"8\" y1=\"9\" y2=\"13\"/><line x1=\"15\" x2=\"15.01\" y1=\"12\" y2=\"12\"/><line x1=\"18\" x2=\"18.01\" y1=\"10\" y2=\"10\"/><path d=\"M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z\"/>", "audio-lines": "<path d=\"M2 10v3\"/><path d=\"M6 6v11\"/><path d=\"M10 3v18\"/><path d=\"M14 8v7\"/><path d=\"M18 5v13\"/><path d=\"M22 10v3\"/>", "book-open": "<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>", "notebook-pen": "<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>", "chart-line": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"m19 9-5 5-4-4-3 3\"/>", "smartphone": "<rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\" ry=\"2\"/><path d=\"M12 18h.01\"/>", "moon": "<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>", "pause": "<rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/><rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/>", "play": "<polygon points=\"6 3 20 12 6 21 6 3\"/>", "flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>", "gem": "<path d=\"M6 3h12l4 6-10 13L2 9Z\"/><path d=\"M11 3 8 9l4 13 4-13-3-6\"/><path d=\"M2 9h20\"/>", "zap": "<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/>", "infinity": "<path d=\"M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z\"/>", "mic": "<path d=\"M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><line x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\"/>", "square": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/>", "bandage": "<path d=\"M10 10.01h.01\"/><path d=\"M10 14.01h.01\"/><path d=\"M14 10.01h.01\"/><path d=\"M14 14.01h.01\"/><path d=\"M18 6v11.5\"/><path d=\"M6 6v12\"/><rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/>", "brain": "<path d=\"M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z\"/><path d=\"M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z\"/><path d=\"M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4\"/><path d=\"M17.599 6.5a3 3 0 0 0 .399-1.375\"/><path d=\"M6.003 5.125A3 3 0 0 0 6.401 6.5\"/><path d=\"M3.477 10.896a4 4 0 0 1 .585-.396\"/><path d=\"M19.938 10.5a4 4 0 0 1 .585.396\"/><path d=\"M6 18a4 4 0 0 1-1.967-.516\"/><path d=\"M19.967 17.484A4 4 0 0 1 18 18\"/>", "sprout": "<path d=\"M7 20h10\"/><path d=\"M10 20c5.5-2.5.8-6.4 3-10\"/><path d=\"M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z\"/><path d=\"M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z\"/>", "ear": "<path d=\"M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0\"/><path d=\"M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4\"/>", "volume-2": "<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\"/><path d=\"M16 9a5 5 0 0 1 0 6\"/><path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\"/>", "puzzle": "<path d=\"M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z\"/>", "headphones": "<path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\"/>", "trophy": "<path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\"/><path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\"/><path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\"/><path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\"/>", "dices": "<rect width=\"12\" height=\"12\" x=\"2\" y=\"10\" rx=\"2\" ry=\"2\"/><path d=\"m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6\"/><path d=\"M6 18h.01\"/><path d=\"M10 14h.01\"/><path d=\"M15 6h.01\"/><path d=\"M18 9h.01\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "x": "<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>", "chevron-left": "<path d=\"m15 18-6-6 6-6\"/>", "chevron-right": "<path d=\"m9 18 6-6-6-6\"/>", "pen-line": "<path d=\"M12 20h9\"/><path d=\"M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z\"/>", "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\"/>", "door-closed": "<path d=\"M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14\"/><path d=\"M2 20h20\"/><path d=\"M14 12v.01\"/>", "lightbulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>"};
 function icon(name) { const i = el("span", { className: "icon" }); i.setAttribute("aria-hidden", "true"); i.innerHTML = `<svg viewBox="0 0 24 24">${ICONS[name]}</svg>`; return i; }
 document.querySelectorAll("[data-icon]").forEach(i => i.replaceWith(icon(i.dataset.icon)));
 // Shows **bold** from the files as real bold, never as HTML.
@@ -369,7 +379,7 @@ const TOYS = {
 };
 let toyCard = null;
 document.addEventListener("click", e => {
-  if (L || !e.target.matches("html, body, main, .home, .hero, .hud, .street, .quay")) return;
+  if (L || !e.target.matches("html, body, main, .home, .hero, .hud, .town, .legs, .leg, .road")) return;
   const toy = document.elementsFromPoint(e.clientX, e.clientY).map(x => x.closest("[data-toy]")).find(Boolean);
   toyCard?.remove();
   if (!toy) return;
@@ -462,7 +472,7 @@ function moreChapters() {
     try { const u = await post("/api/chapter", { level: lv }); await loadCourse(); fresh = u.id; writing = null; if (!L && page === "learn") { level = lv; draw(); tone([660, 880]); confetti(); } }
     catch (e) { writing = null; if (b.isConnected) { note.textContent = e.message; b.disabled = false; b.textContent = "Try again"; } else if (!L) draw(); }
   };
-  return el("section", { className: "house plot" }, el("h2", {}, "Build a new house"), el("p", {}, "Get a new adventure with six words you don't have yet. AI writes these chapters, so a small mistake is possible."), b, note);
+  return el("section", { className: "plot" }, el("h2", {}, "Build a new house"), el("p", {}, "Get a new adventure with six words you don't have yet. AI writes these chapters, so a small mistake is possible."), b, note);
 }
 function guide() {
   const g = buddy(info.play.today ? "happy" : ""); g.classList.remove("happy"); g.classList.add("guide");
@@ -481,43 +491,71 @@ const ROOFS = { // each roof has its height and its drawing; the wall below is 4
   light: [176, on => `<path d="M152 176 168 72h104l16 104z" fill="#d9d2c4"/><path d="M224 72h48l16 104h-64z" fill="#b8b1a5"/><path d="M160 124l-5 28h130l-5-28z" fill="#8d4238"/><path d="M156 64h128v10H156z" fill="#2a2f3a"/><path d="M180 28h80v36h-80z" fill="${on ? "#f2b84b" : "#1b222e"}"/><path d="M206 28v36M234 28v36" stroke="#2a2f3a" stroke-width="4"/><path d="M172 28q48-52 96 0z" fill="#2a2f3a"/><path d="M16 176v-14h408v14z" fill="var(--wall)"/><path d="M8 154h424v10H8z" fill="#2a2f3a"/>`],
   step: [116, () => '<path d="M16 116V92h48V68h48V44h48V20h120v24h48v24h48v24h48v24z" fill="var(--wall)"/><path d="M12 88h56v6H12zM60 64h56v6H60zM108 40h56v6h-56zM156 14h128v8H156zM276 40h56v6h-56zM324 64h56v6h-56zM372 88h56v6h-56z" fill="#dccdb2"/><path d="M204 88V64a16 16 0 0 1 32 0v24z" fill="#1b222e" stroke="#dccdb2" stroke-width="4"/>']
 };
-const lightsSeen = {}; // so a light that was just turned on can flicker
-function chapter(u, n, now) {
-  const done = doneOf(n), open = isOpen(n), cast = castOf(u), kind = KINDS[n % 7], [high, draws] = ROOFS[kind], before = lightsSeen[u.id] ?? done;
+const lightsSeen = {}; // so a light that was just turned on can flicker, and the buddy can walk on
+let toLesson = true; // move the page to the next lesson when the road is drawn
+const smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+const STOPS = [180, 92, 132, 268, 228].map((x, i) => [x, 128 + i * 136]), ROAD = 800;
+const WHAT = ["Read a part of the story and answer a few questions.", "Learn the new words and what they mean.", "Put words in order and find mistakes.", "Listen carefully, then say it yourself.", "Mix everything. No help this time."];
+function leg(u, n, now) {
+  const done = doneOf(n), open = isOpen(n), here = open && (now || u.extra) && done < 6, cast = castOf(u), kind = KINDS[n % 7], [high, draws] = ROOFS[kind], before = lightsSeen[u.id] ?? done;
   lightsSeen[u.id] = done;
-  const h = el("article", { className: `house k-${kind}${open ? "" : " locked"}` }); h.dataset.n = n;
-  const roof = el("div");
-  roof.innerHTML = `<svg class="roof" viewBox="0 0 440 ${high}" aria-hidden="true">${draws(done >= 5)}</svg>`;
-  const windows = STEPS.map(([sign, name], i) => {
-    const lit = i < done, here = open && (now || u.extra) && i === done, door = i === 5;
-    const b = el("button", { type: "button", className: `window${door ? " door" : ""}${lit ? " lit" : ""}${here ? " open" : ""}${lit && i >= before ? " switch" : ""}`, disabled: !open || i > done || (door && lit), onclick: () => goStep(u, n, i) },
-      el("span", { className: "pane" }, lit && !door && cast.length ? face(cast[i % cast.length], "happy") : door && !lit ? el("span", { className: "knob" }) : icon(door ? "check" : sign)), el("span", { className: "cap" }, name));
-    b.setAttribute("aria-label", name + (lit ? ", light on. Practise again" : i > done || !open ? ", locked" : ", start"));
-    return el("li", {}, b);
+  const flip = n % 2, at = STOPS.map(([x, y]) => [flip ? 360 - x : x, y]), all = [[180, 0], ...at, [180, ROAD]];
+  const line = all.map(([x, y], i) => i ? `C${all[i - 1][0]} ${(y + all[i - 1][1]) / 2} ${x} ${(y + all[i - 1][1]) / 2} ${x} ${y}` : `M${x} ${y}`).join("");
+  const road = el("div", { className: "road" }), left = x => x / 3.6 + "%";
+  road.innerHTML = `<svg viewBox="0 0 360 ${ROAD}" preserveAspectRatio="none" aria-hidden="true"><path d="${line}" stroke="#20262f" stroke-width="60"/><path d="${line}" stroke="#4a515d" stroke-width="48"/><path class="dash" d="${line}"/><path class="way" d="${line}"/></svg>`;
+  const way = road.querySelector(".way"), long = way.getTotalLength(), upTo = k => { // how much of the road is lit
+    if (k > 5) return long; let a = 0, b = long; const y = at[Math.min(k, 4)][1]; if (k === 5) return long;
+    for (let i = 0; i < 20; i++) { const m = (a + b) / 2; way.getPointAtLength(m).y < y ? a = m : b = m; } return a; };
+  const lay = k => way.style.strokeDashoffset = open ? long - upTo(k) : long;
+  way.style.strokeDasharray = long; lay(Math.min(before, done)); if (before < done) setTimeout(() => lay(done), 350);
+  const say = (x, y, ...kids) => { // a small card beside the thing you clicked
+    main.querySelectorAll(".tip").forEach(t => t.remove());
+    const t = el("div", { className: "tip", role: "status" }, ...kids); t.style.top = y + "px"; road.append(t); t.style.setProperty("--nose", left(x)); return t; };
+  at.forEach(([x, y], i) => {
+    const lit = i < done, next = here && i === done, shut = !open || i > done, [sign, name] = STEPS[i];
+    const b = el("button", { type: "button", className: `window${lit ? " lit" : ""}${next ? " open" : ""}${shut ? " shut" : ""}${lit && i >= before ? " switch" : ""}` },
+      next ? el("span", { className: "startflag" }, "Start") : null, el("span", { className: "pane" }, lit && cast.length ? face(cast[i % cast.length], "happy") : icon(shut ? "lock" : sign)), el("span", { className: "cap" }, name));
+    b.style.left = left(x); b.style.top = y + "px";
+    b.setAttribute("aria-label", name + (lit ? ", light on. Practise again" : shut ? ", locked" : ", start"));
+    b.onclick = () => {
+      if (next) return goStep(u, n, i);
+      if (shut) { shake(b); tone([200]); say(x, y + 76, el("strong", {}, name), el("p", {}, open ? "Light the window before this one first." : `Finish the house before "${u.title}" first.`)); return; }
+      say(x, y + 76, el("strong", {}, name), el("p", {}, WHAT[i]), el("button", { className: "big", type: "button", onclick: () => goStep(u, n, i) }, "Practise again")).querySelector("button").focus({ preventScroll: true });
+    };
+    road.append(b);
   });
-  h.append(roof.firstChild, el("div", { className: "wall" }, el("h2", {}, u.extra ? u.title : `${n + 1}. ${u.title}`),
-    el("p", {}, done >= 6 ? "Every window is lit" : !open ? "Dark until you finish the house before it" : done === 5 ? "Every window is lit. Now open the door" : `${done} of 5 windows lit`), el("ul", { className: "windows" }, ...windows)));
-  if (now && open) h.append(guide());
-  return h;
+  // People from this chapter wait beside the road. You can talk to them.
+  [1, 3].forEach((i, k) => { const who = cast[k]; if (!who) return;
+    const x = flip ? (k ? 300 : 60) : (k ? 60 : 300), y = at[i][1] + 8, p = el("button", { type: "button", className: "passer" + (open ? "" : " shut") }, face(who));
+    p.style.left = left(x); p.style.top = y + "px"; p.setAttribute("aria-label", personName(who));
+    p.onclick = () => { tone([520, 700]); if (open) p.replaceChildren(face(who, "happy"));
+      say(x, y + 48, el("strong", {}, personName(who)), el("p", {}, open ? `${JOBS[who]}. ${info.canTalk ? "Do you have a minute to talk?" : "You meet in this chapter."}` : "We meet later in the story."), open && info.canTalk ? el("button", { className: "big", type: "button", onclick() { page = "talk"; draw(); chooseTopic(who); } }, `Talk to ${personName(who).split(" ")[0]}`) : ""); };
+    road.append(p); });
+  if (here && now) { // the buddy stands beside the next lesson, and walks there when a light goes on
+    const spot = k => k > 4 ? [flip ? 84 : 276, ROAD - 44] : [at[k][0] + (at[k][0] > 180 ? -92 : 92), at[k][1] + 12], g = guide(), [x, y] = spot(done);
+    g.style.left = left(x); g.style.top = y + "px"; road.append(g);
+    if (before < done && lively()) requestAnimationFrame(() => { const [px, py] = spot(before), k = road.clientWidth / 360;
+      g.animate([0, 1, 2, 3, 4, 5, 6].map(i => ({ transform: `translate(-50%, -50%) translate(${(px - x) * k * (1 - i / 6)}px, ${(py - y) * (1 - i / 6) - (i % 2 ? 14 : 0)}px)` })), { duration: 1400, delay: 500, easing: "ease-in-out", fill: "backwards" }); });
+  }
+  const door = here && done === 5, b = el("button", { type: "button", className: `window door${done >= 6 ? " lit" : ""}${door ? " open" : ""}`, disabled: !door, onclick: () => goStep(u, n, 5) }, door ? el("span", { className: "startflag" }, "Open") : null, el("span", { className: "pane" }, done >= 6 ? icon("check") : el("span", { className: "knob" })));
+  b.setAttribute("aria-label", "Front door" + (done >= 6 ? ", open" : door ? ", open it and get your prize" : ", locked"));
+  const house = el("div", { className: "home-end" }), roof = el("div"), side = () => el("span", { className: "window" + (done >= 5 ? " lit" : "") }, el("span", { className: "pane" }));
+  roof.innerHTML = `<svg class="roof" viewBox="0 0 440 ${high}" aria-hidden="true">${draws(done >= 5)}</svg>`;
+  house.append(roof.firstChild, el("div", { className: "wall" }, side(), b, side()));
+  const notes = el("button", { type: "button", className: "notes", onclick: () => chapterNotes(u) }, icon("book-open")); notes.setAttribute("aria-label", `Words in "${u.title}"`); notes.title = "Words in this chapter";
+  const section = el("section", { className: `leg k-${kind}${open ? "" : " locked"}` }, el("div", { className: "banner" }, el("div", {}, el("p", {}, u.extra ? `${u.level}, new adventure` : `${u.level}, chapter ${n + 1}`), el("h2", {}, u.title),
+    el("p", { className: "lamps5" }, ...[0, 1, 2, 3, 4].map(i => el("i", { className: i < done ? "on" : "" })), el("span", {}, done >= 6 ? "Every window is lit" : done === 5 ? "Now open the door" : `${done} of 5 lit`))), notes), road, house);
+  section.dataset.n = n; return section;
+}
+// The words of a chapter, to look at before or after the lessons.
+function chapterNotes(u) {
+  const d = el("dialog", { className: "notesheet", onclick: e => { if (e.target === d) d.close(); }, onclose: () => { hush(); d.remove(); } });
+  const close = el("button", { type: "button", className: "shutit", onclick: () => d.close() }, icon("x")); close.setAttribute("aria-label", "Close");
+  d.append(el("div", { className: "sheethead" }, el("h2", {}, u.title), close), el("p", { className: "lead" }, "The words of this chapter. Star the ones you want to keep."),
+    el("ul", {}, ...u.words.map(w => el("li", {}, el("div", {}, el("strong", {}, upper(w.word)), el("p", {}, w.meaning), hearButtons(w)), starButton(w, u.title)))));
+  document.body.append(d); d.showModal();
 }
 const goStep = (u, n, i) => i === 5 ? chest(u) : start(STEPS[i][1], courseLesson(u, n, i), { unit: u.id, number: i + 1, cast: castOf(u) });
-const post2 = () => { const d = el("div", { className: "post" }); d.innerHTML = '<svg viewBox="0 0 24 184" aria-hidden="true"><path d="M10 36h4v136h-4zM6 172h12v12H6z" fill="#1d222b"/><path d="M4 12h16l-3 24H7z" fill="#f2b84b"/><path d="M2 8h20v5H2zM9 2h6v6H9zM6 35h12v4H6z" fill="#1d222b"/></svg>'; return d; };
-const streetAt = {}; // where you were on each street
-function street(shown, now) {
-  const houses = shown.map(({ u, n }) => chapter(u, n, n === now));
-  const row = el("div", { className: "street", tabIndex: 0, role: "region", onscroll: () => { if (row.isConnected && row.dataset.ready) streetAt[level] = row.scrollLeft; } }, ...houses.flatMap((h, i) => i ? [post2(), h] : [h]), info.canTalk ? moreChapters() : null);
-  row.setAttribute("aria-label", `The ${level} street`);
-  const move = d => row.scrollBy({ left: d * 480, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  const arrow = (d, sign, label) => { const b = el("button", { type: "button", onclick: () => move(d) }, icon(sign)); b.setAttribute("aria-label", label); return b; };
-  requestAnimationFrame(() => {
-    const goal = houses.find(h => course[h.dataset.n].id === fresh) || (streetAt[level] === undefined && houses.find(h => +h.dataset.n === now));
-    row.style.scrollBehavior = "auto";
-    row.scrollLeft = goal ? goal.offsetLeft - (row.clientWidth - goal.offsetWidth) / 2 : streetAt[level] || 0;
-    row.style.scrollBehavior = ""; row.dataset.ready = 1; fresh = null;
-  });
-  return [row, el("div", { className: "streetnav" }, arrow(-1, "chevron-left", "Houses before"), arrow(1, "chevron-right", "More houses"))];
-}
-
 const pages = {
   today() {
     if (!info.words.length) return title("No words yet", "Your five words come with your morning practice. Start it in Claude, then come back here.");
@@ -540,23 +578,36 @@ const pages = {
     bar.firstChild.style.setProperty("--part", Math.min(1, p.today / goal));
     const shown = course.map((u, n) => ({ u, n })).filter(x => x.u.level === level);
     const first = shown[0].n, closed = !isOpen(first);
-    const [row, arrows] = street(shown, now), lit = course.reduce((a, u, n) => a + Math.min(5, doneOf(n)), 0), u = course[now], step = doneOf(now);
+    const lit = course.reduce((a, u, n) => a + Math.min(5, doneOf(n)), 0), onRoad = shown.some(x => x.n === now), goNow = () => { if (level !== course[now].level) { level = course[now].level; toLesson = true; draw(); } else (main.querySelector(".window.open") || main.querySelector(".leg"))?.scrollIntoView({ block: "center", behavior: smooth() }); };
+    const quests = todaysQuests(), did = quests.filter(q => q[1](p) >= 1).length;
+    const daily = el("details", { className: "daily", open: innerWidth > 1080 }, el("summary", {}, el("span", {}, "Today"), el("span", {}, `${did} of ${quests.length} quests`), bar.cloneNode(true)), questBox(), el("div", { className: "side" },
+      el("p", {}, p.today >= goal ? "You reached today's goal. You can keep going." : p.today ? `${goal - p.today} more points to reach today's goal.` : "Do one lesson to start today."), bar,
+      due ? el("button", { className: "big", type: "button", onclick: review }, `Review ${plural(due, "word")}`) : null,
+      el("button", { className: "big white", type: "button", onclick: () => keepGoing() }, "Keep going"), el("button", { className: "big white", type: "button", onclick: newWords }, "New words")));
+    const back = el("button", { className: "big tolesson", type: "button", hidden: onRoad, onclick: goNow }, icon("map"), "Go to your lesson");
+    const legs = shown.map(({ u, n }) => leg(u, n, n === now)), old = !toLesson && main.querySelector(".road"), aim = fresh ? legs.find(x => course[x.dataset.n].id === fresh) : null;
+    toLesson = false; fresh = null;
+    requestAnimationFrame(() => {
+      const next = main.querySelector(".leg .window.open");
+      if (aim) aim.scrollIntoView({ block: "start" }); else if (!old && onRoad && next && (next.getBoundingClientRect().top > innerHeight * .7)) next.scrollIntoView({ block: "center" });
+      if (onRoad && next) new IntersectionObserver(([x]) => { back.hidden = x.isIntersecting; }).observe(next);
+    });
     return [el("div", { className: "home" },
-      el("div", { className: "hero" }, ...title("Light up Aldmouth", "Every lesson lights a window. Every house is the next part of one story, from B1 to C2"),
+      el("div", { className: "hero" }, ...title("Light up Aldmouth", `${lit} of ${course.length * 5} windows lit`),
         el("div", { className: "hud" }, el("div", { className: "levels" }, ...levels.map(l => {
-          const b = el("button", { type: "button", onclick() { level = l; draw(); } }, l);
+          const b = el("button", { type: "button", onclick() { level = l; toLesson = true; scrollTo(0, 0); draw(); } }, l);
           b.setAttribute("aria-pressed", l === level); return b;
-        })),           closed ? el("button", { className: "big", type: "button", onclick: () => start("Level test", jumpTest(first), { jump: first }) }, `Take a test to jump to ${level}`)
-            : step < 6 ? el("button", { className: "big", type: "button", onclick: () => goStep(u, now, step) }, step ? "Continue the story" : `Start "${u.title}"`) : null,
-          el("span", { className: "lights" }, `${lit} of ${course.length * 5} windows lit`), arrows)),
-      row, el("div", { className: "quay" }),
-      el("div", { className: "below" }, questBox(), el("aside", { className: "side" }, el("h2", {}, "Today"),
-        el("p", {}, p.today >= goal ? "You reached today's goal. You can keep going." : p.today ? `${goal - p.today} more points to reach today's goal.` : "Do one lesson to start today."), bar,
-        due ? el("button", { className: "big", type: "button", onclick: review }, `Review ${plural(due, "word")}`) : null,
-        el("button", { className: "big white", type: "button", onclick: () => keepGoing() }, "Keep going"),
-        el("button", { className: "big white", type: "button", onclick: newWords }, "New words"),
-        info.canTalk ? el("button", { className: "big white", type: "button", onclick() { page = "talk"; scrollTo(0, 0); draw(); } }, "Talk to someone") : null,
-        el("p", { className: "example" }, "No limits: stop when you are tired, not before."))))];
+        })), closed ? el("button", { className: "big", type: "button", onclick: () => start("Level test", jumpTest(first), { jump: first }) }, `Take a test to jump to ${level}`) : null)),
+      el("div", { className: "town" }, daily, el("div", { className: "legs" }, ...legs, info.canTalk ? moreChapters() : null)), back)];
+  },
+  more() { // on a phone, everything that is not in the bottom menu
+    const go = (sign, name, text, to) => el("button", { type: "button", className: "morerow", onclick() { page = to; scrollTo(0, 0); draw(); } }, icon(sign), el("span", {}, el("b", {}, name), el("span", {}, text)), icon("chevron-right"));
+    const pick = (name, now, list) => { const box = el("div", { className: "levels", role: "group" }, ...list.map(([v, text]) => { const b = el("button", { type: "button", onclick() { box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); setSettings(v); } }, text); b.setAttribute("aria-pressed", text === now); return b; })); box.setAttribute("aria-label", name); return el("div", { className: "setrow" }, el("b", {}, name), box); };
+    const p = info.play, has = x => document.querySelector(`nav [data-page=${x}]`);
+    return [el("div", { className: "talk" }, buddy("still"), el("div", { className: "speech" }, `${plural(p.total, "point")}, ${plural(p.gems, "gem")}`, el("p", { className: "example" }, p.streak ? `${plural(p.streak, "day")} in a row` : "Do one lesson to start your streak"))),
+      el("div", { className: "morelist" }, go("chart-line", "Progress", "Your points and your words", "progress"), has("today") ? go("book-open", "Words", "Today's words and the dictionary", "today") : null, go("audio-lines", "Sounds", "Hear every English sound", "sounds"), go("gem", "Your buddy's shop", "Spend your gems", "shop"), info.onPhone || document.querySelector(".phone").hidden ? null : go("smartphone", "Use it on your phone", "Scan a code to open Talkback there", "phone")),
+      el("h2", {}, "Settings"), pick("Colours", { auto: "Automatic", light: "Light", dark: "Dark" }[settings.look], [[{ look: "auto" }, "Automatic"], [{ look: "light" }, "Light"], [{ look: "dark" }, "Dark"]]),
+      pick("Moving picture", settings.still ? "Off" : "On", [[{ still: false }, "On"], [{ still: true }, "Off"]])];
   },
   shop() {
     const p = info.play, note = el("p", { role: "status" });
@@ -1840,7 +1891,8 @@ addEventListener("keydown", e => {
 });
 function draw() {
   stay = false;
-  document.querySelectorAll("nav button").forEach(b => b.dataset.page === page ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  const inMore = innerWidth <= 760 && ["sounds", "today", "progress", "shop", "phone"].includes(page);
+  document.querySelectorAll("nav button").forEach(b => b.dataset.page === (inMore ? "more" : page) ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   const p = info.play;
   document.querySelector(".phone").hidden = info.onPhone;
   document.querySelector(".logo").replaceChildren(buddy("still")); document.querySelector(".logo .buddy").style.width = "auto";
@@ -1886,9 +1938,10 @@ calm.onclick = () => setCalm(!settings.still);
 lookButton.onclick = () => setSettings({ look: document.documentElement.classList.contains("dark") ? "light" : "dark" });
 nightNow.addEventListener("change", applySettings);
 applySettings();
+matchMedia("(max-width: 1080px)").addEventListener("change", e => { const d = document.querySelector(".daily"); if (d) d.open = !e.matches; });
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
   page = b.dataset.page; stay = false; toyCard?.remove(); hush();
-  scrollTo(0, 0); load();
+  toLesson = true; scrollTo(0, 0); load();
 });
 // Show changes made in the chat, but never interrupt a lesson.
 addEventListener("focus", () => { if (!L && !stay) load(); });
