@@ -18,10 +18,10 @@ speakSimple = function (text, who, after) {
 speechSynthesis.getVoices();
 pages.progress = function () {
   const p = info.play, lights = course.reduce((a, u, n) => a + Math.min(5, doneOf(n)), 0), strong = Object.values(p.memory).filter(m => m.step >= 3).length;
-  const note = el("p", { role: "status", style: "margin-top:12px" }), box = el("textarea", { style: "min-height:90px;font-size:15px", placeholder: "Paste your progress code here…" });
+  const note = el("p", { role: "status", style: "margin-top:12px" }), box = el("textarea", { style: "min-height:96px;font-size:14px", placeholder: "Paste your progress code" });
   box.setAttribute("aria-label", "Progress code");
   const code = () => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(webGame()))));
-  const copy = el("button", { className: "big", type: "button", async onclick() { let text = ""; try { text = code(); await navigator.clipboard.writeText(text); note.textContent = "Copied! Paste the code into a note, so you can use it on another phone or computer."; } catch { box.value = text; box.select(); note.textContent = "Copy the code from the box, and keep it in a note."; } } }, "Copy my progress code");
+  const copy = el("button", { className: "big", type: "button", async onclick() { let text = ""; try { text = code(); await navigator.clipboard.writeText(text); note.textContent = "Copied. Paste the code into a note, so you can use it on another phone or computer."; } catch { box.value = text; box.select(); note.textContent = "Copy the code from the box, and keep it in a note."; } } }, "Copy my progress code");
   let sure = false;
   const use = el("button", { className: "big white", type: "button", onclick() {
     let g; try { g = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(box.value.trim()), c => c.charCodeAt(0)))); if (!g || typeof g.points !== "object" || typeof g.done !== "object" || !Array.isArray(g.own)) throw 0; } catch { note.textContent = "This code is not complete. Copy all of it and try again."; return; }
@@ -29,10 +29,10 @@ pages.progress = function () {
     webSave(g); load(); scrollTo(0, 0);
   } }, "Use this code");
   return [...title("Your progress", WEB.works ? "Your progress is saved in this browser, on this device only." : "This browser does not save your progress. Turn off private browsing, or copy your progress code before you close the page."),
-    el("div", { className: "numbers" }, ...[["🔥", p.streak, "day streak"], ["⭐", p.total, "points"], ["💡", lights, "lights on"], ["🧠", Object.keys(p.memory).length, "words met"], ["💪", strong, "words you know well"], ["★", p.own.length, "favourites"]].map(([i, n, t]) => el("div", {}, el("b", {}, `${i} ${n}`), t))),
-    el("h2", {}, "How Talkback looks"), el("div", { className: "tabs" }, ...[["auto", "Automatic"], ["light", "☀️ Light"], ["dark", "🌙 Dark"]].map(([id, text]) => { const b = el("button", { type: "button", onclick: () => setSettings({ look: id }).then(draw) }, text); b.setAttribute("aria-pressed", settings.look === id); return b; })),
-    el("h2", {}, "Keep your progress safe"), el("p", { style: "margin-bottom:14px" }, "If you clear your browser or change your phone, this code brings everything back."), el("div", { className: "row", style: "margin:0 0 16px" }, copy), box, el("div", { className: "row", style: "margin-top:12px" }, use), note,
-    el("p", { className: "example", style: "margin-top:34px" }, "Many chapters and meanings were written with AI, and no teacher has checked them yet, so a small mistake is possible.")];
+    el("div", { className: "numbers" }, ...[[p.streak, "Day streak"], [p.total, "Points"], [lights, "Windows lit"], [Object.keys(p.memory).length, "Words met"], [strong, "Words you know well"], [p.own.length, "Favourites"]].map(([n, t]) => el("div", {}, el("b", {}, n), t))),
+    el("h2", {}, "How Talkback looks"), el("div", { className: "tabs" }, ...[["auto", "Automatic"], ["light", "Light"], ["dark", "Dark"]].map(([id, text]) => { const b = el("button", { type: "button", onclick: () => setSettings({ look: id }).then(draw) }, text); b.setAttribute("aria-pressed", settings.look === id); return b; })),
+    el("h2", {}, "Keep your progress safe"), el("p", { style: "margin-bottom:16px" }, "If you clear your browser or change your phone, this code brings everything back."), el("div", { className: "row", style: "margin:0 0 16px" }, copy), box, el("div", { className: "row", style: "margin-top:12px" }, use), note,
+    el("p", { className: "example", style: "margin-top:32px" }, "Many chapters and meanings were written with AI, and no teacher has checked them yet, so a small mistake is possible.")];
 };
 const plainHush = hush;
 hush = function () { REC.now?.stop(); plainHush(); };
@@ -68,7 +68,7 @@ const darkNow = matchMedia("(prefers-color-scheme: dark)");
 applySettings = function () { // the page follows Claude's own theme, unless the visitor chooses one
   const claudeTheme = document.documentElement.dataset.theme, dark = settings.look === "dark" || (settings.look === "auto" && (claudeTheme ? claudeTheme === "dark" : darkNow.matches));
   document.documentElement.classList.toggle("dark", dark); document.body.classList.toggle("still", settings.still);
-  lookButton.textContent = dark ? "☀️ Light mode" : "🌙 Dark mode"; calm.textContent = settings.still ? "Play the moving picture" : "Pause the moving picture";
+  nameButtons(dark);
 };
 new MutationObserver(() => applySettings()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 async function openTalkback() {

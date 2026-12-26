@@ -654,7 +654,7 @@ class Handler(BaseHTTPRequestHandler):
     def send(self, code, body, kind="application/json"):
         raw = body if isinstance(body, bytes) else json.dumps(body).encode()
         self.send_response(code)
-        self.send_header("Content-Type", kind + ("" if kind.startswith("audio") else "; charset=utf-8"))
+        self.send_header("Content-Type", kind + ("" if kind.startswith(("audio", "font")) else "; charset=utf-8"))
         self.send_header("Content-Length", str(len(raw)))
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
@@ -674,6 +674,9 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/":
             with open(os.path.join(HERE, "index.html"), "rb") as f:
                 return self.send(200, f.read(), "text/html")
+        if self.path in ("/fonts/Newsreader.woff2", "/fonts/Figtree.woff2"):
+            with open(os.path.join(HERE, self.path[1:]), "rb") as f:
+                return self.send(200, f.read(), "font/woff2")
         if self.path == "/api/course":
             with LOCK:
                 return self.send(200, course(self.folder))

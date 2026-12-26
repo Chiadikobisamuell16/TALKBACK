@@ -49,13 +49,10 @@ def main():
     code = swap(code, "\nload();\n", "\n" + text(WEB, "pages.js") + "darkNow.addEventListener(\"change\", () => applySettings());\nopenTalkback();\n")
     people = json.dumps(PEOPLE, ensure_ascii=False)
     code = text(WEB, "local.js") + swap(text(WEB, "claude.js"), "__PEOPLE__", people) + text(WEB, "voice.js") + code
-    style = swap(style, '"Avenir Next", Avenir, "Segoe UI", sans-serif', '"Avenir Next", "Nunito Sans", "Segoe UI", sans-serif') + '''
-.numbers { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; } .numbers div { background: var(--tint); border-radius: 16px; padding: 14px 18px; } .numbers b { display: block; font-size: 25px; }
-@media (max-width: 760px) { nav { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); } .foot { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); } }
-'''
+    style = re.sub(r"@font-face \{.*?\}\n", "", style)  # the fonts come from Google Fonts here
     save("index.html", f'''<title>Talkback</title>
-<meta name="claude:search" content="An interactive English course from B1 to C2. You light up the city of Aldmouth: every house is a chapter of a story, and every lesson turns on a light. It has vocabulary games, spaced repetition, a notebook for favourite words and mistakes, writing practice, and conversations with the characters.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&display=swap">
+<meta name="claude:search" content="An interactive English course from B1 to C2. You light up the city of Aldmouth: every house is a chapter of a story, and every lesson lights a window. It has vocabulary games, spaced repetition, a notebook for favourite words and mistakes, writing practice, and conversations with the characters.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..600&family=Newsreader:opsz,wght@6..72,400..600&display=swap">
 <style>{style}</style>
 {body.strip()}
 <script>
