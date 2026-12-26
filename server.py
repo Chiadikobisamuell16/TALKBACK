@@ -95,7 +95,9 @@ def game(folder):
     return {"points": saved.get("points", {}), "done": saved.get("done", {}),
             "weak": saved.get("weak", {}), "best": saved.get("best", 0),
             "memory": saved.get("memory", {}), "own": saved.get("own", []),
-            "acts": saved.get("acts", {}), "errors": saved.get("errors", [])}
+            "acts": saved.get("acts", {}), "errors": saved.get("errors", []),
+            "settings": saved.get("settings", {}), "gems": saved.get("gems", 0),
+            "bought": saved.get("bought", []), "wearing": saved.get("wearing", {})}
 
 
 def streak(points):
@@ -112,7 +114,8 @@ def play(folder):
     return {"today": g["points"].get(dt.date.today().isoformat(), 0),
             "total": sum(g["points"].values()), "streak": streak(g["points"]), "done": g["done"],
             "weak": g["weak"], "best": g["best"], "memory": g["memory"], "own": g["own"],
-            "acts": g["acts"].get(dt.date.today().isoformat(), {}), "errors": g["errors"]}
+            "acts": g["acts"].get(dt.date.today().isoformat(), {}), "errors": g["errors"],
+            "settings": g["settings"], "gems": g["gems"], "bought": g["bought"], "wearing": g["wearing"]}
 
 
 def remember(memory, word, right):
@@ -134,11 +137,15 @@ def story_words(folder):
 def save_lesson(folder, unit, number, points, missed=(), known=(), rush=0, act="", errors=(), mended=()):
     g = game(folder)
     today = dt.date.today().isoformat()
-    if number == 6 and g["done"].get(unit, 0) >= 6:
-        points = 0  # a chest opens only once
+    gems = GEMS.get(act, 0)
+    if number == 6:
+        gems = 10
+        if g["done"].get(unit, 0) >= 6:
+            points = gems = 0  # a chest opens only once
     acts = g["acts"].get(today, {})
     if act == "quests" and acts.get("quests"):
-        points = 0  # and so does the daily prize
+        points = gems = 0  # and so does the daily prize
+    g["gems"] += gems
     if act:
         acts[act] = acts.get(act, 0) + 1
     acts["words"] = acts.get("words", 0) + len(set(known) - set(missed))
@@ -169,8 +176,8 @@ def save_lesson(folder, unit, number, points, missed=(), known=(), rush=0, act="
     g["best"] = max(g["best"], rush)
     if unit:
         g["done"][unit] = max(g["done"].get(unit, 0), number)
-    write(folder, GAME, json.dumps(g, indent=1) + "\n")
-    return play(folder)
+    write(folder, GAME, json.dumps(g, indent=1, ensure_ascii=False) + "\n")
+    return {**play(folder), "newGems": gems}
 
 
 def change_own(folder, word, meaning, example, keep, say="", seen=""):
@@ -259,6 +266,37 @@ def ask_claude(rules, ask, seconds=60):
     if done.returncode or not found:
         raise RuntimeError("no answer")
     return json.loads(found[0], strict=False)
+
+
+# Gems come from finished sections. They buy looks for the buddy: slot and price.
+GEMS = {"lesson": 3, "perfect": 5, "new": 3, "talk": 3, "write": 3, "rush": 2, "quests": 5}
+SHOP = {"sea": ("colour", 15), "mint": ("colour", 15), "rose": ("colour", 15), "violet": ("colour", 30),
+        "flower": ("extra", 10), "moustache": ("extra", 20), "pirate": ("hat", 40), "space": ("hat", 80)}
+
+
+def shop(folder, item):
+    """Buys a look the first time. After that, it puts it on or takes it off."""
+    g = game(folder)
+    slot, price = SHOP[item]
+    if item not in g["bought"]:
+        if g["gems"] < price:
+            return None
+        g["gems"] -= price
+        g["bought"].append(item)
+        g["wearing"][slot] = item
+    elif g["wearing"].get(slot) == item:
+        del g["wearing"][slot]
+    else:
+        g["wearing"][slot] = item
+    write(folder, GAME, json.dumps(g, indent=1, ensure_ascii=False) + "\n")
+    return play(folder)
+
+
+def change_settings(folder, look, still):
+    g = game(folder)
+    g["settings"] = {"look": look, "still": still}
+    write(folder, GAME, json.dumps(g, indent=1, ensure_ascii=False) + "\n")
+    return play(folder)
 
 
 def explain(level, word, sentence):
@@ -556,6 +594,25 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, {"url": phone(json.loads(self.rfile.read(min(int(self.headers.get("Content-Length", 0)), 200)))["on"] is True)})
             except Exception:
                 return self.send(500, {"error": "Talkback could not find your Wi-Fi. Connect this Mac to Wi-Fi and try again."})
+        if self.path == "/api/shop":
+            try:
+                item = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length", 0)), 200)))["item"]
+                if item not in SHOP:
+                    raise ValueError
+            except (ValueError, KeyError, TypeError):
+                return self.send(400, {"error": "This is not in the shop."})
+            with LOCK:
+                result = shop(self.folder, item)
+            return self.send(200, result) if result else self.send(409, {"error": "You need more gems. Finish a lesson to get some."})
+        if self.path == "/api/settings":
+            try:
+                body = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length", 0)), 300)))
+                if body["look"] not in ("auto", "light", "dark") or not isinstance(body["still"], bool):
+                    raise ValueError
+            except (ValueError, KeyError, TypeError):
+                return self.send(400, {"error": "This setting does not exist."})
+            with LOCK:
+                return self.send(200, change_settings(self.folder, body["look"], body["still"]))
         if self.path == "/api/meaning":
             try:
                 body = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length", 0)), 9000)))
