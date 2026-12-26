@@ -2,7 +2,7 @@ let BUILT_IN = null; // the course and the small dictionary, loaded with the pag
 // The web version has no server. This file does the same work inside the browser and keeps the progress there.
 const WEB = { key: "talkback", memory: null, works: true, ai: !!window.claude };
 const waitDays = { 1: 1, 2: 6, 3: 14, 4: 30, 5: 60 };
-const gemsFor = { lesson: 3, perfect: 5, new: 3, talk: 3, write: 3, rush: 2, quests: 5 };
+const gemsFor = { lesson: 3, perfect: 5, new: 3, talk: 3, write: 3, rush: 2, boats: 2, quests: 5 };
 const shopItems = { sea: ["colour", 15], mint: ["colour", 15], rose: ["colour", 15], violet: ["colour", 30], flower: ["extra", 10], moustache: ["extra", 20], pirate: ["hat", 40], space: ["hat", 80] };
 const localDay = (add = 0) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + add); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 function webGame() {

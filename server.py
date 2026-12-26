@@ -358,7 +358,7 @@ def ask_claude(rules, ask, seconds=60):
 
 
 # Gems come from finished sections. They buy looks for the buddy: slot and price.
-GEMS = {"lesson": 3, "perfect": 5, "new": 3, "talk": 3, "write": 3, "rush": 2, "quests": 5}
+GEMS = {"lesson": 3, "perfect": 5, "new": 3, "talk": 3, "write": 3, "rush": 2, "boats": 2, "quests": 5}
 SHOP = {"sea": ("colour", 15), "mint": ("colour", 15), "rose": ("colour", 15), "violet": ("colour", 30),
         "flower": ("extra", 10), "moustache": ("extra", 20), "pirate": ("hat", 40), "space": ("hat", 80)}
 
@@ -812,7 +812,7 @@ class Handler(BaseHTTPRequestHandler):
                         or len(errors) > 500 or not all(type(i) is int for i in mended) \
                         or not all(set(e) == {"ask", "said", "right", "why", "word", "from"} and all(
                             isinstance(v, str) and len(v) < 2500 for v in e.values()) for e in errors) \
-                        or act not in ("", "lesson", "perfect", "talk", "write", "rush", "new", "toy", "quests") \
+                        or act not in ("", "lesson", "perfect", "talk", "write", "rush", "boats", "new", "toy", "quests") \
                         or type(rush) is not int or not 0 <= rush <= 999 \
                         or not all(isinstance(w, str) and len(w) < 60 for w in missed + known):
                     raise ValueError
