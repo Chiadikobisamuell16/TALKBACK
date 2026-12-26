@@ -582,7 +582,7 @@ const pages = {
     const due = dueWords().length;
     const game = (sign, name, text, on) => el("button", { className: "game", type: "button", onclick: on }, icon(sign), el("b", {}, name), el("span", {}, text));
     return [...title("Play", "Choose a game. You can play as often as you like."), el("div", { className: "games" },
-      game("sailboat", "Catch the boat", "Words sail through the harbour. Catch the right one before it leaves.", boats),
+      game("sailboat", "Catch the boat", "A word is missing from a sentence. Catch the boat that carries it.", boats),
       game("dices", "Randomizer", canFilm() ? "Get a random word and make a video about it." : "Get a random word and talk about it.", () => randomizer()),
       game("zap", "Word rush", info.play.best ? `60 seconds. Your best score is ${info.play.best}.` : "60 seconds. How many words can you get?", rush),
       game("sprout", "New words", `As many as you like. You have met ${metMore().length} of these ${Object.values(more).flat().length}.`, newWords),
@@ -1455,27 +1455,29 @@ function rush() {
 
 // The boat game: words sail through the harbour. Click the one that fits the meaning before it leaves.
 function boats() {
-  const pool = known().filter(w => w.meaning && w.word.length < 20), missed = [], got = [];
-  let score = 0, lives = 3, over = false, target = null, frame = 0, ships = [], last = 0, waiting = 0;
+  const pool = known().filter(w => w.meaning && w.word.length < 20 && withGap(w)), missed = [], got = [];
+  let first = true, score = 0, lives = 3, over = false, target = null, frame = 0, ships = [], last = 0, waiting = 0;
   L = { stop() { over = true; cancelAnimationFrame(frame); clearTimeout(waiting); main.classList.remove("wide"); } };
   toyCard?.remove(); document.body.classList.add("playing"); main.classList.add("wide"); scrollTo(0, 0);
   const close = el("button", { type: "button", onclick: leave }, icon("x")); close.setAttribute("aria-label", "Leave this game");
-  const ask = el("div", { className: "speech", role: "status" }), points = el("p", { className: "score" }, "0"), lamps = el("div", { className: "lives", role: "img" }, el("i"), el("i"), el("i")), sea = el("div", { className: "sea" });
+  const ask = el("div", { className: "speech", role: "status" }), how = el("p", { className: "lead", style: "margin:16px 0 0" }), points = el("p", { className: "score" }, "0"), lamps = el("div", { className: "lives", role: "img" }, el("i"), el("i"), el("i")), sea = el("div", { className: "sea" });
   const showLives = () => { [...lamps.children].forEach((x, i) => x.classList.toggle("on", i < lives)); lamps.setAttribute("aria-label", `${lives} of 3 lamps left`); }; showLives();
-  main.replaceChildren(el("div", { className: "top" }, close, el("strong", {}, "Catch the boat"), el("span", { style: "flex:1" }), lamps), el("div", { className: "gamebar" }, ask, points), sea, el("p", { className: "example", style: "margin-top:12px" }, "Click the boat with the right word before it sails away. The boats get faster."));
+  main.replaceChildren(el("div", { className: "top" }, close, el("strong", {}, "Catch the boat"), el("span", { style: "flex:1" }), lamps), how, el("div", { className: "gamebar" }, ask, points), sea, el("p", { className: "example", style: "margin-top:12px" }, "A wrong boat, or a boat that sails away, puts out one of your three lamps."));
+  const sentence = (word, cls = "") => { const [a, b = ""] = withGap(target).split("_____"); ask.replaceChildren(a, el("span", { className: "slot " + cls }, word), b, el("p", { className: "example" }, "Hint: " + short(target))); };
   function round() {
     if (over) return;
     let w; do w = pool[Math.floor(Math.random() * pool.length)]; while (w === target && pool.length > 1); target = w;
-    ask.textContent = upper(short(w)); sea.replaceChildren();
-    const high = sea.clientHeight, wide = sea.clientWidth, speed = lively() ? wide / Math.max(4.5, 11 - score * .35) : 0;
-    ships = shuffle([w, ...others(w, 2)]).map((o, i) => {
+    sentence("?"); sea.replaceChildren();
+    how.textContent = first ? "Which word is missing? Click the boat that carries it. The boats wait for you this time." : "Click the boat with the missing word before it sails away.";
+    const high = sea.clientHeight, wide = sea.clientWidth, speed = lively() && !first ? wide / Math.max(4.5, 11 - score * .35) : 0;
+    ships = shuffle([w, ...(w.wrong?.length > 1 ? shuffle(w.wrong).slice(0, 2).map(word => ({ word })) : others(w, 2))]).map((o, i) => {
       const b = el("button", { className: "sail", type: "button" }), size = innerWidth < 760 ? 132 : 168, left = i % 2 === 1;
       b.innerHTML = '<svg viewBox="0 0 88 64" aria-hidden="true"><path d="M46 4v52h34z" fill="#efe5d2"/><path d="M40 14v42H12z" fill="#cdbfa6"/><path d="M42 2h3v60h-3z" fill="#2a2420"/></svg>'; b.append(el("span", {}, o.word));
       b.style.top = 16 + i * (high - 130) / 2 + "px";
       const ship = { b, o, x: speed ? (left ? wide + 20 + i * 24 : -size - i * 40) : 12 + i * Math.max(0, (wide - size - 24) / 2), v: speed * (left ? -1 : 1) * (.9 + i * .08), size, y: i };
       b.style.transform = `translateX(${ship.x}px)`; b.onclick = () => pick(ship); sea.append(b); return ship;
     });
-    last = 0; frame = requestAnimationFrame(sail);
+    first = false; last = 0; frame = requestAnimationFrame(sail);
   }
   function sail(t) {
     if (over || waiting) return;
@@ -1487,11 +1489,11 @@ function boats() {
   function pick(s) {
     if (over || waiting) return;
     if (s.o !== target) return lose(s);
-    s.b.classList.add("yes"); points.textContent = ++score; got.push(target.word); tone([600 + Math.min(score, 20) * 30]); spark(s.b, points); then(320);
+    s.b.classList.add("yes"); points.textContent = ++score; got.push(target.word); tone([600 + Math.min(score, 20) * 30]); spark(s.b, points); sentence(target.word, "full yes"); then(900);
   }
   function lose(s) {
     lives--; showLives(); missed.push(target.word); tone([220, 180]); s?.b.classList.add("no");
-    const it = ships.find(x => x.o === target); it.b.classList.add("yes"); it.b.style.transform = `translateX(${Math.max(8, Math.min(sea.clientWidth - it.size - 8, it.x))}px)`; ask.replaceChildren(el("strong", {}, upper(target.word)), `: ${short(target)}`); then(1900);
+    const it = ships.find(x => x.o === target); it.b.classList.add("yes"); it.b.style.transform = `translateX(${Math.max(8, Math.min(sea.clientWidth - it.size - 8, it.x))}px)`; sentence(target.word, "full yes"); then(2600);
   }
   async function finishGame() {
     if (over) return;
