@@ -67,7 +67,7 @@ function webMeaning(word) {
 }
 async function webAnswer(path, body) {
   if (path === "/api/course") { const c = structuredClone(BUILT_IN.course); c.units.push(...structuredClone(webGame().chapters)); return c; }
-  if (path === "/api/data") return { today: "", wordsDate: "", words: [], reviews: [], units: [], mistakes: [], step: null, days: [], sundays: [], play: webPlay(), canListen: false, canTalk: WEB.ai, voices: false, onPhone: true, phone: null };
+  if (path === "/api/data") return { today: "", wordsDate: "", words: [], reviews: [], units: [], mistakes: [], step: null, days: [], sundays: [], play: webPlay(), canListen: !!window.talkbackLocal?.listens, canTalk: WEB.ai, voices: false, onPhone: true, phone: null };
   if (path === "/api/lesson") return webLesson(body);
   if (path === "/api/settings") { const g = webGame(); g.settings = { look: body.look, still: body.still, accent: body.accent }; webSave(g); return webPlay(g); }
   if (path === "/api/own") {
@@ -95,6 +95,7 @@ async function webAnswer(path, body) {
   throw new Error("This is not in the web version.");
 }
 const askServer = async (path, options) => {
+  if (path === "/api/speech" && window.talkbackLocal) return window.talkbackLocal.fetch(path, options); // only on the private local website
   try { const answer = await webAnswer(path, options?.body ? JSON.parse(options.body) : null); return { ok: true, json: async () => answer }; }
   catch (e) { return { ok: false, json: async () => ({ error: e.message }) }; }
 };
