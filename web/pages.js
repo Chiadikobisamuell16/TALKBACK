@@ -3,10 +3,10 @@ const TEACHER = ["Google UK English Female", "Kate", "Serena", "Martha", "Stepha
 const WOMEN = ["Mara", "Rosa", "Ines", "Voss", "Edith"];
 speakSimple = function (text, who, after) {
   speechSynthesis.cancel();
-  const all = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)), names = who ? VOICES[who][0] : TEACHER;
+  const land = settings.accent === "american" ? /en[-_]US/i : /en[-_]GB/i, english = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)), local = english.filter(v => land.test(v.lang)), all = local.length ? local : english, names = who ? VOICES[who][0] : TEACHER;
   const voice = names.map(n => all.filter(v => v.name.startsWith(n)).sort((a, b) => isNatural(b) - isNatural(a))[0]).find(Boolean);
   // A phone without these names has one voice for everybody: then the pitch makes the difference.
-  const other = all.find(v => /en[-_]GB/i.test(v.lang)) || all[0], u = new SpeechSynthesisUtterance(text);
+  const other = all[0], u = new SpeechSynthesisUtterance(text);
   if (voice || other) u.voice = voice || other;
   u.lang = (voice || other)?.lang.replace("_", "-") || "en-GB";
   u.rate = who ? VOICES[who][2] : .9;
@@ -30,13 +30,14 @@ pages.progress = function () {
   } }, "Use this code");
   return [...title("Your progress", WEB.works ? "Your progress is saved in this browser, on this device only." : "This browser does not save your progress. Turn off private browsing, or copy your progress code before you close the page."),
     el("div", { className: "numbers" }, ...[[p.streak, "Day streak"], [p.total, "Points"], [lights, "Windows lit"], [Object.keys(p.memory).length, "Words met"], [strong, "Words you know well"], [p.own.length, "Favourites"]].map(([n, t]) => el("div", {}, el("b", {}, n), t))),
-    el("h2", {}, "How Talkback looks"), el("div", { className: "tabs" }, ...[["auto", "Automatic"], ["light", "Light"], ["dark", "Dark"]].map(([id, text]) => { const b = el("button", { type: "button", onclick: () => setSettings({ look: id }).then(draw) }, text); b.setAttribute("aria-pressed", settings.look === id); return b; })),
+    el("h2", {}, "Voices"), accentPicker(), el("h2", {}, "How Talkback looks"), el("div", { className: "tabs" }, ...[["auto", "Automatic"], ["light", "Light"], ["dark", "Dark"]].map(([id, text]) => { const b = el("button", { type: "button", onclick: () => setSettings({ look: id }).then(draw) }, text); b.setAttribute("aria-pressed", settings.look === id); return b; })),
     el("h2", {}, "Keep your progress safe"), el("p", { style: "margin-bottom:16px" }, "If you clear your browser or change your phone, this code brings everything back."), el("div", { className: "row", style: "margin:0 0 16px" }, copy), box, el("div", { className: "row", style: "margin-top:12px" }, use), note,
     el("p", { className: "example", style: "margin-top:32px" }, "Many chapters and meanings were written with AI, and no teacher has checked them yet, so a small mistake is possible.")];
 };
 const plainHush = hush;
 hush = function () { REC.now?.stop(); plainHush(); };
 speak = async function (text, who, after) {
+  if (text.startsWith("real:")) return sayReal(text.slice(5).split("|"), after);
   hush();
   const mine = voiceAsk;
   if (!who) {
@@ -77,7 +78,7 @@ async function openTalkback() {
     const get = f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
     const [c, g] = await Promise.all([get("course.json"), get("glossary.json")]);
     BUILT_IN = { course: c, glossary: g };
-    get("audio-index.json").then(x => REC.index = x, () => {}); // without it, the device reads
+    REC.index = {}; get("audio-index.json").then(x => REC.index.british = x, () => {}); get("audio-index-us.json").then(x => REC.index.american = x, () => {}); // without it, the device reads
   } catch { main.replaceChildren(el("div", { className: "sheet" }, el("h1", {}, "Aldmouth did not open"), el("p", {}, "Check your internet, then reload the page."))); return; }
   await load();
   AI.ready.then(ok => { if (WEB.ai !== ok) { WEB.ai = ok; info.canTalk = ok; if (!L && !stay) draw(); } });

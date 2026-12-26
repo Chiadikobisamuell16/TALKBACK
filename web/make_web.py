@@ -6,6 +6,7 @@ Usage: make_web.py [FOLDER_WITH_RECORDINGS]   (a WAV and a JSON list for each pa
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -59,15 +60,20 @@ def main():
 {code}</script>
 ''')
 
-    if len(sys.argv) > 1:
+    os.makedirs(os.path.join(SITE, "sounds"), exist_ok=True)
+    for f in ("index.json", "uk.mp4", "us.mp4"):  # the real voices of the Sounds page
+        shutil.copy(os.path.join(APP, "sounds", f), os.path.join(SITE, "sounds", f))
+
+    # The recorded stories and words: python3 web/make_web.py data/recordings-uk data/recordings-us
+    for folder, before, where in zip(sys.argv[1:3], ("", "us-"), ("audio-index.json", "audio-index-us.json")):
         index = {}
-        for name in sorted(f[:-5] for f in os.listdir(sys.argv[1]) if f.endswith(".json")):
-            subprocess.run(["afconvert", "-f", "mp4f", "-d", "aac", "-b", "40000", os.path.join(sys.argv[1], name + ".wav"),
-                            os.path.join(SITE, "audio", name + ".mp4")], check=True)
-            for words, start, length in json.loads(text(sys.argv[1], name + ".json")):
-                index.setdefault(words, [name, start, length])
-        save("audio-index.json", json.dumps(index, ensure_ascii=False, separators=(",", ":")))
-        print(len(index), "recordings")
+        for name in sorted(f[:-5] for f in os.listdir(folder) if f.endswith(".json")):
+            subprocess.run(["afconvert", "-f", "mp4f", "-d", "aac", "-b", "40000", os.path.join(folder, name + ".wav"),
+                            os.path.join(SITE, "audio", before + name + ".mp4")], check=True)
+            for words, start, length in json.loads(text(folder, name + ".json")):
+                index.setdefault(words, [before + name, start, length])
+        save(where, json.dumps(index, ensure_ascii=False, separators=(",", ":")))
+        print(len(index), "recordings in", where)
     total = sum(os.path.getsize(os.path.join(d, f)) for d, _, fs in os.walk(SITE) for f in fs)
     print("page", round(os.path.getsize(os.path.join(SITE, "index.html")) / 1e3), "KB, all files", round(total / 1e6, 1), "MB")
 

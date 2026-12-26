@@ -69,7 +69,7 @@ async function webAnswer(path, body) {
   if (path === "/api/course") { const c = structuredClone(BUILT_IN.course); c.units.push(...structuredClone(webGame().chapters)); return c; }
   if (path === "/api/data") return { today: "", wordsDate: "", words: [], reviews: [], units: [], mistakes: [], step: null, days: [], sundays: [], play: webPlay(), canListen: false, canTalk: WEB.ai, voices: false, onPhone: true, phone: null };
   if (path === "/api/lesson") return webLesson(body);
-  if (path === "/api/settings") { const g = webGame(); g.settings = { look: body.look, still: body.still }; webSave(g); return webPlay(g); }
+  if (path === "/api/settings") { const g = webGame(); g.settings = { look: body.look, still: body.still, accent: body.accent }; webSave(g); return webPlay(g); }
   if (path === "/api/own") {
     const g = webGame(); g.own = g.own.filter(w => w.word !== body.word);
     if (body.keep) g.own.push({ word: body.word, say: body.say || "", meaning: body.meaning, example: body.example, seen: body.seen || "", date: localDay() });

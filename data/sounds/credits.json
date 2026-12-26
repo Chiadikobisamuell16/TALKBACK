@@ -1,0 +1,836 @@
+{
+ "uk-again": {
+  "file": "En-uk-again.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/60/En-uk-again.ogg/En-uk-again.ogg.mp3"
+ },
+ "uk-bad": {
+  "file": "En-uk-bad.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/02/En-uk-bad.ogg/En-uk-bad.ogg.mp3"
+ },
+ "uk-bed": {
+  "file": "En-uk-bed.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fa/En-uk-bed.ogg/En-uk-bed.ogg.mp3"
+ },
+ "uk-big": {
+  "file": "En-uk-big.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/12/En-uk-big.ogg/En-uk-big.ogg.mp3"
+ },
+ "uk-book": {
+  "file": "En-uk-book.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/70/En-uk-book.ogg/En-uk-book.ogg.mp3"
+ },
+ "uk-chair": {
+  "file": "En-uk-chair.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/11/En-uk-chair.ogg/En-uk-chair.ogg.mp3"
+ },
+ "uk-cheese": {
+  "file": "En-uk-cheese.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2e/En-uk-cheese.ogg/En-uk-cheese.ogg.mp3"
+ },
+ "uk-dog": {
+  "file": "En-uk-dog.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/15/En-uk-dog.ogg/En-uk-dog.ogg.mp3"
+ },
+ "uk-door": {
+  "file": "En-uk-door.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/ce/En-uk-door.ogg/En-uk-door.ogg.mp3"
+ },
+ "uk-eyes": {
+  "file": "En-uk-eyes.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/38/En-uk-eyes.ogg/En-uk-eyes.ogg.mp3"
+ },
+ "uk-fish": {
+  "file": "En-uk-fish.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f8/En-uk-fish.ogg/En-uk-fish.ogg.mp3"
+ },
+ "uk-food": {
+  "file": "En-uk-food.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/64/En-uk-food.ogg/En-uk-food.ogg.mp3"
+ },
+ "uk-good": {
+  "file": "En-uk-good.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/69/En-uk-good.ogg/En-uk-good.ogg.mp3"
+ },
+ "uk-hair": {
+  "file": "En-uk-hair.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8a/En-uk-hair.ogg/En-uk-hair.ogg.mp3"
+ },
+ "uk-hand": {
+  "file": "En-uk-hand.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/35/En-uk-hand.ogg/En-uk-hand.ogg.mp3"
+ },
+ "uk-hat": {
+  "file": "En-uk-hat.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bc/En-uk-hat.ogg/En-uk-hat.ogg.mp3"
+ },
+ "uk-heart": {
+  "file": "En-uk-heart.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5b/En-uk-heart.ogg/En-uk-heart.ogg.mp3"
+ },
+ "uk-hot": {
+  "file": "En-uk-hot.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d5/En-uk-hot.ogg/En-uk-hot.ogg.mp3"
+ },
+ "uk-house": {
+  "file": "En-uk-house.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d1/En-uk-house.ogg/En-uk-house.ogg.mp3"
+ },
+ "uk-job": {
+  "file": "En-uk-job.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/81/En-uk-job.ogg/En-uk-job.ogg.mp3"
+ },
+ "uk-key": {
+  "file": "En-uk-key.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/25/En-uk-key.ogg/En-uk-key.ogg.mp3"
+ },
+ "uk-leg": {
+  "file": "En-uk-leg.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2f/En-uk-leg.ogg/En-uk-leg.ogg.mp3"
+ },
+ "uk-light": {
+  "file": "En-uk-light.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ac/En-uk-light.ogg/En-uk-light.ogg.mp3"
+ },
+ "uk-long": {
+  "file": "En-uk-long.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/72/En-uk-long.ogg/En-uk-long.ogg.mp3"
+ },
+ "uk-man": {
+  "file": "En-uk-man.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6d/En-uk-man.ogg/En-uk-man.ogg.mp3"
+ },
+ "uk-milk": {
+  "file": "En-uk-milk.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/11/En-uk-milk.ogg/En-uk-milk.ogg.mp3"
+ },
+ "uk-moon": {
+  "file": "En-uk-moon.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fe/En-uk-moon.ogg/En-uk-moon.ogg.mp3"
+ },
+ "uk-mouth": {
+  "file": "En-uk-mouth.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6f/En-uk-mouth.ogg/En-uk-mouth.ogg.mp3"
+ },
+ "uk-near": {
+  "file": "En-uk-near.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5d/En-uk-near.ogg/En-uk-near.ogg.mp3"
+ },
+ "uk-nose": {
+  "file": "En-uk-nose.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b0/En-uk-nose.ogg/En-uk-nose.ogg.mp3"
+ },
+ "uk-now": {
+  "file": "En-uk-now.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6b/En-uk-now.ogg/En-uk-now.ogg.mp3"
+ },
+ "uk-oil": {
+  "file": "En-uk-oil.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/45/En-uk-oil.ogg/En-uk-oil.ogg.mp3"
+ },
+ "uk-price": {
+  "file": "En-uk-price.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d4/En-uk-price.ogg/En-uk-price.ogg.mp3"
+ },
+ "uk-rain": {
+  "file": "En-uk-rain.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/99/En-uk-rain.ogg/En-uk-rain.ogg.mp3"
+ },
+ "uk-red": {
+  "file": "En-uk-red.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6d/En-uk-red.ogg/En-uk-red.ogg.mp3"
+ },
+ "uk-right": {
+  "file": "En-uk-right.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/45/En-uk-right.ogg/En-uk-right.ogg.mp3"
+ },
+ "uk-sun": {
+  "file": "En-uk-sun.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/35/En-uk-sun.ogg/En-uk-sun.ogg.mp3"
+ },
+ "uk-tea": {
+  "file": "En-uk-tea.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/87/En-uk-tea.ogg/En-uk-tea.ogg.mp3"
+ },
+ "uk-television": {
+  "file": "En-uk-television.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d1/En-uk-television.ogg/En-uk-television.ogg.mp3"
+ },
+ "uk-there": {
+  "file": "En-uk-there.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/17/En-uk-there.ogg/En-uk-there.ogg.mp3"
+ },
+ "uk-town": {
+  "file": "En-uk-town.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/61/En-uk-town.ogg/En-uk-town.ogg.mp3"
+ },
+ "uk-very": {
+  "file": "En-uk-very.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bf/En-uk-very.ogg/En-uk-very.ogg.mp3"
+ },
+ "uk-west": {
+  "file": "En-uk-west.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a7/En-uk-west.ogg/En-uk-west.ogg.mp3"
+ },
+ "uk-work": {
+  "file": "En-uk-work.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/ff/En-uk-work.ogg/En-uk-work.ogg.mp3"
+ },
+ "uk-yes": {
+  "file": "En-uk-yes.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a3/En-uk-yes.ogg/En-uk-yes.ogg.mp3"
+ },
+ "uk-a bird": {
+  "file": "En-uk-a bird.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/83/En-uk-a_bird.ogg/En-uk-a_bird.ogg.mp3"
+ },
+ "uk-a car": {
+  "file": "En-uk-a car.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/31/En-uk-a_car.ogg/En-uk-a_car.ogg.mp3"
+ },
+ "uk-a cat": {
+  "file": "En-uk-a cat.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1e/En-uk-a_cat.ogg/En-uk-a_cat.ogg.mp3"
+ },
+ "uk-a cup": {
+  "file": "En-uk-a cup.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/db/En-uk-a_cup.ogg/En-uk-a_cup.ogg.mp3"
+ },
+ "uk-a sheep": {
+  "file": "En-uk-a sheep.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d0/En-uk-a_sheep.ogg/En-uk-a_sheep.ogg.mp3"
+ },
+ "uk-a ship": {
+  "file": "En-uk-a ship.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c4/En-uk-a_ship.ogg/En-uk-a_ship.ogg.mp3"
+ },
+ "uk-air": {
+  "file": "En-uk-air.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/19/En-uk-air.ogg/En-uk-air.ogg.mp3"
+ },
+ "uk-beer": {
+  "file": "En-uk-beer.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c7/En-uk-beer.ogg/En-uk-beer.ogg.mp3"
+ },
+ "uk-egg": {
+  "file": "En-uk-egg.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a1/En-uk-egg.ogg/En-uk-egg.ogg.mp3"
+ },
+ "uk-foot": {
+  "file": "En-uk-foot.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e2/En-uk-foot.ogg/En-uk-foot.ogg.mp3"
+ },
+ "uk-head": {
+  "file": "En-uk-head.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/96/En-uk-head.ogg/En-uk-head.ogg.mp3"
+ },
+ "uk-tree": {
+  "file": "En-uk-tree.ogg",
+  "licence": "CC BY 3.0 us",
+  "by": "Association Shtooka, Judith Franck",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/33/En-uk-tree.ogg/En-uk-tree.ogg.mp3"
+ },
+ "us-about": {
+  "file": "En-us-about.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ee/En-us-about.ogg/En-us-about.ogg.mp3"
+ },
+ "us-bed": {
+  "file": "En-us-bed.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/14/En-us-bed.ogg/En-us-bed.ogg.mp3"
+ },
+ "us-bird": {
+  "file": "En-us-bird.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/07/En-us-bird.ogg/En-us-bird.ogg.mp3"
+ },
+ "us-book": {
+  "file": "En-us-book.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3d/En-us-book.ogg/En-us-book.ogg.mp3"
+ },
+ "us-boy": {
+  "file": "En-us-boy.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7f/En-us-boy.ogg/En-us-boy.ogg.mp3"
+ },
+ "us-car": {
+  "file": "En-us-car.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/01/En-us-car.ogg/En-us-car.ogg.mp3"
+ },
+ "us-cat": {
+  "file": "En-us-cat.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/46/En-us-cat.ogg/En-us-cat.ogg.mp3"
+ },
+ "us-chair": {
+  "file": "En-us-chair.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8b/En-us-chair.ogg/En-us-chair.ogg.mp3"
+ },
+ "us-cup": {
+  "file": "En-us-cup.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/57/En-us-cup.ogg/En-us-cup.ogg.mp3"
+ },
+ "us-day": {
+  "file": "En-us-day.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "No machine-readable author provided. Dvortygirl assumed (based on copyright claims).",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/58/En-us-day.ogg/En-us-day.ogg.mp3"
+ },
+ "us-door": {
+  "file": "En-us-door.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/82/En-us-door.ogg/En-us-door.ogg.mp3"
+ },
+ "us-eyes": {
+  "file": "En-us-eyes.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "No machine-readable author provided. Dvortygirl assumed (based on copyright claims).",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/55/En-us-eyes.ogg/En-us-eyes.ogg.mp3"
+ },
+ "us-hat": {
+  "file": "En-us-hat.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8b/En-us-hat.ogg/En-us-hat.ogg.mp3"
+ },
+ "us-home": {
+  "file": "En-us-home.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/37/En-us-home.ogg/En-us-home.ogg.mp3"
+ },
+ "us-hot": {
+  "file": "En-us-hot.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/28/En-us-hot.ogg/En-us-hot.ogg.mp3"
+ },
+ "us-job": {
+  "file": "En-us-job.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c5/En-us-job.ogg/En-us-job.ogg.mp3"
+ },
+ "us-light": {
+  "file": "En-us-light.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cf/En-us-light.ogg/En-us-light.ogg.mp3"
+ },
+ "us-moon": {
+  "file": "En-us-moon.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/75/En-us-moon.ogg/En-us-moon.ogg.mp3"
+ },
+ "us-mother": {
+  "file": "En-us-mother.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/07/En-us-mother.ogg/En-us-mother.ogg.mp3"
+ },
+ "us-near": {
+  "file": "En-us-near.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/2a/En-us-near.ogg/En-us-near.ogg.mp3"
+ },
+ "us-now": {
+  "file": "En-us-now.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9e/En-us-now.ogg/En-us-now.ogg.mp3"
+ },
+ "us-red": {
+  "file": "En-us-red.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c9/En-us-red.ogg/En-us-red.ogg.mp3"
+ },
+ "us-see": {
+  "file": "En-us-see.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a2/En-us-see.ogg/En-us-see.ogg.mp3"
+ },
+ "us-sheep": {
+  "file": "En-us-sheep.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/82/En-us-sheep.ogg/En-us-sheep.ogg.mp3"
+ },
+ "us-ship": {
+  "file": "En-us-ship.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a9/En-us-ship.ogg/En-us-ship.ogg.mp3"
+ },
+ "us-shoe": {
+  "file": "En-us-shoe.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/44/En-us-shoe.ogg/En-us-shoe.ogg.mp3"
+ },
+ "us-sing": {
+  "file": "En-us-sing.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/36/En-us-sing.ogg/En-us-sing.ogg.mp3"
+ },
+ "us-think": {
+  "file": "En-us-think.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/80/En-us-think.ogg/En-us-think.ogg.mp3"
+ },
+ "us-time": {
+  "file": "En-us-time.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1b/En-us-time.ogg/En-us-time.ogg.mp3"
+ },
+ "us-very": {
+  "file": "En-us-very.ogg",
+  "licence": "Public domain",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/88/En-us-very.ogg/En-us-very.ogg.mp3"
+ },
+ "us-vision": {
+  "file": "En-us-vision.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/01/En-us-vision.ogg/En-us-vision.ogg.mp3"
+ },
+ "us-west": {
+  "file": "En-us-west.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/61/En-us-west.ogg/En-us-west.ogg.mp3"
+ },
+ "us-yes": {
+  "file": "En-us-yes.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b1/En-us-yes.ogg/En-us-yes.ogg.mp3"
+ },
+ "vowel-ii": {
+  "file": "Close front unrounded vowel.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "No machine-readable author provided. Denelson83 assumed (based on copyright claims).",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/91/Close_front_unrounded_vowel.ogg/Close_front_unrounded_vowel.ogg.mp3"
+ },
+ "us-air": {
+  "file": "En-us-air.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e2/En-us-air.ogg/En-us-air.ogg.mp3"
+ },
+ "us-back": {
+  "file": "En-us-back.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ec/En-us-back.ogg/En-us-back.ogg.mp3"
+ },
+ "us-bad": {
+  "file": "En-us-bad.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f2/En-us-bad.ogg/En-us-bad.ogg.mp3"
+ },
+ "us-bag": {
+  "file": "En-us-bag.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e1/En-us-bag.ogg/En-us-bag.ogg.mp3"
+ },
+ "us-berry": {
+  "file": "En-us-berry.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3f/En-us-berry.ogg/En-us-berry.ogg.mp3"
+ },
+ "us-cap": {
+  "file": "En-us-cap.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/05/En-us-cap.ogg/En-us-cap.ogg.mp3"
+ },
+ "us-cut": {
+  "file": "En-us-cut.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/53/En-us-cut.ogg/En-us-cut.ogg.mp3"
+ },
+ "us-dog": {
+  "file": "En-us-dog.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/06/En-us-dog.ogg/En-us-dog.ogg.mp3"
+ },
+ "us-feel": {
+  "file": "En-us-feel.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6d/En-us-feel.ogg/En-us-feel.ogg.mp3"
+ },
+ "us-fill": {
+  "file": "En-us-fill.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ad/En-us-fill.ogg/En-us-fill.ogg.mp3"
+ },
+ "us-five": {
+  "file": "En-us-five.ogg",
+  "licence": "Public domain",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cf/En-us-five.ogg/En-us-five.ogg.mp3"
+ },
+ "us-full": {
+  "file": "En-us-full.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3e/En-us-full.ogg/En-us-full.ogg.mp3"
+ },
+ "us-glass": {
+  "file": "En-us-glass.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5f/En-us-glass.ogg/En-us-glass.ogg.mp3"
+ },
+ "us-go": {
+  "file": "En-us-go.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0a/En-us-go.ogg/En-us-go.ogg.mp3"
+ },
+ "us-grass": {
+  "file": "En-us-grass.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c6/En-us-grass.ogg/En-us-grass.ogg.mp3"
+ },
+ "us-hair": {
+  "file": "En-us-hair.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8b/En-us-hair.ogg/En-us-hair.ogg.mp3"
+ },
+ "us-hut": {
+  "file": "En-us-hut.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/16/En-us-hut.ogg/En-us-hut.ogg.mp3"
+ },
+ "us-ice": {
+  "file": "En-us-ice.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/74/En-us-ice.ogg/En-us-ice.ogg.mp3"
+ },
+ "us-key": {
+  "file": "En-us-key.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/aa/En-us-key.ogg/En-us-key.ogg.mp3"
+ },
+ "us-leave": {
+  "file": "En-us-leave.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8d/En-us-leave.ogg/En-us-leave.ogg.mp3"
+ },
+ "us-man": {
+  "file": "En-us-man.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/45/En-us-man.ogg/En-us-man.ogg.mp3"
+ },
+ "us-men": {
+  "file": "En-us-men.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7c/En-us-men.ogg/En-us-men.ogg.mp3"
+ },
+ "us-nose": {
+  "file": "En-us-nose.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7f/En-us-nose.ogg/En-us-nose.ogg.mp3"
+ },
+ "us-not": {
+  "file": "En-us-not.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "No machine-readable author provided. Dvortygirl assumed (based on copyright claims).",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f9/En-us-not.ogg/En-us-not.ogg.mp3"
+ },
+ "us-note": {
+  "file": "En-us-note.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/95/En-us-note.ogg/En-us-note.ogg.mp3"
+ },
+ "us-pen": {
+  "file": "En-us-pen.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/86/En-us-pen.ogg/En-us-pen.ogg.mp3"
+ },
+ "us-price": {
+  "file": "En-us-price.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/04/En-us-price.ogg/En-us-price.ogg.mp3"
+ },
+ "us-prize": {
+  "file": "En-us-prize.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fb/En-us-prize.ogg/En-us-prize.ogg.mp3"
+ },
+ "us-right": {
+  "file": "En-us-right.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6b/En-us-right.ogg/En-us-right.ogg.mp3"
+ },
+ "us-share": {
+  "file": "En-us-share.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c9/En-us-share.ogg/En-us-share.ogg.mp3"
+ },
+ "us-sink": {
+  "file": "En-us-sink.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d4/En-us-sink.ogg/En-us-sink.ogg.mp3"
+ },
+ "us-tea": {
+  "file": "En-us-tea.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/12/En-us-tea.ogg/En-us-tea.ogg.mp3"
+ },
+ "us-three": {
+  "file": "En-us-three.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d4/En-us-three.ogg/En-us-three.ogg.mp3"
+ },
+ "us-tree": {
+  "file": "En-us-tree.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d2/En-us-tree.ogg/En-us-tree.ogg.mp3"
+ },
+ "us-vest": {
+  "file": "En-us-vest.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/18/En-us-vest.ogg/En-us-vest.ogg.mp3"
+ },
+ "us-walk": {
+  "file": "En-us-walk.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bb/En-us-walk.ogg/En-us-walk.ogg.mp3"
+ },
+ "us-work": {
+  "file": "En-us-work.ogg",
+  "licence": "Public domain",
+  "by": "Dvortygirl",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5f/En-us-work.ogg/En-us-work.ogg.mp3"
+ },
+ "vowel-ih": {
+  "file": "Near-close near-front unrounded vowel.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "No machine-readable author provided. Denelson83 assumed (based on copyright claims).",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4c/Near-close_near-front_unrounded_vowel.ogg/Near-close_near-front_unrounded_vowel.ogg.mp3"
+ },
+ "vowel-A": {
+  "file": "Near-open central unrounded vowel.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "No machine-readable author provided. Denelson83 assumed (based on copyright claims).",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/22/Near-open_central_unrounded_vowel.ogg/Near-open_central_unrounded_vowel.ogg.mp3"
+ },
+ "vowel-ae": {
+  "file": "Near-open front unrounded vowel.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "No machine-readable author provided. Denelson83 assumed (based on copyright claims).",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c9/Near-open_front_unrounded_vowel.ogg/Near-open_front_unrounded_vowel.ogg.mp3"
+ },
+ "vowel-oo": {
+  "file": "Open-mid back rounded vowel.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "No machine-readable author provided. Denelson83 assumed (based on copyright claims).",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/02/Open-mid_back_rounded_vowel.ogg/Open-mid_back_rounded_vowel.ogg.mp3"
+ },
+ "vowel-e": {
+  "file": "Open-mid front unrounded vowel.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "No machine-readable author provided. Denelson83 assumed (based on copyright claims).",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/71/Open-mid_front_unrounded_vowel.ogg/Open-mid_front_unrounded_vowel.ogg.mp3"
+ },
+ "vowel-aa": {
+  "file": "Open back unrounded vowel.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "No machine-readable author provided. Denelson83 assumed (based on copyright claims).",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e5/Open_back_unrounded_vowel.ogg/Open_back_unrounded_vowel.ogg.mp3"
+ },
+ "vowel-o": {
+  "file": "PR-open back rounded vowel.ogg",
+  "licence": "CC BY-SA 4.0",
+  "by": "RoachPeter",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/31/PR-open_back_rounded_vowel.ogg/PR-open_back_rounded_vowel.ogg.mp3"
+ },
+ "vowel-uu": {
+  "file": "Close back rounded vowel.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "No machine-readable author provided. Denelson83 assumed (based on copyright claims).",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/5/5d/Close_back_rounded_vowel.ogg/Close_back_rounded_vowel.ogg.mp3"
+ },
+ "vowel-uh": {
+  "file": "Mid-central vowel.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "No machine-readable author provided. Denelson83 assumed (based on copyright claims).",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d9/Mid-central_vowel.ogg/Mid-central_vowel.ogg.mp3"
+ },
+ "vowel-ouh": {
+  "file": "Near-close near-back rounded vowel.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "No machine-readable author provided. Denelson83 assumed (based on copyright claims).",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d5/Near-close_near-back_rounded_vowel.ogg/Near-close_near-back_rounded_vowel.ogg.mp3"
+ },
+ "vowel-er": {
+  "file": "Open-mid central unrounded vowel.ogg",
+  "licence": "CC BY-SA 3.0",
+  "by": "No machine-readable author provided. Denelson83 assumed (based on copyright claims).",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/01/Open-mid_central_unrounded_vowel.ogg/Open-mid_central_unrounded_vowel.ogg.mp3"
+ }
+}

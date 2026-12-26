@@ -7,7 +7,7 @@ bundle=$folder/Talkback.app
 mkdir -p $bundle/Contents/MacOS $bundle/Contents/Resources
 swiftc -O $here/Talkback.swift -o $bundle/Contents/MacOS/Talkback
 cp $here/server.py $here/index.html $here/course.json $here/voice.py $here/AppIcon.icns $bundle/Contents/Resources/
-cp -R $here/fonts $bundle/Contents/Resources/
+cp -R $here/fonts $here/sounds $bundle/Contents/Resources/
 plist=$bundle/Contents/Info.plist
 rm -f $plist
 for pair in "CFBundleName Talkback" "CFBundleExecutable Talkback" "CFBundleIdentifier local.talkback" \

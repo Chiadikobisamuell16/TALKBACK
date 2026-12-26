@@ -22,7 +22,9 @@ def main(folder):
     for line in sys.stdin:
         try:
             ask = json.loads(line)
-            sound, rate = kokoro.create(ask["text"], voice=ask["voice"], speed=ask["speed"],
+            names = ask["voice"].split("+")
+            voice = names[0] if len(names) == 1 else sum(kokoro.get_voice_style(n) for n in names) / len(names)
+            sound, rate = kokoro.create(ask["text"], voice=voice, speed=ask["speed"],
                                         lang="en-gb" if ask["voice"].startswith("b") else "en-us")
             with wave.open(ask["out"], "wb") as f:
                 f.setnchannels(1)

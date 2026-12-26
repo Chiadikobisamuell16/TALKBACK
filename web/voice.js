@@ -11,7 +11,7 @@ function pack(name) {
   return REC.sounds.get(name);
 }
 async function playRecorded(text, isMine) { // true when it was played to the end, false when it was stopped, null when there is no recording
-  const found = REC.index?.[text];
+  const found = REC.index?.[settings.accent]?.[text];
   if (!found) return null;
   wakeSound();
   if (!REC.context) return null;

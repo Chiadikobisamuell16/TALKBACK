@@ -118,7 +118,8 @@ nav [data-page=more] { display: none; } .morelist { display: grid; margin-bottom
 .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; } .person { display: grid; grid-template-columns: 64px 1fr; gap: 16px; align-items: center; padding: 12px; border-radius: 16px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); color: var(--soft); transition: background-color .15s; } .person .face { border-radius: 8px; } .person b { display: block; font: 500 20px/28px var(--serif); color: var(--ink); }
 .face { overflow: hidden; border-radius: 50%; } .buddy svg { display: block; }
 .topics { display: grid; gap: 8px; margin: 24px 0; }
-.sounds { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; } .sounds button { display: grid; justify-items: center; gap: 4px; padding: 12px; border-radius: 10px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); color: var(--soft); transition: background-color .15s; } .sounds b { font: 400 24px/32px "Lucida Grande", "Noto Sans", system-ui, sans-serif; color: var(--ink); }
+.words > li.now { background: var(--raise); box-shadow: 0 0 0 8px var(--raise); border-radius: 4px; } .levels.accent { width: max-content; }
+.sounds { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; } .sounds button { display: grid; justify-items: center; gap: 4px; padding: 12px; border-radius: 10px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); color: var(--soft); transition: background-color .15s; } .sounds .now { background: var(--lamp); color: #2b1d02; } .sounds .now b { color: inherit; } .sounds b { font: 400 24px/32px "Lucida Grande", "Noto Sans", system-ui, sans-serif; color: var(--ink); }
 .words > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 8px 32px; align-items: center; padding: 20px 0; border-top: 1px solid var(--line); }
 .say { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px; font-size: 20px; line-height: 40px; color: var(--soft); } .say b { font: 500 36px/40px var(--serif); color: var(--ink); } .say .gap { width: 4px; }
 .look { display: flex; gap: 8px; margin: 12px 0 16px; } .look input { flex: 1; min-width: 0; } .look .big { min-height: 48px; }
@@ -236,6 +237,7 @@ body.still *, body.still *::before { animation-play-state: paused !important; } 
     <button data-page="more"><i data-icon="menu"></i>More</button>
   </nav>
   <button class="calm phone" type="button"><i data-icon="smartphone"></i>Use it on your phone</button>
+  <button class="calm" id="accent" type="button"></button>
   <button class="calm" id="look" type="button"></button>
   <button class="calm" id="calm" type="button"></button>
 </header>
@@ -268,15 +270,38 @@ function findVoice(names, lang = "en") {
   return named.find(isNatural) || (names ? named.find(v => v.name.startsWith(names.at(-1))) || named[0] : null);
 }
 let voiceNow = null, voiceAsk = 0; // the sound that plays now, and the newest question for one
+// Real recordings: "real:uk-tea slow|uk-tea" plays two of them with a short pause between.
+const REAL = { index: null, packs: {}, context: null };
+async function sayReal(keys, after) {
+  hush();
+  const mine = voiceAsk;
+  try {
+    const c = REAL.context ||= new (window.AudioContext || window.webkitAudioContext)();
+    if (c.state !== "running") await Promise.race([c.resume(), new Promise(r => setTimeout(r, 800))]);
+    const load = (f, how) => window["fetch"]("sounds/" + f).then(r => { if (!r.ok) throw new Error("no sound"); return r[how](); });
+    const index = await (REAL.index ||= load("index.json", "json")), pack = keys[0].slice(0, 2);
+    const sound = await (REAL.packs[pack] ||= load(pack + ".mp4", "arrayBuffer").then(b => c.decodeAudioData(b)));
+    if (mine !== voiceAsk) return;
+    let at = c.currentTime + .05;
+    const playing = keys.map(k => { const s = c.createBufferSource(), [from, long] = index[k]; s.buffer = sound; s.connect(c.destination); s.start(at, from, long); at += long + .45; return s; });
+    document.body.classList.add("talking");
+    voiceNow = { pause: () => playing.forEach(s => { s.onended = null; try { s.stop(); } catch { /* it had ended */ } }) };
+    playing.at(-1).onended = () => { if (mine !== voiceAsk) return; voiceNow = null; document.body.classList.remove("talking"); after?.(); };
+  } catch { // without the recordings, the usual voice says the word
+    REAL.index = null; REAL.packs = {};
+    if (mine === voiceAsk) speak(keys.at(-1).replace(/^(uk|us)-/, "").replace(/ slow$/, ""), "", after);
+  }
+}
 function hush() { voiceAsk++; if (voiceNow) { voiceNow.pause(); voiceNow = null; } speechSynthesis.cancel(); document.body.classList.remove("talking"); }
 // Natural voices come from Talkback itself. If they are missing, the voice of the Mac speaks.
 async function speak(text, who, after) {
+  if (text.startsWith("real:")) return sayReal(text.slice(5).split("|"), after);
   hush();
   if (!info?.voices) return speakSimple(text, who, after);
   const mine = voiceAsk;
   // Long texts go sentence by sentence, so the first one starts quickly.
   const parts = text.length < 160 ? [text] : text.match(/[^.!?]+[.!?]+["”']?\s*|[^.!?]+$/g).reduce((a, x) => { if (a.length && a.at(-1).length + x.length < 160) a[a.length - 1] += x; else a.push(x); return a; }, []);
-  const get = t => fetch("/api/say", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ who: who || "", text: t }) }).then(r => { if (!r.ok) throw new Error("voice"); return r.blob(); });
+  const get = t => fetch("/api/say", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ who: who || "", text: t, accent: settings.accent }) }).then(r => { if (!r.ok) throw new Error("voice"); return r.blob(); });
   let next = get(parts[0]);
   for (let i = 0; i < parts.length; i++) {
     let blob;
@@ -298,13 +323,13 @@ async function speak(text, who, after) {
 function speakSimple(text, who, after) {
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = "en-GB"; u.rate = .85;
+  const land = settings.accent === "american" ? "en-US" : "en-GB"; u.lang = land; u.rate = .85;
   u.onstart = () => document.body.classList.add("talking");
   if (who) {
-    const [names, pitch, rate] = VOICES[who], voice = findVoice(names);
+    const [names, pitch, rate] = VOICES[who], voice = findVoice(names, land) || findVoice(names);
     if (voice) { u.voice = voice; u.lang = voice.lang; }
     u.pitch = voice && isNatural(voice) ? 1 : pitch; u.rate = rate;
-  } else { const voice = findVoice(null, "en-GB"); if (voice) u.voice = voice; }
+  } else { const voice = findVoice(null, land); if (voice) u.voice = voice; }
   u.onend = u.onerror = e => { document.body.classList.remove("talking"); if (e.type === "end") after?.(); };
   speechSynthesis.speak(u);
 }
@@ -317,8 +342,29 @@ function sound(w) {
   });
   return b;
 }
+// British or American: the sounds, the teacher and every character.
+function accentPicker() {
+  const box = el("div", { className: "levels accent", role: "group" }, ...[["british", "British"], ["american", "American"]].map(([id, text]) => {
+    const b = el("button", { type: "button", onclick() { hush(); setSettings({ accent: id }); if (page === "sounds") draw(); else box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); } }, text);
+    b.setAttribute("aria-pressed", settings.accent === id); return b;
+  }));
+  box.setAttribute("aria-label", "British or American English"); return box;
+}
 const title = (text, lead) => [el("h1", { tabIndex: -1 }, text), lead ? el("p", { className: "lead" }, lead) : null].filter(Boolean);
 
+// Reads today's words one after another: the word, then its sentence.
+function sayFive(button) {
+  const rows = [...main.querySelectorAll(".words > li")], parts = info.words.flatMap((w, i) => [[w.word, i], [w.example, i]]);
+  if (button.dataset.on) { delete button.dataset.on; button.textContent = "Hear all five words"; rows.forEach(x => x.classList.remove("now")); return hush(); }
+  button.dataset.on = 1; button.textContent = "Stop";
+  const step = n => {
+    if (!button.isConnected || !button.dataset.on) return;
+    rows.forEach((x, i) => x.classList.toggle("now", n < parts.length && i === parts[n][1]));
+    if (n === parts.length) { delete button.dataset.on; button.textContent = "Hear all five words"; return; }
+    speak(parts[n][0], "", () => setTimeout(step, 500, n + 1));
+  };
+  step(0);
+}
 function practiseDaily() {
   const u = info.units[0];
   if (!u) return [];
@@ -333,9 +379,15 @@ function wordTable(list) {
   return el("div", { className: "scroll" }, el("table", {}, el("tbody", {}, ...list.map(w =>
     el("tr", {}, el("td", {}, el("button", { type: "button", className: "word", onclick: () => speak(w.word) }, w.word)), el("td", {}, w.meaning), el("td", {}, memoryDots(w.word)), el("td", {}, starButton(w)))))));
 }
-const VOWELS = [["iː", "sheep"], ["ɪ", "ship"], ["e", "bed"], ["æ", "cat"], ["ʌ", "cup"], ["ɑː", "car"], ["ɒ", "hot"], ["ɔː", "door"], ["ʊ", "book"], ["uː", "food"], ["ɜː", "bird"], ["ə", "about"], ["eɪ", "day"], ["aɪ", "time"], ["ɔɪ", "boy"], ["aʊ", "house"], ["əʊ", "home"], ["ɪə", "near"], ["eə", "chair"]];
-const CONSONANTS = [["θ", "think"], ["ð", "this"], ["ʃ", "shoe"], ["ʒ", "vision"], ["tʃ", "cheese"], ["dʒ", "job"], ["ŋ", "sing"], ["v", "very"], ["w", "west"], ["r", "red"], ["l", "light"], ["h", "hat"], ["j", "yes"], ["s", "see"], ["z", "zoo"], ["f", "five"], ["p", "pen"], ["b", "bad"], ["t", "tea"], ["d", "dog"], ["k", "key"], ["g", "go"], ["m", "man"], ["n", "nine"]];
-const PAIRS = [["ship", "sheep"], ["live", "leave"], ["fill", "feel"], ["bed", "bad"], ["men", "man"], ["cat", "cut"], ["hat", "hut"], ["full", "fool"], ["walk", "work"], ["think", "sink"], ["three", "tree"], ["thing", "sing"], ["vest", "west"], ["very", "berry"], ["light", "right"], ["glass", "grass"], ["cheap", "jeep"], ["share", "chair"], ["price", "prize"], ["ice", "eyes"], ["cap", "cup"], ["not", "note"], ["back", "bag"], ["hair", "air"]];
+// Real people say the sounds: [symbol, word on the card, recording, the vowel alone]. "a ship" is recorded with its article.
+const SOUNDS = {
+  british: { pack: "uk", vowels: [["iː", "tea", "tea", "ii"], ["ɪ", "milk", "milk", "ih"], ["e", "bed", "bed", "e"], ["æ", "hat", "hat", "ae"], ["ʌ", "sun", "sun", "A"], ["ɑː", "heart", "heart", "aa"], ["ɒ", "hot", "hot", "o"], ["ɔː", "door", "door", "oo"], ["ʊ", "book", "book", "ouh"], ["uː", "moon", "moon", "uu"], ["ɜː", "work", "work", "er"], ["ə", "again", "again", "uh"], ["eɪ", "rain"], ["aɪ", "light"], ["ɔɪ", "oil"], ["aʊ", "house"], ["əʊ", "nose"], ["ɪə", "near"], ["eə", "chair"]],
+    consonants: [["θ", "mouth"], ["ð", "there"], ["ʃ", "fish"], ["ʒ", "television"], ["tʃ", "cheese"], ["dʒ", "job"], ["ŋ", "long"], ["v", "very"], ["w", "west"], ["r", "red"], ["l", "leg"], ["h", "hand"], ["j", "yes"], ["s", "sun"], ["z", "eyes"], ["f", "food"], ["p", "price"], ["b", "big"], ["t", "town"], ["d", "dog"], ["k", "key"], ["g", "good"], ["m", "man"], ["n", "now"]],
+    pairs: [["a ship", "a sheep"], ["a cat", "a cup"], ["bed", "bad"], ["hat", "hot"], ["hat", "heart"], ["hot", "heart"], ["light", "right"], ["hair", "air"], ["foot", "food"], ["tea", "tree"], ["near", "beer"], ["chair", "hair"], ["leg", "egg"], ["bed", "red"], ["head", "hand"]] },
+  american: { pack: "us", vowels: [["i", "sheep", "sheep", "ii"], ["ɪ", "ship", "ship", "ih"], ["ɛ", "bed", "bed", "e"], ["æ", "cat", "cat", "ae"], ["ʌ", "cup", "cup", "A"], ["ɑ", "hot", "hot", "aa"], ["ʊ", "book", "book", "ouh"], ["u", "shoe", "shoe", "uu"], ["ɝ", "bird"], ["ə", "about", "about", "uh"], ["eɪ", "day"], ["aɪ", "time"], ["ɔɪ", "boy"], ["aʊ", "now"], ["oʊ", "home"], ["ɔr", "door"], ["ɪr", "near"], ["ɛr", "chair"], ["ɑr", "car"]],
+    consonants: [["θ", "think"], ["ð", "mother"], ["ʃ", "shoe"], ["ʒ", "vision"], ["tʃ", "chair"], ["dʒ", "job"], ["ŋ", "sing"], ["v", "very"], ["w", "west"], ["r", "red"], ["l", "light"], ["h", "hat"], ["j", "yes"], ["s", "see"], ["z", "eyes"], ["f", "five"], ["p", "pen"], ["b", "bad"], ["t", "tea"], ["d", "dog"], ["k", "key"], ["g", "go"], ["m", "man"], ["n", "nose"]],
+    pairs: [["ship", "sheep"], ["fill", "feel"], ["bed", "bad"], ["men", "man"], ["cat", "cut"], ["hat", "hut"], ["walk", "work"], ["think", "sink"], ["three", "tree"], ["vest", "west"], ["very", "berry"], ["light", "right"], ["glass", "grass"], ["share", "chair"], ["price", "prize"], ["ice", "eyes"], ["cap", "cup"], ["not", "note"], ["back", "bag"], ["hair", "air"]] },
+};
 
 // ---------- The harbour behind the street: dusk, storm, night, first light
 const THEMES = {
@@ -567,8 +619,9 @@ const pages = {
       el("ul", { className: "words" }, ...info.words.map(w => el("li", {},
         el("div", {}, sound(w)),
         el("div", {}, el("p", { className: "word" }, w.word), el("p", {}, w.meaning),
-          el("p", { className: "example" }, w.example))))),
-      ...practiseDaily(), ...dictionary()];
+          el("p", { className: "example" }, w.example), hearButtons(w))))),
+      el("div", { className: "row" }, el("button", { className: "big", type: "button", onclick: e => sayFive(e.currentTarget) }, "Hear all five words"),
+        canSpeak() ? el("button", { className: "big white", type: "button", onclick: () => start("Say today's words", info.words.map(sayIt), { cast: ["Mara", "Rosa", "Paul"] }) }, "Say them yourself") : null, ...practiseDaily()), ...dictionary()];
   },
   learn() {
     const p = info.play, goal = 30, now = current(), due = dueWords().length;
@@ -606,7 +659,7 @@ const pages = {
     const p = info.play, has = x => document.querySelector(`nav [data-page=${x}]`);
     return [el("div", { className: "talk" }, buddy("still"), el("div", { className: "speech" }, `${plural(p.total, "point")}, ${plural(p.gems, "gem")}`, el("p", { className: "example" }, p.streak ? `${plural(p.streak, "day")} in a row` : "Do one lesson to start your streak"))),
       el("div", { className: "morelist" }, go("chart-line", "Progress", "Your points and your words", "progress"), has("today") ? go("book-open", "Words", "Today's words and the dictionary", "today") : null, go("audio-lines", "Sounds", "Hear every English sound", "sounds"), go("gem", "Your buddy's shop", "Spend your gems", "shop"), info.onPhone || document.querySelector(".phone").hidden ? null : go("smartphone", "Use it on your phone", "Scan a code to open Talkback there", "phone")),
-      el("h2", {}, "Settings"), pick("Colours", { auto: "Automatic", light: "Light", dark: "Dark" }[settings.look], [[{ look: "auto" }, "Automatic"], [{ look: "light" }, "Light"], [{ look: "dark" }, "Dark"]]),
+      el("h2", {}, "Settings"), el("div", { className: "setrow" }, el("b", {}, "Voices"), accentPicker()), pick("Colours", { auto: "Automatic", light: "Light", dark: "Dark" }[settings.look], [[{ look: "auto" }, "Automatic"], [{ look: "light" }, "Light"], [{ look: "dark" }, "Dark"]]),
       pick("Moving picture", settings.still ? "Off" : "On", [[{ still: false }, "On"], [{ still: true }, "Off"]])];
   },
   shop() {
@@ -649,14 +702,18 @@ const pages = {
       due ? game("brain", "Word review", `${plural(due, "word")} to remember today, just before you forget them.`, review) : null)];
   },
   sounds() {
-    const grid = list => el("div", { className: "sounds" }, ...list.map(([ipa, word]) => {
-      const b = el("button", { type: "button", onclick: () => speak(word) }, el("b", {}, ipa), word);
+    const { pack, vowels, consonants } = SOUNDS[settings.accent], american = settings.accent === "american";
+    const grid = list => el("div", { className: "sounds" }, ...list.map(([ipa, word, , alone]) => {
+      const b = el("button", { type: "button", onclick() {
+        main.querySelectorAll(".sounds .now").forEach(x => x.classList.remove("now")); b.classList.add("now");
+        speak("real:" + [alone && `${pack}-vowel-${alone}`, `${pack}-${word} slow`, `${pack}-${word}`].filter(Boolean).join("|"), "", () => b.classList.remove("now"));
+      } }, el("b", {}, ipa), word);
       b.setAttribute("aria-label", `Listen to the sound in "${word}"`); return b;
     }));
-    return [...title("The sounds of English", "Click a sound, listen to the word, and say it aloud twice."),
-      el("button", { className: "big", type: "button", onclick: soundGame }, "Play Ship or sheep?"),
-      speechSynthesis.getVoices().some(v => v.lang.startsWith("en") && isNatural(v)) || info.onPhone || info.voices ? null : el("p", { className: "fix", style: "max-width:none;margin-top:20px" }, "Want more natural voices? They are free. On your Mac, open System Settings, Accessibility, and find the voice settings for spoken text. Download the Premium or Enhanced voices Jamie, Serena and Ava, then open Talkback again."),
-      el("h2", {}, "Vowels"), grid(VOWELS), el("h2", {}, "Consonants"), grid(CONSONANTS)].filter(Boolean);
+    return [...title("The sounds of English", "Click a sound. You hear the word slowly, then at normal speed. Say it aloud after each one."),
+      el("div", { className: "row", style: "margin:0" }, accentPicker(), el("button", { className: "big", type: "button", onclick: soundGame }, "Play Ship or sheep?")),
+      el("h2", {}, "Vowels"), el("p", { style: "margin-bottom:16px" }, "Simple vowels also start with the sound alone."), grid(vowels), el("h2", {}, "Consonants"), grid(consonants),
+      el("p", { className: "example", style: "margin-top:32px" }, `Real people recorded these sounds. Words: ${american ? "Dvortygirl (CC BY-SA 3.0)" : "Judith Franck, Shtooka (CC BY 3.0 US)"}. Vowels alone: Denelson83 (CC BY-SA 3.0)${american ? "" : " and RoachPeter (CC BY-SA 4.0)"}. From Wikimedia Commons, shortened and slowed down for Talkback.`)];
   },
   mistakes() {
     if (!info.mistakes.length) return title("No mistakes saved", "When we correct something in the chat, it appears here.");
@@ -1449,7 +1506,9 @@ function keepGoing() {
 function spotGame() { start("Find the mistake", shuffle(course.slice(0, Math.max(6, current() + 1)).flatMap(u => u.fixes).filter(wrongPart)).slice(0, 8).map(spot), {}, spotGame); }
 function spellGame() { start("Light the word", shuffle(known().filter(canSpell)).slice(0, 8).map(spell), {}, spellGame); }
 function soundGame() {
-  start("Ship or sheep?", shuffle(PAIRS).slice(0, 10).map(p => { const [a, b] = shuffle(p); return choose("Which word do you hear?", () => talk(listen(a)), a, [b], { say: a, audioOnly: true, ask: "Which word did you hear?" }); }), {}, soundGame);
+  const { pack, pairs } = SOUNDS[settings.accent];
+  start("Ship or sheep?", shuffle(pairs).slice(0, 10).map(p => { const [a, b] = shuffle(p), it = `real:${pack}-${a}`;
+    return choose("Which word do you hear?", () => talk(el("div", { className: "row", style: "margin:0" }, listen(it), listen(it + " slow", "Slowly"))), a, [b], { say: it, audioOnly: true, ask: "Which word did you hear?" }); }), {}, soundGame);
 }
 function confetti() {
   const colours = ["#f2b84b", "#fbdc9c", "#dccdb2", "#8d5a45", "#5f7190"];
@@ -1921,9 +1980,10 @@ async function load() {
 const calm = document.getElementById("calm");
 document.querySelector(".phone").onclick = () => { page = "phone"; stay = false; scrollTo(0, 0); load(); };
 // The look and the moving picture are saved with your progress.
-const nightNow = matchMedia("(prefers-color-scheme: dark)"), lookButton = document.getElementById("look");
-let settings = { look: "auto", still: false };
+const nightNow = matchMedia("(prefers-color-scheme: dark)"), lookButton = document.getElementById("look"), accentButton = document.getElementById("accent");
+let settings = { look: "auto", still: false, accent: "british" };
 function nameButtons(dark) {
+  accentButton.replaceChildren(icon("volume-2"), settings.accent === "american" ? "American voices" : "British voices"); accentButton.title = "Click to change the accent";
   lookButton.replaceChildren(icon(dark ? "sun" : "moon"), dark ? "Light mode" : "Dark mode");
   calm.replaceChildren(icon(settings.still ? "play" : "pause"), settings.still ? "Play the scene" : "Pause the scene");
 }
@@ -1933,6 +1993,7 @@ function applySettings() {
   nameButtons(dark);
 }
 function setSettings(change) { settings = { ...settings, ...change }; applySettings(); return post("/api/settings", settings).then(p => info.play = p).catch(() => {}); }
+accentButton.onclick = () => { hush(); setSettings({ accent: settings.accent === "american" ? "british" : "american" }); if (page === "sounds" && !L && !stay) draw(); };
 const setCalm = on => setSettings({ still: on });
 calm.onclick = () => setCalm(!settings.still);
 lookButton.onclick = () => setSettings({ look: document.documentElement.classList.contains("dark") ? "light" : "dark" });

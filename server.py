@@ -235,9 +235,14 @@ def change_own(folder, word, meaning, example, keep, say="", seen=""):
 
 
 # Every person in the story has a voice of their own. "" is the teacher, who reads words and stories.
-VOICES = {"": ("bf_emma", .92), "Mara": ("af_heart", 1), "Paul": ("bm_george", .97), "Rosa": ("bf_isabella", .92),
-          "Tomas": ("bm_fable", .85), "Ines": ("af_bella", 1), "Sam": ("am_puck", 1.05), "Voss": ("af_sarah", 1),
-          "Hale": ("am_michael", .95), "Edith": ("af_kore", .88)}
+# The learner chooses British or American English. "a+b" mixes two voices into a new one.
+VOICES = {
+    "british": {"": ("bf_emma", .92), "Mara": ("bf_emma+bf_lily", 1), "Paul": ("bm_george", .97), "Rosa": ("bf_isabella", .92),
+                "Tomas": ("bm_fable", .85), "Ines": ("bf_alice", 1), "Sam": ("bm_lewis", 1.05), "Voss": ("bf_alice+bf_isabella", 1),
+                "Hale": ("bm_daniel", .95), "Edith": ("bf_emma+bf_isabella", .85)},
+    "american": {"": ("af_bella", .92), "Mara": ("af_heart", 1), "Paul": ("am_fenrir", .97), "Rosa": ("af_aoede", .92),
+                 "Tomas": ("am_onyx", .85), "Ines": ("af_nova", 1), "Sam": ("am_puck", 1.05), "Voss": ("af_sarah", 1),
+                 "Hale": ("am_michael", .95), "Edith": ("af_kore", .88)}}
 SPEAKER = {"process": None}
 SPEAKING = threading.Lock()
 
@@ -260,9 +265,11 @@ def start_speaker(folder):
     return p
 
 
-def read_aloud(folder, who, text):
+def read_aloud(folder, who, text, accent="british"):
     """A recording of one sentence. The last few hundred are kept, so words you hear often start at once."""
-    voice, speed = VOICES[who]
+    voice, speed = VOICES[accent][who]
+    if " " not in text:  # one word alone: slowly, and as a whole sentence, or the voice hurries
+        text, speed = text.rstrip(".") + ("" if text[-1:] in "?!" else "."), .8
     store = os.path.join(tempfile.gettempdir(), "talkback-voices")
     os.makedirs(store, exist_ok=True)
     path = os.path.join(store, hashlib.sha256(f"{voice} {speed} {text}".encode()).hexdigest() + ".wav")
@@ -384,9 +391,9 @@ def shop(folder, item):
     return play(folder)
 
 
-def change_settings(folder, look, still):
+def change_settings(folder, look, still, accent):
     g = game(folder)
-    g["settings"] = {"look": look, "still": still}
+    g["settings"] = {"look": look, "still": still, "accent": accent}
     save_file(folder, GAME, g)
     return play(folder)
 
@@ -718,6 +725,9 @@ class Handler(BaseHTTPRequestHandler):
         if self.path in ("/fonts/Newsreader.woff2", "/fonts/Figtree.woff2"):
             with open(os.path.join(HERE, self.path[1:]), "rb") as f:
                 return self.send(200, f.read(), "font/woff2")
+        if self.path in ("/sounds/uk.mp4", "/sounds/us.mp4", "/sounds/index.json"):
+            with open(os.path.join(HERE, self.path[1:]), "rb") as f:
+                return self.send(200, f.read(), "audio/mp4" if self.path.endswith("4") else "application/json")
         if self.path == "/api/course":
             with LOCK:
                 return self.send(200, course(self.folder))
@@ -818,12 +828,13 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 body = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length", 0)), 9000)))
                 who, text = body["who"], " ".join(body["text"].split())
-                if who not in VOICES or not 0 < len(text) <= 1500:
+                accent = body.get("accent", "british")
+                if accent not in VOICES or who not in VOICES[accent] or not 0 < len(text) <= 1500:
                     raise ValueError
             except (ValueError, KeyError, TypeError, AttributeError):
                 return self.send(400, {"error": "There is nothing to say."})
             try:
-                return self.send(200, read_aloud(self.folder, who, text), "audio/wav")
+                return self.send(200, read_aloud(self.folder, who, text, accent), "audio/wav")
             except Exception:
                 return self.send(500, {"error": "The voice did not start."})
         if self.path == "/api/shop":
@@ -839,12 +850,13 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/api/settings":
             try:
                 body = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length", 0)), 300)))
-                if body["look"] not in ("auto", "light", "dark") or not isinstance(body["still"], bool):
+                if body["look"] not in ("auto", "light", "dark") or not isinstance(body["still"], bool) \
+                        or body.get("accent", "british") not in VOICES:
                     raise ValueError
             except (ValueError, KeyError, TypeError):
                 return self.send(400, {"error": "This setting does not exist."})
             with LOCK:
-                return self.send(200, change_settings(self.folder, body["look"], body["still"]))
+                return self.send(200, change_settings(self.folder, body["look"], body["still"], body.get("accent", "british")))
         if self.path == "/api/order":
             try:
                 body = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length", 0)), 3000)))
