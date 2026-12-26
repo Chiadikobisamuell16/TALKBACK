@@ -18,6 +18,7 @@ plutil -insert TalkbackFolder -string "$folder" $plist
 plutil -insert NSHighResolutionCapable -bool true $plist
 plutil -insert NSDocumentsFolderUsageDescription -string "Talkback reads and saves your English practice files." $plist
 plutil -insert NSMicrophoneUsageDescription -string "Talkback listens when you click the microphone, so you can practise speaking. Recordings stay on this Mac." $plist
+plutil -insert NSCameraUsageDescription -string "Talkback films you when you make a video in the Randomizer. Videos stay on this Mac." $plist
 plutil -insert NSAppTransportSecurity -json '{"NSAllowsLocalNetworking":true}' $plist
 codesign --force --sign - $bundle
 echo "Built $bundle"

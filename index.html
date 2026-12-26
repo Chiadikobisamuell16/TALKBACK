@@ -145,6 +145,13 @@ body.playing main { max-width: 800px; min-height: calc(100vh - 128px); margin: 3
 .party { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .party .face { width: 60px; } .badge { width: 96px; height: 116px; border-radius: 48px 48px 4px 4px; display: grid; place-items: center; font: 500 36px/40px var(--serif); background: linear-gradient(#fbdc9c, #efb04a); color: #3b2706; border: 6px solid #dccdb2; }
 .score { font: 500 44px/48px var(--serif); text-align: center; margin: 24px auto 0; font-variant-numeric: tabular-nums; }
 
+/* Randomizer */
+.random { display: grid; justify-items: center; gap: 16px; padding: 24px 0 32px; text-align: center; } .random > * { margin: 0; max-width: 100%; }
+.reel { width: min(480px, 100%); min-height: 96px; padding: 24px; border-radius: 48px 48px 8px 8px; background: var(--raise); box-shadow: inset 0 0 0 1px var(--line); font: 500 40px/48px var(--serif); overflow-wrap: anywhere; transition: background-color .3s; } .reel.on { background: var(--lamp); color: #3b2706; box-shadow: none; }
+.choice { justify-content: center; flex-wrap: wrap; gap: 12px; } .choice [aria-pressed="true"] { text-decoration: none; font-weight: 600; } .check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; } .check input { width: 20px; height: 20px; }
+.camera { position: relative; width: min(480px, 100%); } .camera:empty { display: none; } .camera video, .film { display: block; width: min(480px, 100%); border-radius: 12px; background: #14171d; } .camera video { transform: scaleX(-1); aspect-ratio: 16 / 9; object-fit: cover; } .camera span { position: absolute; left: 12px; top: 12px; padding: 4px 8px; border-radius: 6px; background: #7d2a33; color: #fff; font-size: 14px; line-height: 20px; }
+.films { width: min(480px, 100%); text-align: left; } .films summary { cursor: pointer; padding: 12px 0; } .films .plain { display: flex; gap: 8px; min-height: 44px; }
+
 /* Things you can drag, swipe, spell and catch */
 .tile, .swipe { touch-action: none; user-select: none; -webkit-user-select: none; } .tile.held, .swipe.held { position: relative; z-index: 6; cursor: grabbing; box-shadow: inset 0 0 0 1px var(--edge), 0 8px 24px rgb(0 0 0 / .24); transition: none; }
 .line.near, .slot.near { background: var(--notebg); } .line { border-radius: 10px 10px 0 0; transition: background-color .15s; }
@@ -569,6 +576,7 @@ const pages = {
     const game = (sign, name, text, on) => el("button", { className: "game", type: "button", onclick: on }, icon(sign), el("b", {}, name), el("span", {}, text));
     return [...title("Play", "Choose a game. You can play as often as you like."), el("div", { className: "games" },
       game("sailboat", "Catch the boat", "Words sail through the harbour. Catch the right one before it leaves.", boats),
+      game("dices", "Randomizer", canFilm() ? "Get a random word and make a video about it." : "Get a random word and talk about it.", () => randomizer()),
       game("zap", "Word rush", info.play.best ? `60 seconds. Your best score is ${info.play.best}.` : "60 seconds. How many words can you get?", rush),
       game("sprout", "New words", `As many as you like. You have met ${metMore().length} of these ${Object.values(more).flat().length}.`, newWords),
       game("infinity", "Keep going", "Mixed practice that never ends.", () => keepGoing()),
@@ -1514,6 +1522,117 @@ const ideas = ([parts, why, how]) => build(parts.join(" "), () => talk(how), { h
 function clearGame() {
   const some = (list, n) => shuffle(list).slice(0, n);
   start("Say it clearly", shuffle([...some(TRIM, 4).map(trim), ...some(CLEAR, 3).map(clearly), ...some(IDEAS, 2).map(ideas), ...some(SPEAKFIXES, 2).map(spot)]), {}, clearGame);
+}
+
+// Randomizer: one random word, then the learner talks about it for as long as they choose.
+const EVERYDAY = "umbrella|a thing that keeps you dry in the rain\nladder|a thing with steps for climbing up\nwindow|an opening in a wall, with glass\nbreakfast|the first meal of the day\nsilence|a time with no sound\nbridge|a road over water or a valley\nshoes|the things you wear on your feet\nbirthday|the day you were born, every year\nmarket|a place with many small shops, often outside\nqueue|a line of people who are waiting\nneighbour|a person who lives next to you\nmirror|a glass where you can see yourself\nkey|a small thing that opens a lock\nrain|water that falls from the clouds\nluck|good things that happen by chance\nkitchen|the room where you cook\ntrain|a long vehicle that runs on rails\nsecret|something that you don't tell people\ncoffee|a hot drink that helps you wake up\nphoto|a picture made with a camera\nmoney|coins, notes or numbers in a bank\nteacher|a person who helps others to learn\nmap|a drawing that shows where places are\nclock|a thing that shows the time\ngarden|a place with plants, next to a house\nholiday|free time away from work or school\nmistake|something that you do wrong\npromise|words that say you will really do something\nmusic|sounds that people make and enjoy\nsuitcase|a big bag for travelling\nbread|food made from flour and baked\nphone|the small machine you use to call people\nstairs|the steps inside a building\nwinter|the coldest part of the year\ngift|something that you give to a person\ndream|pictures in your mind when you sleep, or a big hope\ncrowd|a large group of people together\nlibrary|a place where you can borrow books\nsmell|what you notice with your nose\nletter|a message on paper\nsport|games and activities that move your body\nlanguage|the words that a group of people use\nhair|it grows on your head\nisland|land with water all around it\nnoise|a sound that you don't enjoy\nfriend|a person you like and trust\nuniform|the same clothes for a whole group\nbus|a big vehicle for many people\nchair|a thing you sit on\nhope|the feeling that something good can happen\nfire|something hot and bright that burns\nrobot|a machine that can do jobs by itself\nwallet|a small case for money and cards\ncity|a very large town\npet|an animal that lives with you\nweekend|Saturday and Sunday\nlie|something that you say but isn't true\nelevator|a machine that carries people up and down\nrestaurant|a place where you pay to eat\nriver|a long line of water that moves to the sea\npassword|secret letters that open an account\nwedding|the day when two people get married\nhabit|something that you do often, without thinking\nbed|the place where you sleep\nfuture|the time that comes next\nmedicine|something you take when you are ill\nbicycle|a vehicle with two wheels\nfear|the feeling when something is dangerous\npicnic|a meal that you eat outside\nadvice|words that help a person decide\ntraffic|all the cars on the road\nsmile|what your mouth does when you're happy\nmoon|the bright, round thing in the night sky\nsalt|white grains that you put on food\nhero|a person that others admire\nticket|a small paper that lets you travel or go in\npocket|a small place for things in your clothes\nstorm|very bad weather with strong wind\nchildhood|the years when you were a child\npaint|a coloured liquid for walls or pictures".split("\n").map(x => { const [word, meaning] = x.split("|"); return { word, meaning }; });
+const STUCK = ["What did you think of first when you saw this word?", "Tell a true story about it. Where were you?", "When did you last see it or use it?", "What would life be like without it?", "What do children think about it? And old people?", "How was it different fifty years ago?", "Who do you know that loves it or hates it? Why?", "Does it cost too much? What is it worth to you?", "Is it different in another country?", "What is the best thing about it? And the worst?", "Imagine it in the year 2100. What has changed?", "Explain it to somebody who has never heard of it.", "What is one thing that most people don't know about it?", "Say your main idea again in one short sentence."];
+const canFilm = () => !!(mic && navigator.mediaDevices?.getUserMedia && window.MediaRecorder) && !info.onPhone;
+const clockTime = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+function filmed(v) {
+  const film = el("video", { controls: true, preload: "metadata", src: "/videos/" + v, className: "film" }); film.setAttribute("aria-label", "Your video");
+  return film;
+}
+function randomizer(kind = "everyday") {
+  hush(); toyCard?.remove(); document.body.classList.add("playing"); main.classList.remove("wide"); scrollTo(0, 0);
+  let word = null, spinning = 0, over = false;
+  L = { stop() { over = true; clearTimeout(spinning); } };
+  const lv = course[current()].level, pool = kind === "everyday" ? EVERYDAY : [...(more[lv] || []), ...known()];
+  const close = el("button", { type: "button", onclick: leave }, icon("x")); close.setAttribute("aria-label", "Leave the Randomizer");
+  const reel = el("div", { className: "reel" }, "Your word"), about = el("p", { className: "lead", role: "status" }, "Press the button. You get one word, and then you talk about it."), next = el("div", { className: "random", style: "padding:0" });
+  const spin = el("button", { className: "big", type: "button", id: "go", onclick: turn }, icon("dices"), "Give me a word");
+  const kinds = el("div", { className: "row choice" }, ...[["everyday", "Everyday words"], ["level", `Words from ${lv}`]].map(([k, name]) => { const b = el("button", { className: "plain", type: "button", onclick: () => randomizer(k) }, name); b.setAttribute("aria-pressed", k === kind); return b; }));
+  const videos = canFilm() && info.videos?.length ? el("details", { className: "films" }, el("summary", {}, `Your videos (${info.videos.length})`), ...info.videos.map(v => { const b = el("button", { className: "plain", type: "button", onclick: () => b.replaceWith(filmed(v)) }, icon("play"), filmName(v)); return b; })) : null;
+  main.replaceChildren(el("div", { className: "top" }, close, el("strong", {}, "Randomizer")), el("div", { className: "random" }, kinds, reel, about, spin, next, videos));
+  function choose1() {
+    let used = []; try { used = JSON.parse(localStorage.getItem("random")) || []; } catch { /* then every word is new */ }
+    let fresh = pool.filter(w => !used.includes(w.word) && w.word !== word?.word); if (!fresh.length) { used = []; fresh = pool; }
+    const w = fresh[Math.floor(Math.random() * fresh.length)];
+    try { localStorage.setItem("random", JSON.stringify([...used, w.word].slice(-400))); } catch { /* only a convenience */ }
+    return w;
+  }
+  function turn() {
+    const w = choose1(), names = lively() ? Array.from({ length: 14 }, () => pool[Math.floor(Math.random() * pool.length)].word) : [];
+    spin.disabled = true; next.replaceChildren(); about.textContent = ""; reel.classList.remove("on");
+    let i = 0;
+    (function flick() {
+      if (over) return;
+      if (i < names.length) { reel.textContent = names[i++]; tone([300 + i * 15]); spinning = setTimeout(flick, 40 + i * i * 1.2); return; }
+      word = w; reel.textContent = upper(w.word); reel.classList.add("on"); about.textContent = upper(short(w)); spin.disabled = false; spin.lastChild.textContent = "Another word"; spin.className = "big white"; speak(w.word); offer();
+    })();
+  }
+  function offer() {
+    const film = el("input", { type: "checkbox", id: "film", checked: true });
+    next.replaceChildren(el("p", {}, el("strong", {}, "How long do you want to talk?")),
+      el("div", { className: "row choice" }, ...[3, 10, 20].map(m => el("button", { className: "big", type: "button", onclick: () => talkAbout(word, m, kind, canFilm() && film.checked) }, `${m} minutes`))),
+      canFilm() ? el("label", { className: "check" }, film, " Make a video with this Mac's camera") : el("p", { className: "example" }, "To make a video, film yourself with another phone or a camera while this clock runs."));
+  }
+  spin.focus();
+}
+const filmName = v => { const m = v.match(/^(\d{4}-\d\d-\d\d)-(\d\d)(\d\d)\d\d-(.+)\.\w+$/); return m ? `${upper(m[4].replace(/-/g, " "))}, ${day(m[1])}, ${m[2]}:${m[3]}` : v; };
+async function talkAbout(w, minutes, kind, film) {
+  hush();
+  let stream = null, recorder = null, over = false, started = 0, clock = 0, problem = "", part = 0, sending = Promise.resolve(), name = "", q = 0;
+  const asks = [STUCK[0], ...shuffle(STUCK.slice(1))];
+  const close = el("button", { type: "button", onclick: leave }, icon("x")); close.setAttribute("aria-label", "Stop and leave");
+  const bar = el("div", { className: "track" }, el("i")), time = el("p", { className: "score" }, clockTime(minutes * 60)), note = el("p", { className: "bad", role: "alert" }), idea = el("p", { className: "speech", role: "status" }, asks[0]);
+  const done = el("button", { className: "big", type: "button", id: "go", onclick: () => finishTalk() }, "Finish"), camera = el("div", { className: "camera" });
+  const stopFilm = () => new Promise(r => {
+    const end = () => { stream?.getTracks().forEach(t => t.stop()); r(sending); };
+    if (recorder && recorder.state !== "inactive") { recorder.addEventListener("stop", () => setTimeout(end), { once: true }); recorder.stop(); } else end();
+  });
+  L = { stop() { if (over) return; over = true; clearInterval(clock); return stopFilm(); } };
+  const mine = L;
+  main.replaceChildren(el("div", { className: "top" }, close, bar), el("div", { className: "random" }, el("div", { className: "reel on" }, upper(w.word)), el("p", { className: "lead" }, upper(short(w))), camera, time, idea,
+    el("div", { className: "row choice" }, el("button", { className: "big white", type: "button", onclick: () => { q++; idea.textContent = asks[q % asks.length]; } }, icon("lightbulb"), "Give me a question"), done), note));
+  scrollTo(0, 0);
+  if (film) {
+    done.disabled = true; time.textContent = "Starting the camera";
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 } }, audio: { echoCancellation: true, noiseSuppression: true } });
+      if (over || L !== mine) { stream.getTracks().forEach(t => t.stop()); return; }
+      const type = ["video/mp4", "video/webm"].find(t => MediaRecorder.isTypeSupported(t)), now = new Date(), two = n => String(n).padStart(2, "0");
+      name = `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}-${two(now.getHours())}${two(now.getMinutes())}${two(now.getSeconds())}-${w.word.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40)}.${type.slice(6)}`;
+      recorder = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 1500000, audioBitsPerSecond: 96000 });
+      recorder.ondataavailable = e => { // every few seconds, a small part goes to the disk
+        if (!e.data.size || problem) return;
+        const n = part++;
+        sending = sending.then(async () => {
+          if (problem) return;
+          const res = await fetch(`/api/video?name=${name}&part=${n}`, { method: "POST", headers: { "Content-Type": type }, body: e.data });
+          if (!res.ok) throw new Error((await res.json()).error);
+        }).catch(err => { problem = err.message || "The video could not be saved."; note.textContent = `${problem} You can keep talking.`; });
+      };
+      recorder.start(4000);
+      const view = el("video", { autoplay: true, muted: true, playsInline: true, srcObject: stream }); view.setAttribute("aria-label", "Your camera"); camera.append(view, el("span", {}, "Recording"));
+    } catch (e) {
+      stream?.getTracks().forEach(t => t.stop()); stream = recorder = null; name = "";
+      note.textContent = e.name === "NotAllowedError" ? "Talkback can't use the camera yet. Open System Settings, Privacy & Security, and switch on Talkback under Camera and Microphone. You can still talk without a video." : "The camera did not start. You can still talk without a video.";
+    }
+    if (over || L !== mine) return;
+    done.disabled = false;
+  }
+  started = Date.now();
+  const spoken = () => Math.min(minutes * 60, (Date.now() - started) / 1000);
+  const show = () => { const s = spoken(); time.textContent = clockTime(minutes * 60 - s); bar.firstChild.style.setProperty("--part", s / (minutes * 60)); if (s >= minutes * 60) { tone([523, 659, 784]); finishTalk(); } };
+  clock = setInterval(show, 250); show(); done.focus();
+  async function finishTalk() {
+    if (over) return;
+    const s = spoken(), long = s >= 60; over = true; clearInterval(clock); done.disabled = true; done.textContent = "Saving…";
+    await stopFilm();
+    let error = "", saved = name && part && !problem;
+    try { info.play = await post("/api/lesson", { unit: null, number: 0, points: Math.min(40, Math.floor(s / 30)), act: long ? "video" : "", known: long && kind !== "everyday" ? [w.word] : [] }); } catch (e) { error = e.message; }
+    if (saved) info.videos = [name, ...(info.videos || [])];
+    if (L !== mine) return;
+    if (long) confetti();
+    main.replaceChildren(el("div", { className: "end" }, buddy("happy"), el("h1", {}, `You talked about "${w.word}"`), el("p", { className: "score" }, clockTime(s)),
+      error ? el("p", { className: "bad" }, error) : el("p", { className: "points" }, long ? `You earned ${plural(Math.min(40, Math.floor(s / 30)), "point")} and ${plural(info.play.newGems, "gem")}` : "Talk for one minute or more to earn points and gems"),
+      problem ? el("p", { className: "bad" }, problem) : null,
+      saved ? filmed(name) : null, saved ? el("p", {}, "Watch it once. What was clear? What would you say in fewer words?") : null,
+      saved ? el("button", { className: "plain", type: "button", onclick: () => post("/api/video/show", { name }).catch(() => {}) }, "Show the video in Finder") : null,
+      el("button", { className: "big", type: "button", id: "go", onclick: () => randomizer(kind) }, "Another word"), el("button", { className: "plain", type: "button", onclick: leave }, "Stop")));
+    document.getElementById("go").focus();
+  }
 }
 
 function mistakeLesson() {

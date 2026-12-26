@@ -3,7 +3,7 @@ import AVFoundation
 import Cocoa
 import WebKit
 
-class App: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWithReply {
+class App: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWithReply, WKUIDelegate {
     var window: NSWindow!
     let server = Process()
     let toServer = Pipe()
@@ -36,6 +36,13 @@ class App: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWithReply {
             try? FileManager.default.removeItem(at: recording)
             reply(sound?.base64EncodedString(), sound == nil ? "There is no recording. Try again." : nil)
         }
+    }
+
+    // The Randomizer films you only after you click a time. macOS asks you the first time.
+    func webView(_ webView: WKWebView, requestMediaCapturePermissionFor origin: WKSecurityOrigin,
+                 initiatedByFrame frame: WKFrameInfo, type: WKMediaCaptureType,
+                 decisionHandler: @escaping (WKPermissionDecision) -> Void) {
+        decisionHandler(origin.host == "127.0.0.1" && frame.isMainFrame ? .grant : .deny)
     }
 
     func qrCode(_ text: String) -> String? {
@@ -71,6 +78,7 @@ class App: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWithReply {
         settings.userContentController.addScriptMessageHandler(self, contentWorld: .page, name: "mic")
         settings.mediaTypesRequiringUserActionForPlayback = []
         web = WKWebView(frame: .zero, configuration: settings)
+        web.uiDelegate = self
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1200, height: 820),
                           styleMask: [.titled, .closable, .miniaturizable, .resizable],
                           backing: .buffered, defer: false)

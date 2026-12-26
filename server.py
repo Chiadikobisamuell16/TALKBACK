@@ -358,7 +358,7 @@ def ask_claude(rules, ask, seconds=60):
 
 
 # Gems come from finished sections. They buy looks for the buddy: slot and price.
-GEMS = {"lesson": 3, "perfect": 5, "new": 3, "talk": 3, "write": 3, "rush": 2, "boats": 2, "quests": 5}
+GEMS = {"lesson": 3, "perfect": 5, "new": 3, "talk": 3, "write": 3, "rush": 2, "boats": 2, "video": 5, "quests": 5}
 SHOP = {"sea": ("colour", 15), "mint": ("colour", 15), "rose": ("colour", 15), "violet": ("colour", 30),
         "flower": ("extra", 10), "moustache": ("extra", 20), "pirate": ("hat", 40), "space": ("hat", 80)}
 
@@ -683,16 +683,72 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.startswith("/api/word?"):
             q = urllib.parse.parse_qs(self.path.split("?", 1)[1]).get("q", [""])[0]
             return self.send(200, look_up(self.folder, q))
+        if self.path.startswith("/videos/") and not self.on_phone:
+            return self.send_video(self.path[8:])
         if self.path == "/api/data":
             try:
                 with LOCK:
                     return self.send(200, {**data(self.folder), "onPhone": self.on_phone,
+                                           "videos": [] if self.on_phone else videos(self.folder),
                                            "phone": None if self.on_phone else PHONE["url"]})
             except Exception as e:
                 return self.send(500, {"error": f"Talkback could not read your files: {e}"})
         self.send(404, {"error": "Not found."})
 
+    def send_video(self, name):
+        if not VIDEO.fullmatch(name) or not os.path.isfile(os.path.join(self.folder, "Videos", name)):
+            return self.send(404, {"error": "This video is not in the folder."})
+        with open(os.path.join(self.folder, "Videos", name), "rb") as f:
+            size = os.fstat(f.fileno()).st_size
+            asked = re.fullmatch(r"bytes=(\d*)-(\d*)", self.headers.get("Range") or "")
+            first, last = 0, size - 1
+            if asked and asked[1]:
+                first, last = int(asked[1]), min(int(asked[2] or size - 1), size - 1)
+            elif asked and asked[2]:
+                first = max(0, size - int(asked[2]))
+            if first > last:
+                self.send_response(416)
+                self.send_header("Content-Range", f"bytes */{size}")
+                self.send_header("Content-Length", "0")
+                return self.end_headers()
+            self.send_response(206 if asked else 200)
+            self.send_header("Content-Type", "video/" + name.rsplit(".", 1)[1])
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Content-Length", str(last - first + 1))
+            if asked:
+                self.send_header("Content-Range", f"bytes {first}-{last}/{size}")
+            self.end_headers()
+            f.seek(first)
+            left = last - first + 1
+            try:
+                while left > 0 and (piece := f.read(min(left, 262144))):
+                    self.wfile.write(piece)
+                    left -= len(piece)
+            except (BrokenPipeError, ConnectionResetError):
+                pass  # the player asked for another part
+
+    def save_video(self):
+        q = urllib.parse.parse_qs(self.path.split("?", 1)[1])
+        name, part = q.get("name", [""])[0], q.get("part", [""])[0]
+        size = int(self.headers.get("Content-Length", 0))
+        if not VIDEO.fullmatch(name) or not part.isdigit() or not 0 < size < 60_000_000:
+            return self.send(400, {"error": "This part of the video is not complete."})
+        folder = os.path.join(self.folder, "Videos")
+        try:
+            os.makedirs(folder, exist_ok=True)
+            if shutil.disk_usage(folder).free < 2_000_000_000:
+                return self.send(507, {"error": "This Mac is almost full, so the video stopped. The first part is saved."})
+            with open(os.path.join(folder, name), "xb" if part == "0" else "r+b") as f:  # never over an old video
+                f.seek(0, 2)
+                f.write(self.rfile.read(size))
+        except OSError:
+            return self.send(500, {"error": "The video could not be saved."})
+        self.send(200, {"ok": True})
+
     def do_POST(self):
+        if self.allowed() and self.path.startswith("/api/video?") and not self.on_phone \
+                and (self.headers.get("Content-Type") or "").startswith(("video/mp4", "video/webm")):
+            return self.save_video()
         if self.allowed() and self.path == "/api/speech" and self.headers.get("Content-Type") == "audio/wav":
             size = int(self.headers.get("Content-Length", 0))
             if not 44 < size < 5_000_000:
@@ -708,6 +764,15 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, {"url": phone(json.loads(self.rfile.read(min(int(self.headers.get("Content-Length", 0)), 200)))["on"] is True)})
             except Exception:
                 return self.send(500, {"error": "Talkback could not find your Wi-Fi. Connect this Mac to Wi-Fi and try again."})
+        if self.path == "/api/video/show" and not self.on_phone:
+            try:
+                name = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length", 0)), 300)))["name"]
+                if not VIDEO.fullmatch(name) or name not in videos(self.folder):
+                    raise ValueError
+            except (ValueError, KeyError, TypeError):
+                return self.send(404, {"error": "This video is not in the folder."})
+            subprocess.run(["/usr/bin/open", "-R", os.path.join(self.folder, "Videos", name)])
+            return self.send(200, {"ok": True})
         if self.path == "/api/say":
             try:
                 body = json.loads(self.rfile.read(min(int(self.headers.get("Content-Length", 0)), 9000)))
@@ -812,7 +877,7 @@ class Handler(BaseHTTPRequestHandler):
                         or len(errors) > 500 or not all(type(i) is int for i in mended) \
                         or not all(set(e) == {"ask", "said", "right", "why", "word", "from"} and all(
                             isinstance(v, str) and len(v) < 2500 for v in e.values()) for e in errors) \
-                        or act not in ("", "lesson", "perfect", "talk", "write", "rush", "boats", "new", "toy", "quests") \
+                        or act not in ("", "lesson", "perfect", "talk", "write", "rush", "boats", "video", "new", "toy", "quests") \
                         or type(rush) is not int or not 0 <= rush <= 999 \
                         or not all(isinstance(w, str) and len(w) < 60 for w in missed + known):
                     raise ValueError
@@ -843,6 +908,17 @@ class Handler(BaseHTTPRequestHandler):
 
 
 WRITING = threading.Lock()
+VIDEO = re.compile(r"\d{4}-\d\d-\d\d-\d{6}-[a-z0-9-]{1,40}\.(mp4|webm)")
+
+
+def videos(folder):
+    """The learner's own videos, newest first."""
+    try:
+        return sorted((f for f in os.listdir(os.path.join(folder, "Videos")) if VIDEO.fullmatch(f)), reverse=True)
+    except OSError:
+        return []
+
+
 PHONE = {"server": None, "key": "", "url": None}
 
 
