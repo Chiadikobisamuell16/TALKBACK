@@ -16,6 +16,9 @@ class App: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWithReply {
     func userContentController(_ c: WKUserContentController, didReceive message: WKScriptMessage,
                                replyHandler reply: @escaping (Any?, String?) -> Void) {
         guard message.frameInfo.securityOrigin.host == "127.0.0.1" else { return reply(nil, "Not allowed.") }
+        if let text = message.body as? String, text.hasPrefix("qr:") {
+            return reply(qrCode(String(text.dropFirst(3))), nil)
+        }
         if message.body as? String == "start" {
             AVCaptureDevice.requestAccess(for: .audio) { allowed in
                 DispatchQueue.main.async {
@@ -33,6 +36,14 @@ class App: NSObject, NSApplicationDelegate, WKScriptMessageHandlerWithReply {
             try? FileManager.default.removeItem(at: recording)
             reply(sound?.base64EncodedString(), sound == nil ? "There is no recording. Try again." : nil)
         }
+    }
+
+    func qrCode(_ text: String) -> String? {
+        guard let filter = CIFilter(name: "CIQRCodeGenerator") else { return nil }
+        filter.setValue(Data(text.utf8), forKey: "inputMessage")
+        filter.setValue("M", forKey: "inputCorrectionLevel")
+        guard let image = filter.outputImage?.transformed(by: CGAffineTransform(scaleX: 8, y: 8)) else { return nil }
+        return NSBitmapImageRep(ciImage: image).representation(using: .png, properties: [:])?.base64EncodedString()
     }
 
     func startRecording(_ reply: (Any?, String?) -> Void) {

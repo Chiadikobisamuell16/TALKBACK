@@ -192,10 +192,13 @@ body.playing { padding-left: 0; } body.playing #scene { left: 0; opacity: 0; } b
 
 @media (prefers-reduced-motion: no-preference) {
   .mouth { transform-box: fill-box; transform-origin: center top; }
-  .talking :is(.talk, .guide, .side) .mouth, .talking .scene-cast figure:first-child .mouth { animation: chat .26s infinite alternate; } @keyframes chat { from { transform: scaleY(.5); } to { transform: scaleY(1.9); } }
+  .talking :is(.talk, .guide, .side, .partner) .mouth, .talking .scene-cast figure:first-child .mouth { animation: chat .26s infinite alternate; } @keyframes chat { from { transform: scaleY(.5); } to { transform: scaleY(1.9); } }
   .talking .talk .buddy { animation: nod .5s infinite alternate; } @keyframes nod { to { transform: rotate(3deg) translateY(-3px); } }
   .party .face { animation: hop .6s infinite; } .party .face:nth-child(2n) { animation-delay: .2s; } .party .face:nth-child(3n) { animation-delay: .35s; }
   .badge { animation: pop .7s cubic-bezier(.2, 1.6, .4, 1); } @keyframes pop { from { transform: scale(.6) rotate(-25deg); opacity: 0; } }
+  .talking .partner .face, .recording .partner .face { animation: nod .6s infinite alternate; }
+  .dotsrun i { animation: hop .7s infinite; } .dotsrun i:nth-child(2) { animation-delay: .12s; } .dotsrun i:nth-child(3) { animation-delay: .24s; }
+  .bubbleline, .fix { animation: arrive .2s cubic-bezier(.23, 1, .32, 1); } @keyframes arrive { from { transform: translateY(10px) scale(.97); opacity: 0; } }
   .recording .talk .buddy { animation: nod .7s infinite alternate; }
   .stage { animation: enter .22s cubic-bezier(.2, .8, .2, 1); } @keyframes enter { from { transform: translateX(24px); opacity: 0; } }
   .end .buddy { animation: hop .5s 3; } .guide { animation: hop 1.8s infinite ease-in-out; }
@@ -211,6 +214,37 @@ body.playing { padding-left: 0; } body.playing #scene { left: 0; opacity: 0; } b
 .heard { font-size: 24px; line-height: 1.7; font-weight: 600; margin: 0 auto; } .heard span { padding: 2px 5px; border-radius: 7px; } .heard .hit { background: #d9f2e6; color: var(--right); } .heard .lost { background: #ffe3c2; color: #8a4300; }
 .look { display: flex; gap: 12px; margin: 14px 0 18px; } .look input { flex: 1; min-width: 0; }
 .sense { background: #eef4fd; border-radius: 16px; padding: 16px 20px; margin-bottom: 12px; display: flex; gap: 16px; justify-content: space-between; align-items: center; flex-wrap: wrap; } .sense > div { flex: 1 1 320px; } .sense i { color: var(--soft); }
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+.person { background: var(--g); border-radius: 20px; padding: 20px; text-align: left; box-shadow: 0 6px 0 rgb(23 36 92 / .25); display: grid; grid-template-columns: 78px 1fr; gap: 14px; align-items: center; transition: transform .12s; }
+.person:active { transform: translateY(4px); box-shadow: 0 2px 0 rgb(23 36 92 / .25); } .person b { font-size: 21px; display: block; }
+.topics { display: grid; gap: 14px; margin-top: 20px; }
+.chat { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 30px; flex: 1; padding: 22px 0; align-items: start; }
+.partner { position: sticky; top: 20px; text-align: center; display: grid; gap: 10px; justify-items: center; } .partner .face { width: 210px; border: 7px solid var(--white); } .partner h1 { font-size: 26px; margin: 0; }
+.log { display: grid; gap: 14px; align-content: end; min-height: 300px; }
+.bubbleline { max-width: 86%; padding: 13px 18px; border-radius: 20px; font-size: 19px; line-height: 1.45; overflow-wrap: anywhere; }
+.bubbleline.them { background: var(--white); border-bottom-left-radius: 5px; justify-self: start; } .bubbleline.me { background: var(--ink); color: var(--white); border-bottom-right-radius: 5px; justify-self: end; }
+.fix { justify-self: end; max-width: 86%; background: #fff3cf; border-radius: 14px; padding: 10px 16px; }
+.idea { justify-self: center; background: #d9f2e6; border-radius: 14px; padding: 10px 16px; }
+.dotsrun { display: inline-flex; gap: 6px; padding: 4px 0; } .dotsrun i { width: 10px; height: 10px; border-radius: 50%; background: var(--soft); }
+.foot.speakbar { display: grid; grid-template-columns: 1fr; gap: 10px; } .speakbar .mic { padding: 0; gap: 6px; } .speakbar .micbutton { width: 82px; height: 82px; font-size: 36px; }
+.sayline { display: flex; gap: 12px; } .sayline input { flex: 1; min-width: 0; } .foot .sayline .big { min-width: 0; margin: 0; }
+.tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 26px; } .tools .plain { padding: 6px 2px; }
+body.playing main.wide { max-width: 1000px; } main.wide .foot { padding-left: max(16px, calc(50vw - 460px)); padding-right: max(16px, calc(50vw - 460px)); }
+textarea { width: 100%; min-height: 210px; font: inherit; font-size: 19px; line-height: 1.6; padding: 16px 18px; color: var(--ink); background: var(--white); border: 2px solid var(--soft); border-radius: 16px; resize: vertical; }
+.feedback { display: grid; gap: 14px; margin-top: 22px; } .feedback > div { border-radius: 16px; padding: 16px 20px; background: #eef4fd; } .feedback .praise { background: #d9f2e6; } .feedback .mend { background: #fff3cf; } .feedback s { color: var(--wrong); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 18px; }
+.make { background: var(--white); border-radius: 20px; padding: 22px 26px; margin-top: 26px; } .make h2 { margin: 0 0 4px; }
+.quests { background: var(--white); border-radius: 20px; padding: 20px 26px; margin-bottom: 20px; } .quests h2 { margin: 0 0 10px; } .quests li { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; padding: 6px 0; } .quests li i { font-style: normal; font-size: 24px; } .quests li.did { color: var(--right); font-weight: 600; } .quests .goal { background: #dbe6f7; height: 12px; width: 110px; }
+.teaser { background: #eef4fd; border-radius: 16px; padding: 14px 20px; text-align: left; }
+.star { font-size: 26px; line-height: 1; padding: 6px; border-radius: 8px; color: #8a5a00; } .star[aria-pressed=true] { color: #cf9710; }
+.tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; } .tabs button { padding: 10px 20px; border-radius: 12px; background: #eef4fd; font-weight: 700; box-shadow: 0 4px 0 var(--line); } .tabs button[aria-pressed=true] { background: var(--ink); color: var(--white); box-shadow: 0 4px 0 #0c1438; }
+.notes { display: grid; gap: 14px; } .note1 { border-radius: 16px; padding: 16px 20px; background: #eef4fd; display: grid; gap: 4px; } .note1.mended { background: #d9f2e6; } .note1 .ask { font-weight: 600; } .note1 .no { color: var(--wrong); } .note1 .yes { color: var(--right); font-weight: 600; }
+.hear { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; } .hear button { background: var(--sun); border-radius: 10px; padding: 6px 12px; font-weight: 600; font-size: 15px; box-shadow: 0 3px 0 #cf9710; } .hear button:active { transform: translateY(2px); box-shadow: 0 1px 0 #cf9710; }
+.starred { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; } .starred > div { background: #fff3cf; border-radius: 18px; padding: 16px 20px; display: grid; gap: 4px; align-content: start; } .starred header { all: unset; display: flex; justify-content: space-between; align-items: start; }
+.story p, .bubbleline.them, .teaser p { cursor: help; }
+.toycard { position: fixed; width: 300px; background: var(--white); border-radius: 18px; padding: 16px 20px; box-shadow: 0 8px 0 rgb(23 36 92 / .25); z-index: 4; } .toycard strong { font-size: 21px; } .toycard .plain { padding: 6px 0 0; }
+.qr { width: 240px; image-rendering: pixelated; display: block; margin: 18px 0; }
+@media (max-width: 760px) { .chat { grid-template-columns: 1fr; gap: 14px; } .partner { grid-template-columns: 70px 1fr; text-align: left; justify-items: start; align-items: center; position: static; } .partner .face { width: 70px; border-width: 3px; } .partner p { display: none; } }
 @media (max-width: 1040px) { .home { grid-template-columns: 1fr; } .side { position: static; grid-row: 1; grid-template-columns: 90px 1fr; align-items: center; } .side > :nth-child(n+3) { grid-column: 1 / -1; } .side .buddy { width: 84px !important; } }
 @media (max-width: 760px) {
   body { padding: 0 0 78px; } body.playing { padding: 0; } #scene { left: 0; }
@@ -227,12 +261,13 @@ body.playing { padding-left: 0; } body.playing #scene { left: 0; opacity: 0; } b
   nav button:hover i { transform: scale(1.2) rotate(-8deg); }
   details.unit > summary:hover { transform: translateY(-2px); }
   .bubble:hover:not(:disabled) { filter: brightness(1.06); }
+  .person:hover { transform: translateY(-4px); }
   .game:hover { transform: translateY(-4px) rotate(-.6deg); }
   .sounds button:hover b { transform: scale(1.18); }
 }
 html { overscroll-behavior: none; } button { touch-action: manipulation; } .stats, .score, td { font-variant-numeric: tabular-nums; }
 .skip { position: fixed; top: -60px; left: 12px; z-index: 9; background: var(--white); padding: 10px 16px; border-radius: 10px; color: var(--ink); } .skip:focus { top: 12px; }
-.calm { margin-top: auto; font-size: 15px; color: var(--soft); padding: 8px 14px; text-align: left; }
+.calm.phone { margin-top: auto; } .calm { font-size: 15px; color: var(--soft); padding: 8px 14px; text-align: left; }
 body.still *, body.still *::before { animation-play-state: paused !important; } body.still .stage, body.still .end * { animation: none !important; }
 @media (max-width: 760px) { .calm { display: none; } }
 </style>
@@ -245,13 +280,15 @@ body.still *, body.still *::before { animation-play-state: paused !important; } 
   <div class="stats"></div>
   <nav aria-label="Pages">
     <button data-page="learn"><i aria-hidden="true">🗺️</i>Learn</button>
+    <button data-page="talk"><i aria-hidden="true">💬</i>Talk</button>
     <button data-page="play"><i aria-hidden="true">🎮</i>Play</button>
     <button data-page="sounds"><i aria-hidden="true">👄</i>Sounds</button>
     <button data-page="today"><i aria-hidden="true">📚</i>Words</button>
-    <button data-page="mistakes"><i aria-hidden="true">🔧</i>Mistakes</button>
+    <button data-page="notebook"><i aria-hidden="true">📓</i>Notebook</button>
     <button data-page="progress"><i aria-hidden="true">📈</i>Progress</button>
   </nav>
-  <button class="calm" type="button">Pause the moving picture</button>
+  <button class="calm phone" type="button">📱 Use it on your phone</button>
+  <button class="calm" id="calm" type="button">Pause the moving picture</button>
 </header>
 <main id="main" tabindex="-1"></main>
 <script>
@@ -269,12 +306,24 @@ const rich = text => text.split(/\*\*(.+?)\*\*/).map((t, i) => i % 2 ? el("stron
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const day = iso => new Date(iso + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 
-function speak(text) {
+// The first names are natural voices that the Mac can download for free. The last one is always there.
+const VOICES = { Mara: [["Ava", "Zoe", "Samantha"], 1, .95], Paul: [["Jamie", "Oliver", "Daniel"], .95, .92], Rosa: [["Fiona", "Moira"], 1, .9], Tomas: [["Malcolm", "Daniel"], .72, .8], Ines: [["Isha", "Stephanie", "Tara"], 1, .95], Sam: [["Evan", "Nathan", "Rishi"], 1.05, 1], Voss: [["Matilda", "Karen"], 1, .95], Hale: [["Lee", "Tom", "Daniel"], 1.1, .88], Edith: [["Serena", "Kate", "Tessa"], .9, .88] };
+const isNatural = v => /premium|enhanced|natural/i.test(v.name + v.voiceURI);
+function findVoice(names, lang = "en") {
+  const all = speechSynthesis.getVoices().filter(v => v.lang.replace("_", "-").startsWith(lang)), named = names ? all.filter(v => names.some(n => v.name.startsWith(n))) : all;
+  return named.find(isNatural) || (names ? named.find(v => v.name.startsWith(names.at(-1))) || named[0] : null);
+}
+function speak(text, who, after) {
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "en-GB"; u.rate = .85;
   u.onstart = () => document.body.classList.add("talking");
-  u.onend = u.onerror = () => document.body.classList.remove("talking");
+  if (who) {
+    const [names, pitch, rate] = VOICES[who], voice = findVoice(names);
+    if (voice) { u.voice = voice; u.lang = voice.lang; }
+    u.pitch = voice && isNatural(voice) ? 1 : pitch; u.rate = rate;
+  } else { const voice = findVoice(null, "en-GB"); if (voice) u.voice = voice; }
+  u.onend = u.onerror = e => { document.body.classList.remove("talking"); if (e.type === "end") after?.(); };
   speechSynthesis.speak(u);
 }
 function sound(w) {
@@ -300,13 +349,7 @@ function memoryDots(word) {
 }
 function wordTable(list) {
   return el("div", { className: "scroll" }, el("table", {}, el("tbody", {}, ...list.map(w =>
-    el("tr", {}, el("td", {}, el("button", { type: "button", className: "word", onclick: () => speak(w.word) }, w.word)), el("td", {}, w.meaning), el("td", {}, memoryDots(w.word)))))));
-}
-const ownWords = () => info.play.own.length ? [el("h2", {}, "Words you added"), wordTable([...info.play.own].reverse())] : [];
-function storyWords() {
-  const met = [...course.filter(u => (info.play.done[u.id] || 0) >= 2).flatMap(u => u.words), ...metMore()];
-  if (!met.length) return [];
-  return [el("h2", {}, `${plural(met.length, "word")} you have met`), el("p", { className: "example" }, "The dots show how well you remember each word. Five dots means you know it."), wordTable(met)];
+    el("tr", {}, el("td", {}, el("button", { type: "button", className: "word", onclick: () => speak(w.word) }, w.word)), el("td", {}, w.meaning), el("td", {}, memoryDots(w.word)), el("td", {}, starButton(w)))))));
 }
 const VOWELS = [["iː", "sheep"], ["ɪ", "ship"], ["e", "bed"], ["æ", "cat"], ["ʌ", "cup"], ["ɑː", "car"], ["ɒ", "hot"], ["ɔː", "door"], ["ʊ", "book"], ["uː", "food"], ["ɜː", "bird"], ["ə", "about"], ["eɪ", "day"], ["aɪ", "time"], ["ɔɪ", "boy"], ["aʊ", "house"], ["əʊ", "home"], ["ɪə", "near"], ["eə", "chair"]];
 const CONSONANTS = [["θ", "think"], ["ð", "this"], ["ʃ", "shoe"], ["ʒ", "vision"], ["tʃ", "cheese"], ["dʒ", "job"], ["ŋ", "sing"], ["v", "very"], ["w", "west"], ["r", "red"], ["l", "light"], ["h", "hat"], ["j", "yes"], ["s", "see"], ["z", "zoo"], ["f", "five"], ["p", "pen"], ["b", "bad"], ["t", "tea"], ["d", "dog"], ["k", "key"], ["g", "go"], ["m", "man"], ["n", "nine"]];
@@ -324,22 +367,48 @@ function paint() {
   if (box.dataset.level === name) return;
   box.dataset.level = name;
   const t = THEMES[name], rnd = (i, n) => (i * 7919 + 13) % n;
-  const houses = [...Array(17).keys()].map(i => { const x = 20 + i * 70, h = 70 + rnd(i, 110); let w = ""; for (let y = 0; y < h - 34; y += 26) for (const dx of [11, 34]) if (rnd(i + y + dx, 5)) w += `<rect x="${x + dx}" y="${540 - h + 16 + y}" width="11" height="14" rx="2" fill="${t.win}"/>`; return `<path d="M${x} 545v-${h}l${i % 3 ? "0 0h56" : "28-24 28 24"}v${h}z" fill="${t.city}"/>${w}`; }).join("");
-  const cloud = (y, k, c) => `<g class="cloud ${c}"><g transform="translate(120 ${y}) scale(${k})" fill="${t.cloud}"><ellipse cx="60" cy="40" rx="60" ry="24"/><circle cx="45" cy="25" r="24"/><circle cx="80" cy="20" r="30"/></g></g>`;
+  const houses = [...Array(17).keys()].map(i => { const x = 20 + i * 70, h = 70 + rnd(i, 110); let w = ""; for (let y = 0; y < h - 34; y += 26) for (const dx of [11, 34]) if (rnd(i + y + dx, 5)) w += `<rect x="${x + dx}" y="${540 - h + 16 + y}" width="11" height="14" rx="2" fill="${t.win}"/>`; return `<g data-toy="house"><path d="M${x} 545v-${h}l${i % 3 ? "0 0h56" : "28-24 28 24"}v${h}z" fill="${t.city}"/>${w}</g>`; }).join("");
+  const cloud = (y, k, c) => `<g class="cloud ${c}" data-toy="cloud"><g transform="translate(120 ${y}) scale(${k})" fill="${t.cloud}"><ellipse cx="60" cy="40" rx="60" ry="24"/><circle cx="45" cy="25" r="24"/><circle cx="80" cy="20" r="30"/></g></g>`;
   const wave = (y, a) => "M-80 800V" + y + [...Array(18).keys()].map(() => `q20-${a} 40 0t40 0`).join("") + "V800z";
   box.innerHTML = `<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${t.sky[0]}"/><stop offset=".75" stop-color="${t.sky[1]}"/></linearGradient></defs>
     <rect width="1200" height="800" fill="url(#sky)"/>${t.stars ? [...Array(60).keys()].map(i => `<circle cx="${rnd(i, 1200)}" cy="${rnd(i * 3 + 1, 420)}" r="${1 + i % 3 * .7}" fill="#fff"/>`).join("") : ""}
-    <circle cx="960" cy="${name === "C2" ? 430 : 150}" r="62" fill="${t.sun}"/>${cloud(70, 1.3, "a")}${cloud(190, .9, "b")}
+    <circle data-toy="sky" cx="960" cy="${name === "C2" ? 430 : 150}" r="62" fill="${t.sun}"/>${cloud(70, 1.3, "a")}${cloud(190, .9, "b")}
     <path d="M0 520q180-170 380-60t420-50 400 70v140H0z" fill="${t.hill}"/>${houses}
     <path d="${wave(600, 16)}" fill="${t.sea[0]}" class="wave1"/>
-    <g class="bus"><rect x="0" y="548" width="92" height="38" rx="8" fill="#e0483e"/><path d="M8 556h16v13H8zM29 556h16v13H29zM50 556h16v13H50zM71 556h14v13H71z" fill="#fff"/><circle cx="20" cy="587" r="8" fill="#17245c"/><circle cx="72" cy="587" r="8" fill="#17245c"/></g>
-    <path d="M-20 594h1240v16H-20z" fill="#c9a26b"/><path d="M20 610q60 70 120 0M180 610q60 70 120 0" fill="none"/>${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${60 + i * 210} 610h34v90h-34z" fill="#a9824f"/>`).join("")}
-    <g class="boat"><path d="M800 680h130l-22 38h-86z" fill="#fff"/><path d="M862 676v-92l54 80z" fill="#e0483e"/><path d="M856 676v-76l-40 66z" fill="#ffc93c"/></g>
-    <path d="${wave(706, 20)}" fill="${t.sea[1]}" class="wave2"/>${t.rain ? `<g class="rain" stroke="#e3ebf7" stroke-width="2" opacity=".55">${[...Array(120).keys()].map(i => `<path d="M${rnd(i, 1240)} ${rnd(i * 5 + 2, 880) - 80}l-6 24"/>`).join("")}</g>` : ""}</svg>`;
+    <g class="bus" data-toy="bus"><rect x="0" y="548" width="92" height="38" rx="8" fill="#e0483e"/><path d="M8 556h16v13H8zM29 556h16v13H29zM50 556h16v13H50zM71 556h14v13H71z" fill="#fff"/><circle cx="20" cy="587" r="8" fill="#17245c"/><circle cx="72" cy="587" r="8" fill="#17245c"/></g>
+    <path data-toy="bridge" d="M-20 594h1240v16H-20z" fill="#c9a26b"/><path d="M20 610q60 70 120 0M180 610q60 70 120 0" fill="none"/>${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${60 + i * 210} 610h34v90h-34z" fill="#a9824f"/>`).join("")}
+    <g class="boat" data-toy="boat"><path d="M800 680h130l-22 38h-86z" fill="#fff"/><path d="M862 676v-92l54 80z" fill="#e0483e"/><path d="M856 676v-76l-40 66z" fill="#ffc93c"/></g>
+    <path d="${wave(706, 20)}" fill="${t.sea[1]}" class="wave2" data-toy="sea"/>${t.rain ? `<g class="rain" stroke="#e3ebf7" stroke-width="2" opacity=".55">${[...Array(120).keys()].map(i => `<path d="M${rnd(i, 1240)} ${rnd(i * 5 + 2, 880) - 80}l-6 24"/>`).join("")}</g>` : ""}</svg>`;
 }
 addEventListener("pointermove", e => { // the buddy's eyes follow you
   const move = `translate(${((e.clientX / innerWidth - .5) * 9).toFixed(1)}px, ${((e.clientY / innerHeight - .5) * 7).toFixed(1)}px)`;
   document.querySelectorAll(".buddy:not(.face) .eyes").forEach(x => x.style.transform = move);
+});
+
+// Click things in the harbour: they move, and each one teaches an expression.
+const TOYS = {
+  boat: [["in the same boat", "in the same difficult situation", "Don't worry, we are all in the same boat."], ["rock the boat", "to cause trouble in a calm situation", "He stayed quiet because he didn't want to rock the boat."], ["miss the boat", "to be too late for a good chance", "Apply today, or you will miss the boat."], ["that ship has sailed", "it is too late for that now", "I wanted to be a dancer, but that ship has sailed."]],
+  bus: [["catch a bus", "to get on a bus", "We can catch a bus to the beach."], ["go the extra mile", "to try harder than people expect", "Good nurses go the extra mile for their patients."], ["throw someone under the bus", "to blame someone to save yourself", "Don't throw your colleague under the bus."], ["in the driving seat", "in control of a situation", "The buyers are in the driving seat this year."]],
+  house: [["feel at home", "to feel relaxed in a place", "I feel at home in this city."], ["get on like a house on fire", "to become good friends very quickly", "We met on Monday, and we get on like a house on fire."], ["bring the house down", "to make an audience laugh or clap loudly", "Her last song will bring the house down."], ["put your own house in order", "to solve your own problems before you criticise others", "They should put their own house in order first."]],
+  sky: [["once in a blue moon", "very rarely", "We eat out once in a blue moon."], ["under the weather", "a little ill", "I'm feeling under the weather today."], ["promise the moon", "to promise something impossible", "Politicians often promise the moon."], ["steal someone's thunder", "to take the attention that belongs to someone else", "I kept my news secret so I wouldn't steal her thunder."]],
+  cloud: [["on cloud nine", "extremely happy", "She was on cloud nine after the exam."], ["every cloud has a silver lining", "there is something good in every bad situation", "I lost my job, but every cloud has a silver lining."], ["have your head in the clouds", "to dream instead of thinking about real life", "You can't plan a business with your head in the clouds."], ["a cloud on the horizon", "a problem that may come soon", "The only cloud on the horizon is the rent."]],
+  bridge: [["cross the bridge", "to go over it to the other side", "Cross the bridge and turn left."], ["bridge the gap", "to make a difference between two groups smaller", "Music can bridge the gap between generations."], ["burn your bridges", "to end a relationship so badly that you can't go back", "Leave politely, and don't burn your bridges."], ["water under the bridge", "a past problem that no longer matters", "We argued years ago, but it's water under the bridge."]],
+  sea: [["a drop in the ocean", "a very small part of what is needed", "Ten euros is a drop in the ocean."], ["make waves", "to be noticed because you change things", "The young designer is making waves."], ["out of your depth", "in a situation that is too difficult for you", "I felt out of my depth in the meeting."], ["a sea change", "a complete change", "The internet brought a sea change in how we work."]]
+};
+let toyCard = null;
+document.addEventListener("click", e => {
+  if (L || !e.target.matches("html, body, main, .home, .home > div, .path, .path li, details")) return;
+  const toy = document.elementsFromPoint(e.clientX, e.clientY).map(x => x.closest("[data-toy]")).find(Boolean);
+  toyCard?.remove();
+  if (!toy) return;
+  const kind = toy.dataset.toy, [phrase, meaning, example] = TOYS[kind][["B1", "B2", "C1", "C2"].indexOf(document.getElementById("scene").dataset.level)];
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) for (const part of toy.children.length ? toy.children : [toy]) part.animate([{ translate: "0 0" }, { translate: "0 -16px" }, { translate: "0 0" }, { translate: "0 -7px" }, { translate: "0 0" }], { duration: 600, easing: "ease-out" });
+  tone({ boat: [196, 147], bus: [440, 440], house: [523, 659], sky: [784, 988, 1175], cloud: [698, 880], bridge: [262, 330], sea: [330, 294, 330] }[kind]);
+  toyCard = el("div", { className: "toycard", role: "status" }, el("strong", {}, upper(phrase)), el("p", {}, meaning), el("p", { className: "example" }, example), el("button", { className: "plain", type: "button", onclick: () => speak(example) }, "Listen"));
+  toyCard.style.left = Math.max(12, Math.min(innerWidth - 312, e.clientX - 150)) + "px";
+  toyCard.style[e.clientY > innerHeight / 2 ? "bottom" : "top"] = (e.clientY > innerHeight / 2 ? innerHeight - e.clientY + 18 : e.clientY + 18) + "px";
+  document.body.append(toyCard); speak(phrase);
+  if (!info.play.acts.toy) post("/api/lesson", { unit: null, number: 0, points: 2, act: "toy" }).then(p => { info.play = p; if (!L && page === "learn") document.querySelector(".quests")?.replaceWith(questBox()); }).catch(() => {});
 });
 
 // ---------- The people in the story
@@ -363,13 +432,60 @@ const speaker = (mood = "") => L?.who ? face(L.who, mood) : buddy(mood);
 
 // ---------- The story path
 const doneOf = n => info.play.done[course[n].id] || 0;
-const isOpen = n => n === 0 || doneOf(n - 1) >= 5 || n <= (info.play.done["course-jump"] || 0);
+const isOpen = n => n === 0 || course[n].extra || doneOf(n - 1) >= 5 || n <= (info.play.done["course-jump"] || 0);
 function current() {
   const from = info.play.done["course-jump"] || 0;
-  for (let n = from; n < course.length; n++) if (doneOf(n) < 6) return n;
-  return course.length - 1;
+  for (let n = from; n < course.length; n++) if (doneOf(n) < 6 && !course[n].extra) return n;
+  const extra = course.findLastIndex(u => u.extra);
+  return extra < 0 ? course.length - 1 : extra;
 }
 const STEPS = [["📖", "Read the story"], ["💬", "Meet the words"], ["🧩", "Build sentences"], ["🎧", "Listen and speak"], ["🏆", "Challenge"], ["🎁", "Open the chest"]];
+let fresh = null, writing = null; // a chapter that was just written, and the level being written now
+async function loadCourse() {
+  const all = await (await fetch("/api/course")).json();
+  course = all.units; more = all.more;
+  for (const list of Object.values(more)) list.forEach(w => w.pool = list);
+  course.forEach(u => u.words.forEach(w => w.pool = course.filter(x => x.level === u.level).flatMap(x => x.words)));
+}
+// Three quests a day, the same for the whole day. They invite, but never punish.
+const QUESTS = [["⭐", "Earn 40 points", p => p.today / 40], ["📖", "Finish 2 lessons", p => ((p.acts.lesson || 0) + (p.acts.perfect || 0)) / 2], ["💬", "Talk to someone in Aldmouth", p => p.acts.talk || 0], ["⚡", "Play Word rush once", p => p.acts.rush || 0], ["🧠", "Get 8 words right", p => (p.acts.words || 0) / 8], ["🌱", "Meet 5 new words", p => p.acts.new || 0], ["🏆", "Finish a perfect lesson", p => p.acts.perfect || 0], ["✍️", "Write a short text", p => p.acts.write || 0], ["⛵", "Click something in the harbour", p => p.acts.toy || 0]];
+function todaysQuests() {
+  const can = QUESTS.filter(q => info.canTalk || !/Talk|Write/.test(q[1])), day = Math.floor(new Date(isoToday()) / 864e5);
+  return [0, 1, 2].map(i => can[(day * 2 + i * 3) % can.length]).filter((q, i, all) => all.indexOf(q) === i);
+}
+function questBox() {
+  const p = info.play, list = todaysQuests(), done = list.filter(q => q[2](p) >= 1).length, got = p.acts.quests;
+  const b = el("button", { className: "big", type: "button", async onclick() {
+    b.disabled = true;
+    try { info.play = await post("/api/lesson", { unit: null, number: 0, points: 25, act: "quests" }); tone([523, 659, 784, 1047]); confetti(); draw(); } catch (e) { b.disabled = false; b.textContent = "Try again"; }
+  } }, "🎁 Open today's prize");
+  return el("section", { className: "quests" }, el("h2", {}, got ? "All quests done!" : "Today's quests"),
+    el("ul", {}, ...list.map(([icon, text, part]) => { const n = Math.min(1, part(p)), bar = el("div", { className: "goal" }, el("i")); bar.firstChild.style.setProperty("--part", n); return el("li", { className: n >= 1 ? "did" : "" }, el("i", { ariaHidden: "true" }, n >= 1 ? "✅" : icon), el("span", {}, text), n >= 1 ? el("span", {}, "Done") : bar); })),
+    done === list.length && !got ? el("div", { className: "row" }, b) : null, got ? el("p", {}, "You got your prize. New quests come tomorrow.") : null);
+}
+// The step after this one, so you can go on at once.
+function nextStep(save) {
+  const n = course.findIndex(u => u.id === save.unit);
+  if (n < 0 || !save.number || save.number > 5) return null;
+  const i = save.number, u = course[n];
+  return i === 5 ? { name: STEPS[5][1], go: () => chest(u) } : { name: STEPS[i][1], go: () => start(STEPS[i][1], courseLesson(u, n, i), { unit: u.id, number: i + 1, cast: castOf(u) }) };
+}
+function teaser(u) { // the first sentences of the next chapter, without the marks
+  if (!u) return null;
+  const text = u.story[0].replace(/\[([^\]|]+)\|[^\]]+\]/g, "$1").match(/^.*?[.!?]["”]?(?:\s.*?[.!?]["”]?)?(?=\s|$)/)?.[0] || "";
+  return el("div", { className: "teaser" }, el("strong", {}, `Next: ${u.title}`), el("p", {}, text + " …"));
+}
+function moreChapters() {
+  const note = el("p", { role: "status" }), b = el("button", { className: "big", type: "button" }, writing ? "Writing…" : `Write a new ${level} chapter`);
+  b.disabled = !!writing;
+  b.onclick = async () => {
+    const lv = level;
+    writing = lv; b.disabled = true; b.textContent = "Writing…"; note.textContent = "Mara is writing. This can take a minute. You can do another lesson while you wait.";
+    try { const u = await post("/api/chapter", { level: lv }); await loadCourse(); fresh = u.id; writing = null; if (!L && page === "learn") { level = lv; draw(); tone([660, 880]); confetti(); } }
+    catch (e) { writing = null; if (b.isConnected) { note.textContent = e.message; b.disabled = false; b.textContent = "Try again"; } else if (!L) draw(); }
+  };
+  return el("section", { className: "make" }, el("h2", {}, "The story never ends"), el("p", {}, "Get a new adventure in Aldmouth, with six words you don't have yet. AI writes these chapters, so a small mistake is possible."), el("div", { className: "row" }, b, note));
+}
 function guide() {
   const g = buddy(info.play.today ? "happy" : ""); g.classList.remove("happy"); g.classList.add("guide");
   const lines = ["Ready for the next part?", "Hey, that tickles!", "You are doing well.", "One more lesson?", "Say it aloud with me!", "I love this story."]; let i = 0;
@@ -384,7 +500,7 @@ function chapter(u, n, now) {
   box.append(el("summary", {}, el("div", {}, el("h2", {}, `${n + 1}. ${u.title}`), el("p", {}, done >= 6 ? "Finished. Open it to practise again." : open ? `${done} of 6 steps done` : "Finish the chapter before this one first.")),
     el("div", { className: "faces" }, ...castOf(u).slice(0, 3).map(c => face(c)))));
   if (open) box.append(el("ul", { className: "path" }, ...STEPS.map(([icon, name], i) => {
-    const isNow = now && i === done;
+    const isNow = (now || u.extra) && i === done;
     const b = el("button", { className: "bubble" + (i < done ? " done" : ""), type: "button", disabled: i > done || (i === 5 && done >= 6), onclick: () => i === 5 ? chest(u) : start(name, courseLesson(u, n, i), { unit: u.id, number: i + 1, cast: castOf(u) }) }, el("span", {}, icon));
     b.setAttribute("aria-label", name + (i < done ? ", done" : i > done ? ", locked" : ""));
     return el("li", { className: isNow ? "now" : "" }, isNow ? el("span", { className: "start" }, "Start") : null, b, el("span", {}, name), isNow ? guide() : null);
@@ -404,7 +520,7 @@ const pages = {
         el("div", {}, sound(w)),
         el("div", {}, el("p", { className: "word" }, w.word), el("p", {}, w.meaning),
           el("p", { className: "example" }, w.example))))),
-      ...practiseDaily(), ...dictionary(), ...ownWords(), ...storyWords()];
+      ...practiseDaily(), ...dictionary()];
   },
   learn() {
     const p = info.play, goal = 30, now = current(), due = dueWords().length;
@@ -415,19 +531,31 @@ const pages = {
     const shown = course.map((u, n) => ({ u, n })).filter(x => x.u.level === level);
     const first = shown[0].n, closed = !isOpen(first);
     return [el("div", { className: "home" },
-      el("div", {}, el("div", { className: "banner" }, ...title("The Low Bridge", "One story, from B1 to C2. Learn as much as you want: there is no daily limit."),
+      el("div", {}, el("div", { className: "banner" }, ...title("The Low Bridge", "One story, from B1 to C2, with no daily limit. Click things in the harbour to discover more."),
         el("div", { className: "levels" }, ...levels.map(l => {
           const b = el("button", { type: "button", onclick() { level = l; draw(); } }, l);
           b.setAttribute("aria-pressed", l === level); return b;
         })),
-        closed ? el("p", {}, el("button", { className: "big", type: "button", onclick: () => start("Level test", jumpTest(first), { jump: first }) }, `Take a test to jump to ${level}`)) : null),
-        ...shown.map(({ u, n }) => chapter(u, n, n === now))),
+        closed ? el("p", { style: "margin-top:16px" }, el("button", { className: "big", type: "button", onclick: () => start("Level test", jumpTest(first), { jump: first }) }, `Take a test to jump to ${level}`)) : null),
+        questBox(), ...shown.map(({ u, n }) => chapter(u, n, n === now || u.id === fresh)), info.canTalk ? moreChapters() : null),
       el("aside", { className: "side" }, buddy(p.today ? "happy still" : "still"),
         el("p", {}, p.today >= goal ? "You reached today's goal. Keep going if you want!" : p.today ? `${goal - p.today} more points to reach today's goal.` : "Do one lesson to start today."), bar,
         due ? el("button", { className: "big", type: "button", onclick: review }, `Review ${plural(due, "word")}`) : null,
         el("button", { className: "big" + (due ? " white" : ""), type: "button", onclick: () => keepGoing() }, "Keep going"),
         el("button", { className: "big white", type: "button", onclick: newWords }, "New words"),
+        info.canTalk ? el("button", { className: "big white", type: "button", onclick() { page = "talk"; scrollTo(0, 0); draw(); } }, "Talk to someone") : null,
         el("p", { className: "example" }, "No limits: stop when you are tired, not before.")))];
+  },
+  talk() { return choosePerson(); },
+  notebook,
+  phone() {
+    const say = el("p", { role: "status" }), picture = el("div"), on = info.phone;
+    const turn = async v => { try { info.phone = (await post("/api/phone", { on: v })).url; draw(); } catch (e) { say.className = "bad"; say.textContent = e.message; } };
+    if (on && mic) mic.postMessage("qr:" + on).then(png => picture.replaceChildren(el("img", { className: "qr", alt: "Code to scan with your phone", src: "data:image/png;base64," + png }))).catch(() => {});
+    return [...title("Use Talkback on your phone", on ? "Scan this code with your phone's camera." : "Your phone opens the same lessons, words and points as your Mac."),
+      on ? el("div", {}, picture, el("p", {}, "Or type this address in the phone's browser:"), el("p", { style: "overflow-wrap:anywhere" }, el("strong", {}, on))) : null,
+      el("ul", { style: "list-style:disc;padding-left:22px;display:grid;gap:6px;margin:18px 0" }, el("li", {}, "Your phone and your Mac must be on the same Wi-Fi."), el("li", {}, "Keep Talkback open on your Mac."), el("li", {}, "Use it only on Wi-Fi you trust, such as at home. Anybody with this code can open your lessons."), el("li", {}, "To speak on the phone, use the microphone on the phone's keyboard.")),
+      el("button", { className: "big" + (on ? " white" : ""), type: "button", onclick: () => turn(!on) }, on ? "Turn off" : "Turn on"), say].filter(Boolean);
   },
   play() {
     const due = dueWords().length;
@@ -439,6 +567,7 @@ const pages = {
       game("♾️", "Keep going", "Mixed practice that never ends.", () => keepGoing()),
       canSpeak() ? game("🎤", "Speak up", "Talk to the people in the story. Talkback listens to you.", speakGame) : null,
       game("👂", "Ship or sheep?", "Hear the difference between similar sounds.", soundGame),
+      info.play.errors.some(e => !e.mended) ? game("🩹", "Mend your mistakes", "Turn your red answers green.", mendLesson) : null,
       info.mistakes.length ? game("🔧", "Fix your mistakes", "Your own sentences from our chats.", () => start("Fix your mistakes", mistakeLesson(), {})) : null,
       due ? game("🧠", "Word review", `${plural(due, "word")} to remember today, just before you forget them.`, review) : null)];
   },
@@ -449,7 +578,8 @@ const pages = {
     }));
     return [...title("The sounds of English", "Click a sound, listen to the word, and say it aloud twice."),
       el("button", { className: "big", type: "button", onclick: soundGame }, "Play Ship or sheep?"),
-      el("h2", {}, "Vowels"), grid(VOWELS), el("h2", {}, "Consonants"), Object.assign(grid(CONSONANTS), { className: "sounds two" })];
+      speechSynthesis.getVoices().some(v => v.lang.startsWith("en") && isNatural(v)) || info.onPhone ? null : el("p", { className: "fix", style: "max-width:none;margin-top:18px" }, "Want more natural voices? They are free. On your Mac, open System Settings, Accessibility, and find the voice settings for spoken text. Download the Premium or Enhanced voices Jamie, Serena and Ava, then open Talkback again."),
+      el("h2", {}, "Vowels"), grid(VOWELS), el("h2", {}, "Consonants"), Object.assign(grid(CONSONANTS), { className: "sounds two" })].filter(Boolean);
   },
   mistakes() {
     if (!info.mistakes.length) return title("No mistakes saved", "When we correct something in the chat, it appears here.");
@@ -527,7 +657,7 @@ function tone(notes) {
 
 // Every exercise gives its screen, and check(), which returns { right, show, note } or { again } to try once more.
 const card = w => () => ({ heading: "A new word", label: "Continue", say: w.word,
-  node: el("div", {}, talk(sound(w)), el("p", { className: "word" }, w.word), el("p", {}, w.meaning), el("p", { className: "example" }, w.example)),
+  node: el("div", {}, talk(sound(w)), el("div", { style: "display:flex;align-items:center;gap:8px" }, el("p", { className: "word" }, w.word), starButton(w)), el("p", {}, w.meaning), el("p", { className: "example" }, w.example)),
   check: () => ({ skip: true }) });
 
 const choose = (heading, prompt, right, wrong, more = {}) => ready => {
@@ -543,14 +673,14 @@ const choose = (heading, prompt, right, wrong, more = {}) => ready => {
     node: el("div", {}, prompt(), el("div", { className: "options" }, ...buttons)),
     check() {
       buttons.forEach(b => { b.disabled = true; if (b.dataset.text === right) b.classList.add("yes"); else if (b.dataset.text === picked) b.classList.add("no"); });
-      return { right: picked === right, show: right, note: more.note };
+      return { right: picked === right, show: right, note: more.note, said: picked, ask: more.ask };
     } };
 };
 const about = (w, make) => Object.assign(make, { word: w.word });
-const meaningOf = w => about(w,  choose("What does it mean?", () => talk(sound(w), el("p", {}, w.word)), upper(short(w)), others(w, 3).map(x => upper(short(x))), { say: w.word }));
+const meaningOf = w => about(w,  choose("What does it mean?", () => talk(sound(w), el("p", {}, w.word)), upper(short(w)), others(w, 3).map(x => upper(short(x))), { say: w.word, ask: `What does "${w.word}" mean?` }));
 const wordFor = w => about(w, choose("Which word is it?", () => talk(upper(short(w))), w.word, others(w, 3).map(x => x.word)));
 const gapFor = w => about(w, choose("Complete the sentence", () => talk(withGap(w)), w.word, w.wrong || others(w, 3).map(x => x.word)));
-const hear = w => choose("What do you hear?", () => talk(listen(w.word)), w.word, others(w, 3).map(x => x.word), { say: w.word, audioOnly: true });
+const hear = w => choose("What do you hear?", () => talk(listen(w.word)), w.word, others(w, 3).map(x => x.word), { say: w.word, audioOnly: true, ask: "Which word did you hear?" });
 
 const build = (sentence, prompt, more = {}) => ready => {
   const target = tokens(sentence), chosen = [];
@@ -571,7 +701,7 @@ const build = (sentence, prompt, more = {}) => ready => {
       const mine = chosen.map(c => c.text);
       // "Today I caught up..." is as good as "I caught up... today".
       const moved = /^(today|now)$/i.test(target.at(-1)) && !more.audioOnly && same(mine, [target.at(-1), ...target.slice(0, -1)]);
-      return { right: same(mine, target) || moved, show: sentence.replace(/\*\*/g, ""), note: more.note };
+      return { right: same(mine, target) || moved, show: sentence.replace(/\*\*/g, ""), note: more.note, said: mine.join(" "), ask: more.audioOnly ? "Build what you hear" : null };
     } };
 };
 const sentenceOf = w => build(w.example, () => talk(`Use "${w.word}"`, el("p", { className: "example" }, short(w))));
@@ -597,7 +727,7 @@ const typed = (w, review) => about(w, ready => {
         return { again: target.length > 4 && distance(said, target) <= 2 ? "Very close. Check the spelling." : "Not this one. Try once more." };
       }
       input.disabled = true;
-      return { right, show: w.word, note: w.example };
+      return { right, show: w.word, note: w.example, said: gaveUp ? "" : input.value.trim() };
     } };
 });
 const pairs = list => ready => {
@@ -636,7 +766,8 @@ function review() { start("Word review", dueWords().slice(0, 10).map(d => typed(
 // ---------- Speaking: the app window records, Whisper turns it into text on this Mac
 const mic = window.webkit?.messageHandlers?.mic; // only in the Talkback window
 const canSpeak = () => !!(mic && info.canListen);
-window.micLevel = v => document.documentElement.style.setProperty("--lv", v);
+let micWatch = null; // hands-free talking listens for the end of your sentence
+window.micLevel = v => { document.documentElement.style.setProperty("--lv", v); micWatch?.(v); };
 const plainWords = s => s.toLowerCase().replace(/[’]/g, "'").replace(/-/g, " ").replace(/[^a-z0-9' ]/g, "").split(/\s+/).filter(Boolean);
 function micBox(onText) {
   let on = false, busy = false;
@@ -696,6 +827,248 @@ function speakGame() {
   start("Speak up", shuffle(known().filter(w => w.example && tokens(w.example).length < 14)).slice(0, 5).map(sayIt), { cast: ["Mara", "Rosa", "Paul", "Ines"] }, speakGame);
 }
 
+// ---------- Stars: any word can go into the notebook
+const isStarred = word => info.play.own.some(o => o.word.toLowerCase() === word.toLowerCase());
+function starButton(w, seen = "") {
+  const b = el("button", { className: "star", type: "button" });
+  const show = () => { const on = isStarred(w.word); b.textContent = on ? "★" : "☆"; b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", on ? `Remove the star from "${w.word}"` : `Star "${w.word}"`); b.title = on ? "In your favourites" : "Add to your favourites"; };
+  b.onclick = async e => {
+    e.stopPropagation(); b.disabled = true;
+    const keep = !isStarred(w.word);
+    try { info.play = await post("/api/own", { word: w.word, meaning: w.meaning, example: w.example || "", say: w.say || "", seen: seen || L?.from || "", keep }); if (keep) tone([660, 990]); show(); if (!L && page === "notebook") draw(); }
+    catch (x) { b.title = x.message; }
+    b.disabled = false;
+  };
+  show(); return b;
+}
+const hearButtons = w => el("div", { className: "hear" }, el("button", { type: "button", onclick: () => speak(w.word) }, "🔊 Word"), w.example ? el("button", { type: "button", onclick: () => speak(w.example) }, "🔊 Sentence") : null);
+function wordCard(card, w) {
+  card.replaceChildren(...[el("div", { style: "display:flex;justify-content:space-between;align-items:center;gap:8px" }, el("strong", {}, upper(w.word)), starButton(w, L?.from)),
+    el("p", {}, w.meaning), w.example ? el("p", {}, el("em", {}, w.example)) : null, hearButtons(w),
+    el("button", { className: "plain", type: "button", onclick: () => card.remove() }, "Close")].filter(Boolean));
+}
+function openCard(x, y) {
+  toyCard?.remove();
+  const card = toyCard = el("div", { className: "toycard", role: "status" }), low = y > innerHeight / 2;
+  card.style.left = Math.max(12, Math.min(innerWidth - 312, x - 150)) + "px";
+  card.style[low ? "bottom" : "top"] = (low ? innerHeight - y : y) + 22 + "px";
+  document.body.append(card); return card;
+}
+function wordAt(e) {
+  const range = document.caretRangeFromPoint?.(e.clientX, e.clientY), node = range?.startContainer;
+  if (node?.nodeType !== 3) return null;
+  const text = node.data; let a = range.startOffset, b = a;
+  while (a > 0 && /[\p{L}'’-]/u.test(text[a - 1])) a--;
+  while (b < text.length && /[\p{L}'’-]/u.test(text[b])) b++;
+  const word = text.slice(a, b).replace(/^['’-]+|['’-]+$/g, "");
+  return word.length > 1 ? word : null;
+}
+document.addEventListener("click", async e => {
+  const line = e.target.closest(".story p, .bubbleline.them, .speech p, .speech, .example, .fix p, .feedback p, .teaser p, .idea");
+  if (!line || e.target.closest("button")) return;
+  // During an exercise the meaning would give the answer away, so it waits until you have answered.
+  if (line.closest(".stage") && !line.closest(".storybox") && !main.querySelector(".foot.yes, .foot.no")) return;
+  const word = wordAt(e);
+  if (!word) return;
+  const card = openCard(e.clientX, e.clientY);
+  card.append(el("strong", {}, upper(word)), el("p", {}, el("span", { className: "dotsrun" }, el("i"), el("i"), el("i"))));
+  const text = line.innerText, at = text.toLowerCase().indexOf(word.toLowerCase()), sentence = text.length < 600 ? text : text.slice(Math.max(0, at - 250), at + 300);
+  const mine = [...course.flatMap(u => u.words), ...Object.values(more).flat(), ...allWords()].find(w => w.word.toLowerCase() === word.toLowerCase());
+  try {
+    const w = mine || await post("/api/meaning", { word, sentence, level: level || course[current()].level });
+    if (!card.isConnected) return;
+    wordCard(card, w); speak(w.word);
+  } catch (x) { if (card.isConnected) card.replaceChildren(el("strong", {}, upper(word)), el("p", {}, x.message)); }
+});
+addEventListener("keydown", e => { if (e.key === "Escape") toyCard?.remove(); });
+
+// ---------- The notebook: starred words, mistakes with their corrections, and words you have met
+let noteTab = "stars";
+function notebook() {
+  const p = info.play, open = p.errors.filter(e => !e.mended), chat = info.mistakes.length, met = [...course.filter(u => (p.done[u.id] || 0) >= 2).flatMap(u => u.words), ...metMore()];
+  const tab = (id, text) => { const b = el("button", { type: "button", onclick() { noteTab = id; draw(); } }, text); b.setAttribute("aria-pressed", noteTab === id); return b; };
+  const body = {
+    stars: () => !p.own.length ? [el("p", {}, "No favourites yet. Click any word in a story or a conversation to see its meaning, then click ☆ to keep it here.")] : [
+      el("div", { className: "row", style: "margin:0 0 20px" }, el("button", { className: "big", type: "button", onclick: () => starLesson() }, "Practise my favourites")),
+      el("div", { className: "starred" }, ...[...p.own].reverse().map(w => el("div", {}, el("div", { style: "display:flex;justify-content:space-between;align-items:center" }, sound(w), starButton(w, w.seen)),
+        el("p", { className: "word" }, w.word), el("p", {}, w.meaning), w.example ? el("p", { className: "example" }, w.example) : null, hearButtons(w), w.seen ? el("p", { className: "example" }, `From "${w.seen}"${w.date ? `, ${day(w.date)}` : ""}`) : null, memoryDots(w.word))))],
+    mistakes: () => !p.errors.length && !chat ? [el("p", {}, "No mistakes yet. When you make one, it waits here with its correction.")] : [
+      open.length ? el("div", { className: "row", style: "margin:0 0 20px" }, el("button", { className: "big", type: "button", onclick: () => mendLesson() }, `Mend ${plural(open.length, "mistake")}`), "Answer it right, and it turns green.") : null,
+      el("div", { className: "notes" }, ...[...p.errors].reverse().sort((a, b) => !!a.mended - !!b.mended).slice(0, 100).map(e => el("div", { className: "note1" + (e.mended ? " mended" : "") }, ...[
+        e.ask ? el("p", { className: "ask" }, e.ask) : null, el("p", { className: "no" }, `✗ ${e.said || "No answer"}`), el("p", { className: "yes" }, `✓ ${e.right}`), e.why ? el("p", {}, e.why) : null,
+        el("p", { className: "example" }, `${e.mended ? "Mended! " : ""}${e.from}, ${day(e.date)}${e.times > 1 ? `, ${e.times} times` : ""}`)].filter(Boolean)))),
+      chat ? el("h2", {}, "From your chats with Claude") : null, chat ? el("div", { className: "row", style: "margin:0 0 12px" }, el("button", { className: "big white", type: "button", onclick: () => start("Fix your mistakes", mistakeLesson(), {}) }, "Practise these")) : null,
+      chat ? pages.mistakes().at(-1) : null].filter(Boolean),
+    words: () => met.length ? [el("p", { className: "example", style: "margin-bottom:12px" }, "The dots show how well you remember each word. Five dots means you know it."), wordTable(met)] : [el("p", {}, "Finish \"Meet the words\" in your first chapter, and your words appear here.")]
+  };
+  return [...title("Your notebook", "Everything worth remembering, in one place."), el("div", { className: "tabs" }, tab("stars", `★ Favourites (${p.own.length})`), tab("mistakes", `Mistakes and corrections (${open.length})`), tab("words", `Words I learned (${met.length})`)), ...body[noteTab]()];
+}
+function starLesson() {
+  const w = shuffle(info.play.own).sort((a, b) => (info.play.memory[a.word]?.step ?? -1) - (info.play.memory[b.word]?.step ?? -1)).slice(0, 6);
+  start("My favourites", shuffle(w.flatMap(x => [meaningOf(x), withGap(x) ? gapFor(x) : typed(x)])), {}, starLesson);
+}
+function mendLesson() {
+  const everyWord = [...course.flatMap(u => u.words), ...Object.values(more).flat(), ...allWords(), ...info.reviews];
+  const list = shuffle(info.play.errors.filter(e => !e.mended)).slice(0, 8).map(e => {
+    const w = e.word && everyWord.find(x => x.word === e.word);
+    const make = w ? typed(w) : e.said ? choose("Which one is right?", () => e.ask && e.ask !== e.said ? talk(e.ask) : el("div"), e.right, [e.said], { note: e.why }) : build(e.right, () => talk(e.why || "Put this sentence together again."), { note: e.why });
+    const copy = ready => make(ready); copy.word = make.word; copy.mends = e.id; return copy;
+  });
+  start("Mend your mistakes", list, {}, info.play.errors.filter(e => !e.mended).length > 8 ? mendLesson : null);
+}
+
+// ---------- Live conversations
+const JOBS = { Mara: "Reporter", Paul: "Editor", Rosa: "Your neighbour", Tomas: "Engineer", Ines: "Data analyst", Sam: "Sports reporter", Voss: "The mayor", Hale: "Deputy mayor", Edith: "She speaks up" };
+const TOPICS = {
+  Mara: ["What happened in your day", "A news story you care about", "An interview about your life"], Paul: ["A job interview", "Asking for more time to finish your work", "Your opinion about phones at school"],
+  Rosa: ["Memories from childhood", "Cooking dinner together", "Advice about family or love"], Tomas: ["Something you want to build", "The city where you live", "Learning to be patient"],
+  Ines: ["Technology in your life", "Explain your work or your studies", "Is artificial intelligence good for us?"], Sam: ["Sport and games", "Plans for the weekend", "The funniest thing that happened to you"],
+  Voss: ["Convince the mayor of your idea", "A problem in your city", "A polite disagreement"], Hale: ["Saying sorry for a mistake", "A difficult decision", "Can you trust people?"],
+  Edith: ["Your dreams for the future", "A brave moment", "Standing up for someone"]
+};
+const TASKS = {
+  B1: ["Describe your best friend.", "What did you do last weekend?", "Write a message to invite a friend to dinner.", "What makes you happy, and why?"],
+  B2: ["Describe a decision that changed your life.", "Write an email to ask your boss for a day off.", "Is it better to live in a city or a village?", "Complain politely about a product that broke."],
+  C1: ["Should social media be banned for children?", "Write a cover letter for a job you would love.", "Describe a tradition that is slowly disappearing.", "What does success mean to you?"],
+  C2: ["Is it ever right to break the law?", "Argue against an opinion that you actually hold.", "How should a city remember an unfair past?", "Write the opening of a novel set in Aldmouth."]
+};
+function writePage(task) {
+  const lv = level || course[current()].level, own = el("input", { type: "text", maxLength: 280, placeholder: "Or write your own topic…" });
+  own.setAttribute("aria-label", "Your own topic");
+  if (!task) {
+    main.replaceChildren(el("div", { className: "sheet" }, ...title("What do you want to write about?", `These topics are for ${lv}. Four or five sentences are enough.`),
+      el("div", { className: "topics" }, ...TASKS[lv].map(t => el("button", { className: "option", type: "button", onclick: () => writePage(t) }, t))),
+      el("form", { className: "look", onsubmit(e) { e.preventDefault(); if (own.value.trim()) writePage(own.value.trim()); } }, own, el("button", { className: "big" }, "Start")),
+      el("button", { className: "plain", type: "button", onclick: draw }, "Go back")));
+    scrollTo(0, 0); return;
+  }
+  let draft = ""; try { draft = sessionStorage.getItem("draft:" + task) || ""; } catch { /* only a draft */ }
+  const text = el("textarea", { maxLength: 6000, value: draft }), count = el("span"), out = el("div", { className: "feedback", role: "status" }), b = el("button", { className: "big", type: "button" }, "Check my writing");
+  text.setAttribute("aria-label", task);
+  const recount = () => { const n = text.value.trim().split(/\s+/).filter(Boolean).length; count.textContent = plural(n, "word"); b.disabled = n < 5; try { sessionStorage.setItem("draft:" + task, text.value); } catch { /* only a draft */ } };
+  text.oninput = recount; recount();
+  let checked = false;
+  b.onclick = async () => {
+    b.disabled = true; b.textContent = "Reading…"; out.replaceChildren();
+    try {
+      const a = await post("/api/write", { level: lv, prompt: task, text: text.value });
+      let gained = "";
+      if (!checked) { const p = await post("/api/lesson", { unit: null, number: 0, points: 15, act: "write", errors: a.fixes.map(f => ({ ask: "", said: f.said, right: f.better, why: f.why, word: "", from: "Your writing" })) }).catch(() => null); if (p) { info.play = p; gained = " You earned 15 points."; tone([523, 659, 784]); } checked = true; }
+      if (!out.isConnected) return;
+      const part = (cls, head, ...body) => el("div", { className: cls }, el("strong", {}, head), ...body);
+      out.replaceChildren(...[part("praise", "What you did well", el("p", {}, a.good + gained)),
+        ...a.fixes.map(f => el("div", { className: "mend" }, el("p", {}, el("s", {}, f.said)), el("p", {}, el("strong", {}, f.better)), el("p", {}, f.why))),
+        a.fixes.length ? null : part("praise", "No mistakes!", el("p", {}, "Try a longer text or a harder word next time.")),
+        a.clearer ? part("", "Make it clearer", el("p", {}, a.clearer)) : null, a.natural ? part("", "A more natural way", el("p", {}, a.natural)) : null,
+        a.question ? part("", "One question for you", el("p", {}, a.question)) : null].filter(Boolean));
+      out.scrollIntoView({ block: "start" });
+    } catch (e) { out.replaceChildren(el("p", { className: "bad" }, e.message)); }
+    b.textContent = "Check it again"; recount();
+  };
+  main.replaceChildren(el("div", { className: "sheet" }, ...title(task, "Write first, then check. After that, improve your text and check it again."), text,
+    el("div", { className: "row" }, b, count, el("button", { className: "plain", type: "button", onclick: () => writePage() }, "Another topic")), out));
+  scrollTo(0, 0); text.focus();
+}
+const personName = who => ({ Voss: "Clara Voss", Hale: "Viktor Hale" })[who] || who;
+function choosePerson() {
+  if (!info.canTalk) return title("Talk", "To talk with the people in the story, install Claude Code on this Mac and sign in. Then open Talkback again.");
+  const colours = ["#ffe3a1", "#cfe6ff", "#c9efd9", "#e0d9ff", "#ffd3dc"];
+  return [...title("Who do you want to talk to?", "Have a real conversation. Speak or type, for as long as you like."),
+    el("div", { className: "people" }, ...Object.keys(CAST).map((who, i) => el("button", { className: "person", type: "button", style: `--g:${colours[i % 5]}`, onclick: () => chooseTopic(who) }, face(who), el("span", {}, el("b", {}, personName(who)), JOBS[who])))),
+    el("h2", {}, "Or write something"), el("p", {}, "Write a few sentences, and get clear and friendly corrections."), el("div", { className: "row" }, el("button", { className: "big", type: "button", onclick: () => writePage() }, "✍️ Start writing")),
+    el("p", { className: "example", style: "margin-top:24px" }, "Your recording stays on this Mac. What you say or write goes to Claude, an AI that plays the characters and can make mistakes.")];
+}
+function chooseTopic(who) {
+  main.replaceChildren(el("div", { className: "sheet" }, el("div", { className: "talk" }, face(who, "happy"), el("div", { className: "speech" }, "What shall we talk about?")),
+    el("div", { className: "topics" }, ...TOPICS[who].map(t => el("button", { className: "option", type: "button", onclick: () => converse(who, t) }, t)),
+      el("button", { className: "option", type: "button", onclick: () => converse(who, shuffle(Object.values(TOPICS).flat())[0]) }, "🎲 Surprise me")),
+    el("button", { className: "plain", type: "button", onclick: draw }, "Choose another person")));
+  scrollTo(0, 0); main.querySelector(".option").focus();
+}
+function converse(who, topic) {
+  const turns = [], fixes = [], used = new Set(), lv = course[current()].level;
+  const weak = info.play.memory, words = shuffle(known().filter(w => w.meaning)).sort((a, b) => (weak[a.word]?.step ?? 9) - (weak[b.word]?.step ?? 9)).slice(0, 5);
+  let busy = false, over = false, free = false, mine = 0;
+  L = { from: `Talking to ${personName(who)}`, stop() { over = true; free = false; micWatch = null; main.classList.remove("wide"); } };
+  document.body.classList.add("playing"); main.classList.add("wide"); scrollTo(0, 0);
+  const close = el("button", { type: "button", onclick: leave }, "×"); close.setAttribute("aria-label", "Leave this conversation");
+  const portrait = el("div", {}, face(who)), log = el("div", { className: "log", role: "log" }), alertLine = el("p", { className: "bad", role: "alert" });
+  const mood = m => portrait.replaceChildren(face(who, m));
+  const add = node => { log.append(node); node.scrollIntoView({ block: "center" }); return node; };
+  const line = (text, me) => add(el("p", { className: "bubbleline " + (me ? "me" : "them") }, text));
+  const chips = el("div", { className: "bank", style: "justify-content:center" });
+  const drawChips = () => chips.replaceChildren(...words.map(w => { const c = el("button", { className: "tile", type: "button", title: w.meaning, onclick: () => speak(w.word) }, (used.has(w.word) ? "✓ " : "") + w.word); if (used.has(w.word)) c.style.background = "#d9f2e6"; return c; }));
+  const input = el("input", { type: "text", autocomplete: "off", maxLength: 1000, placeholder: "Or type here…" }); input.setAttribute("aria-label", "Your message");
+  const send = el("button", { className: "big", type: "button", id: "go", onclick: () => say(input.value) }, "Send");
+  const mike = canSpeak() ? micBox(t => say(t)) : null, micButton = mike?.querySelector(".micbutton");
+  async function ask(help) {
+    busy = true; send.disabled = true; alertLine.textContent = "";
+    const wait = add(el("p", { className: help ? "idea" : "bubbleline them" }, el("span", { className: "dotsrun" }, el("i"), el("i"), el("i")))); wait.setAttribute("aria-label", "Waiting for an answer");
+    try {
+      const a = await post("/api/talk", { who, level: lv, topic, words: words.map(w => w.word), turns: turns.slice(-24), help });
+      if (over) return;
+      wait.remove();
+      if (help) { add(el("p", { className: "idea" }, "💡 ", a.reply)); return; }
+      if (a.better) { a.said = turns.at(-1).text; fixes.push(a); add(el("div", { className: "fix" }, el("p", {}, el("strong", {}, "Better: "), a.better), a.why ? el("p", {}, el("strong", {}, "Why: "), a.why) : null)); }
+      turns.push({ me: false, text: a.reply }); mood(turns.length % 3 ? "happy" : ""); line(a.reply, false);
+      speak(a.reply, who, listenNow);
+    } catch (e) {
+      if (over) return;
+      wait.remove(); setFree(false);
+      alertLine.replaceChildren(e.message + " ", el("button", { type: "button", style: "text-decoration:underline;font-weight:600", onclick: () => ask(help) }, "Try again"));
+    } finally { busy = false; send.disabled = false; }
+  }
+  function say(text) {
+    text = text.trim();
+    if (busy || over || !text) return;
+    speechSynthesis.cancel(); document.body.classList.remove("talking");
+    input.value = ""; mine++; turns.push({ me: true, text }); line(text, true);
+    const spoken = ` ${plainWords(text).join(" ")} `;
+    words.forEach(w => { if (!used.has(w.word) && spoken.includes(` ${plainWords(w.word).join(" ")} `)) { used.add(w.word); tone([660, 880]); } });
+    drawChips(); ask(false);
+  }
+  // Hands-free: the microphone opens after each answer and closes when you stop talking.
+  function listenNow() {
+    if (!free || over || busy || document.body.classList.contains("recording")) return;
+    let heard = false, last = Date.now();
+    micWatch = v => {
+      if (!document.body.classList.contains("recording")) return;
+      if (v > .38) { heard = true; last = Date.now(); }
+      const quiet = Date.now() - last;
+      if (heard && quiet > 1700) { micWatch = null; micButton.click(); }
+      else if (!heard && quiet > 15000) { micWatch = null; setFree(false); micButton.click(); }
+    };
+    micButton.click();
+  }
+  const freeButton = el("button", { className: "plain", type: "button", onclick() { setFree(!free); if (free && !document.body.classList.contains("talking")) listenNow(); } });
+  function setFree(on) { free = on; if (!on) micWatch = null; freeButton.textContent = on ? "Hands-free is on" : "Turn on hands-free"; freeButton.setAttribute("aria-pressed", on); }
+  setFree(false); drawChips();
+  const tools = el("div", { className: "tools" }, mike ? freeButton : null,
+    el("button", { className: "plain", type: "button", onclick: () => { if (!busy && turns.length) ask(true); } }, "Help me answer"),
+    el("button", { className: "plain", type: "button", onclick: () => { const t = turns.filter(x => !x.me).at(-1); if (t) speak(t.text, who); } }, "Say that again"),
+    el("button", { className: "plain", type: "button", onclick: end }, "Finish"));
+  async function end() {
+    if (over) return;
+    if (!mine) return leave();
+    stopAll(); L.stop();
+    const before = info.play, points = Math.min(40, 10 + mine * 2); let error = "";
+    try { info.play = await post("/api/lesson", { unit: null, number: 0, points, known: [...used], missed: [], act: "talk", errors: fixes.map(f => ({ ask: "", said: f.said, right: f.better, why: f.why, word: "", from: `Talking to ${personName(who)}` })) }); } catch (e) { error = e.message; }
+    if (!L) return;
+    if (!error) { confetti(); tone([523, 659, 784, 1047]); }
+    const best = fixes.slice(-3), mark = !error && milestone(before, info.play);
+    main.replaceChildren(el("div", { className: "end" }, face(who, "happy"), el("h1", {}, `${personName(who)} enjoyed talking to you!`),
+      error ? el("p", { className: "bad" }, error) : el("p", { className: "points" }, `You earned ${points} points`), mark ? el("p", { className: "milestone" }, mark) : null,
+      el("p", {}, `You said ${plural(mine, "thing")}.${used.size ? ` You used: ${[...used].join(", ")}.` : ""}`),
+      best.length ? el("div", { style: "text-align:left" }, el("h2", {}, "Remember these"), ...best.map(f => el("p", { className: "fix", style: "max-width:none;margin-bottom:8px" }, el("strong", {}, f.better), f.why ? ` ${f.why}` : ""))) : null,
+      el("button", { className: "big", type: "button", id: "go", onclick: () => converse(who, topic) }, "Talk again"), el("button", { className: "plain", type: "button", onclick: leave }, "Stop")));
+    document.getElementById("go").focus();
+  }
+  main.replaceChildren(el("div", { className: "top" }, close, el("strong", {}, topic)),
+    el("div", { className: "chat" }, el("div", { className: "partner" }, portrait, el("h1", {}, personName(who)), el("p", { className: "example" }, "Try to use these words:"), chips), log),
+    el("div", { className: "foot speakbar" }, alertLine, mike, el("div", { className: "sayline" }, input, send), tools));
+  ask(false);
+}
+
 // ---------- The dictionary
 function dictionary() {
   const input = el("input", { type: "search", autocomplete: "off", spellcheck: false, placeholder: "resilient…" }), out = el("div", { role: "status" });
@@ -708,25 +1081,19 @@ function dictionary() {
     if (!list.length) { out.append(el("p", {}, `I can't find "${word}". Check the spelling, or try the basic form.`)); return; }
     speak(list[0].word);
     out.replaceChildren(...list.slice(0, 4).map(x => {
-      const has = info.play.own.some(o => o.word === x.word && o.meaning === x.meaning);
-      const add = el("button", { className: "big" + (has ? " white" : ""), type: "button" }, has ? "Remove" : "Add to my words");
-      add.onclick = async () => {
-        add.disabled = true;
-        try { info.play = await post("/api/own", { word: x.word, meaning: x.meaning, example: x.examples[0] || "", keep: !has }); if (!has) { tone([660, 880]); confetti(); } draw(); }
-        catch (e) { out.append(el("p", { className: "bad" }, e.message)); }
-      };
+      const add = starButton({ word: x.word, meaning: x.meaning, example: x.examples[0] || "" }, "the dictionary");
       return el("div", { className: "sense" }, el("div", {}, el("p", {}, el("strong", {}, x.word), " ", el("i", {}, x.kind)), el("p", {}, x.meaning),
         x.examples[0] ? el("p", { className: "example" }, x.examples[0]) : null,
         x.same.length ? el("p", {}, "Similar: ", ...x.same.flatMap((w, i) => [i ? ", " : "", el("button", { type: "button", style: "text-decoration:underline", onclick: () => find(w) }, w)])) : null), add);
     }));
   }
   const form = el("form", { className: "look", onsubmit(e) { e.preventDefault(); find(input.value); } }, input, el("button", { className: "big" }, "Look it up"));
-  return [el("h2", {}, "Look up any word"), el("p", { className: "example" }, "Add the words you like. They join your games and reviews."), form, out];
+  return [el("h2", {}, "Look up any word"), el("p", { className: "example" }, "Click ☆ to keep a word. It goes into your favourites, your games and your reviews."), form, out];
 }
 
 // ---------- Story lessons
 const storyCard = u => () => {
-  const say = [], hint = el("p", { role: "status" }, "Click a yellow word to see its meaning.");
+  const say = [], hint = el("p", { role: "status" }, "Click any word to see its meaning. Click ☆ to keep it.");
   const text = el("div", { className: "story" }, ...u.story.map(par => {
     const line = el("p");
     par.split(/(\[[^\]]+\])/).forEach(part => {
@@ -734,7 +1101,7 @@ const storyCard = u => () => {
       say.push(m ? m[1] : part);
       if (!m) return line.append(part);
       const w = u.words.find(x => x.word === m[2]);
-      line.append(el("button", { type: "button", onclick() { hint.replaceChildren(el("strong", {}, w.word), `: ${w.meaning}`); speak(w.word); } }, m[1]));
+      line.append(el("button", { type: "button", onclick(e) { const b = e.currentTarget.getBoundingClientRect(); wordCard(openCard(b.x + b.width / 2, b.y + b.height / 2), w); speak(w.word); } }, m[1]));
     });
     say.push(" ");
     return line;
@@ -769,11 +1136,12 @@ function newWords() {
   const fresh = [...order.slice(from), ...order.slice(0, from)].map(l => more[l].filter(w => !info.play.memory[w.word])).find(l => l.length);
   if (!fresh) return keepGoing();
   const w = shuffle(fresh).slice(0, 5);
-  start(`New words, ${w[0].level}`, [...w.flatMap(x => [card(x), meaningOf(x)]), ...shuffle([...w.map(gapFor), ...w.slice(0, 2).map(x => typed(x)), pairs(w.slice(0, 4))])], {}, newWords);
+  start(`New words, ${w[0].level}`, [...w.flatMap(x => [card(x), meaningOf(x)]), ...shuffle([...w.map(gapFor), ...w.slice(0, 2).map(x => typed(x)), pairs(w.slice(0, 4))])], { act: "new" }, newWords);
 }
 function known() {
   const met = course.filter((u, n) => doneOf(n) >= 2 || n < (info.play.done["course-jump"] || 0));
-  return [...(met.length ? met : [course[0]]).flatMap(u => u.words), ...metMore(), ...allWords()];
+  const list = [...(met.length ? met : [course[0]]).flatMap(u => u.words), ...metMore(), ...allWords()];
+  return list.filter((w, i) => list.findIndex(x => x.word === w.word) === i);
 }
 function keepGoing() {
   // Words you missed come first, then a random mix.
@@ -784,7 +1152,7 @@ function keepGoing() {
   start("Keep going", shuffle([...items, ...fixes, pairs(pick.slice(0, 4))]), {}, keepGoing);
 }
 function soundGame() {
-  start("Ship or sheep?", shuffle(PAIRS).slice(0, 10).map(p => { const [a, b] = shuffle(p); return choose("Which word do you hear?", () => talk(listen(a)), a, [b], { say: a, audioOnly: true }); }), {}, soundGame);
+  start("Ship or sheep?", shuffle(PAIRS).slice(0, 10).map(p => { const [a, b] = shuffle(p); return choose("Which word do you hear?", () => talk(listen(a)), a, [b], { say: a, audioOnly: true, ask: "Which word did you hear?" }); }), {}, soundGame);
 }
 function confetti() {
   const colours = ["#ffc93c", "#17694a", "#a82747", "#17245c", "#ffffff"];
@@ -798,13 +1166,14 @@ const GIFTS = { 1: "glasses", 2: "a bow tie", 4: "headphones", 7: "a party hat",
 async function chest(u) {
   try { info.play = await post("/api/lesson", { unit: u.id, number: 6, points: 20 }); }
   catch (e) { main.replaceChildren(el("p", { className: "error", role: "alert" }, e.message)); return; }
-  const n = course.indexOf(u), next = course[n + 1], levelDone = !next || next.level !== u.level;
+  const n = course.indexOf(u), next = course[n + 1], levelDone = !u.extra && (!next || next.extra || next.level !== u.level);
   L = {}; document.body.classList.add("playing"); level = null;
-  if (levelDone) return celebrate(u.level, next);
+  if (levelDone) return celebrate(u.level, next?.extra ? null : next);
   const gift = GIFTS[course.filter((x, n) => doneOf(n) >= 6).length];
   main.replaceChildren(el("div", { className: "end" }, buddy("happy"), el("h1", {}, gift ? `You found ${gift}!` : "You found 20 points!"),
     el("p", {}, gift ? "You also get 20 points. Your buddy is wearing the gift now." : "The chapter is finished. The story continues."),
-    el("button", { className: "big", type: "button", id: "go", onclick: leave }, "Continue the story")));
+    ...[teaser(next), el("button", { className: "big", type: "button", id: "go", onclick: () => next ? start(STEPS[0][1], courseLesson(next, n + 1, 0), { unit: next.id, number: 1, cast: castOf(next) }) : leave() }, next ? "Read the next chapter" : "Continue"),
+      next ? el("button", { className: "plain", type: "button", onclick: leave }, "Stop here") : null].filter(Boolean)));
   tone([523, 659, 784, 1047]); confetti(); document.getElementById("go").focus();
 }
 function celebrate(done, next) { // the whole cast comes to the party at the end of a level
@@ -848,7 +1217,7 @@ function rush() {
     if (left > 0 || over) return;
     over = true; clearInterval(timer);
     const before = info.play.best; let error = "";
-    try { info.play = await post("/api/lesson", { unit: null, number: 0, points: Math.min(20, score), rush: score, missed: [...new Set(missed)], known: [...new Set(got)].filter(x => !missed.includes(x)) }); } catch (e) { error = e.message; }
+    try { info.play = await post("/api/lesson", { unit: null, number: 0, points: Math.min(20, score), rush: score, act: "rush", missed: [...new Set(missed)], known: [...new Set(got)].filter(x => !missed.includes(x)) }); } catch (e) { error = e.message; }
     if (!L) return;
     const best = !error && score > before; if (best) confetti();
     main.replaceChildren(el("div", { className: "end" }, buddy("happy"), el("h1", {}, best ? "A new best score!" : "Time is up!"), el("p", { className: "score" }, score),
@@ -870,14 +1239,18 @@ function mistakeLesson() {
 }
 
 function start(name, list, save, again) {
-  L = { name, save, again, queue: list.map(make => ({ make, first: true })), total: list.length, done: 0, right: 0, asked: 0, combo: 0, missed: new Set(), known: new Set() };
+  L = { name, from: course.find(u => u.id === save.unit)?.title || name, save, again, queue: list.map(make => ({ make, first: true })), total: list.length, done: 0, right: 0, asked: 0, combo: 0, missed: new Set(), known: new Set(), errors: [], mended: [] };
+  toyCard?.remove();
   document.body.classList.add("playing");
   scrollTo(0, 0);
   step();
 }
 function stopAll() { speechSynthesis.cancel(); document.body.classList.remove("talking"); if (document.body.classList.contains("recording")) { mic.postMessage("stop").catch(() => {}); document.body.classList.remove("recording"); micLevel(0); } }
-function leave() { stopAll(); L?.stop?.(); L = null; document.body.classList.remove("playing"); load(); }
+function leave() {
+  if (L?.errors?.length && !document.querySelector(".end")) post("/api/lesson", { unit: null, number: 0, points: 0, errors: L.errors, missed: [...L.missed], mended: L.mended }).then(p => info.play = p).catch(() => {}); // mistakes stay, even when you stop early
+  stopAll(); L?.stop?.(); L = null; document.body.classList.remove("playing"); load(); }
 function step() {
+  toyCard?.remove();
   if (!L.queue.length) return finish();
   L.who = L.save.cast ? [...L.save.cast, null][L.turn = ((L.turn ?? -1) + 1) % (L.save.cast.length + 1)] : null;
   const item = L.queue[0], button = el("button", { className: "big", type: "button", id: "go", disabled: true });
@@ -901,6 +1274,8 @@ function step() {
       catch (e) { later = e.message; }
     }
     if (item.first && !res.free) {
+      if (res.right && item.make.mends) L.mended.push(item.make.mends);
+      if (!res.right && !item.make.mends) L.errors.push({ ask: (res.ask || main.querySelector(".speech")?.innerText || ex.heading).replace(/It starts with ".*?"\.\s*$/, "").replace(/\s+/g, " ").trim(), said: res.said || "", right: res.show, why: res.note || "", word: item.make.word || "", from: L.from });
       L.asked++; if (res.right) L.right++;
       if (item.make.word) L[res.right ? "known" : "missed"].add(item.make.word);
     }
@@ -931,18 +1306,19 @@ async function finish() {
   const jump = L.save.jump, passed = !jump || L.right >= L.asked * .8;
   const before = info.play, points = Math.min(40, 10 + L.right), all = L.right === L.asked && L.asked > 0;
   let play = null, error = "";
-  try { play = await post("/api/lesson", { unit: jump ? (passed ? "course-jump" : null) : L.save.unit || null, number: jump ? (passed ? jump : 0) : L.save.number || 0, points, missed: [...L.missed], known: [...L.known].filter(w => !L.missed.has(w)) }); info.play = play; }
+  try { play = await post("/api/lesson", { unit: jump ? (passed ? "course-jump" : null) : L.save.unit || null, number: jump ? (passed ? jump : 0) : L.save.number || 0, points, missed: [...L.missed], known: [...L.known].filter(w => !L.missed.has(w)), act: L.save.act || (all ? "perfect" : "lesson"), errors: L.errors, mended: L.mended }); info.play = play; }
   catch (e) { error = e.message; }
   if (!L) return;
   if (play && passed) { tone([523, 659, 784, 1047]); confetti(); }
   if (jump && play) level = null;
-  const button = el("button", { className: "big", type: "button", id: "go", onclick: () => !play ? finish() : L.again ? L.again() : leave() }, !play ? "Save again" : L.again ? "Keep going" : "Continue");
+  const after = play && nextStep(L.save);
+  const button = el("button", { className: "big", type: "button", id: "go", onclick: () => !play ? finish() : after ? after.go() : L.again ? L.again() : leave() }, !play ? "Save again" : after ? `Next: ${after.name}` : L.again ? "Keep going" : "Continue");
   main.replaceChildren(el("div", { className: "end" }, ...[buddy(passed ? "happy" : ""), el("h1", {}, jump ? (passed ? "You passed! The next level is open." : "Not yet. You need 8 of 10.") : all ? "Perfect lesson!" : "Lesson complete!"),
     play ? el("p", { className: "points" }, `You earned ${points} points`) : el("p", { className: "bad" }, error),
     play && milestone(before, play) ? el("p", { className: "milestone badge-text" }, milestone(before, play)) : null,
     L.asked ? el("p", {}, `${L.right} of ${L.asked} right the first time`) : null,
     play ? el("p", {}, play.streak > before.streak ? `Your streak is now ${plural(play.streak, "day")}!` : `Your streak: ${plural(play.streak, "day")}`) : null, button,
-    play && L.again ? el("button", { className: "plain", type: "button", onclick: leave }, "Stop") : null].filter(Boolean)));
+    play && (after || L.again) ? el("button", { className: "plain", type: "button", onclick: leave }, "Stop here") : null].filter(Boolean)));
   button.focus();
 }
 async function post(url, body) {
@@ -962,6 +1338,7 @@ addEventListener("keydown", e => {
 function draw() {
   document.querySelectorAll("nav button").forEach(b => b.dataset.page === page ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   const p = info.play;
+  document.querySelector(".phone").hidden = info.onPhone;
   document.querySelector(".logo").replaceChildren(buddy("still")); document.querySelector(".logo .buddy").style.width = "auto";
   document.querySelector(".stats").replaceChildren(el("span", {}, el("b", {}, `🔥 ${p.streak}`), "day streak"), el("span", {}, el("b", {}, `⭐ ${p.total}`), "points"));
   paint();
@@ -973,22 +1350,20 @@ async function load() {
     if (!r.ok) throw new Error(body.error);
     info = body;
     if (!course) {
-      const all = await (await fetch("/api/course")).json();
-      course = all.units; more = all.more;
-      for (const list of Object.values(more)) list.forEach(w => w.pool = list);
-      course.forEach(u => u.words.forEach(w => w.pool = course.filter(x => x.level === u.level).flatMap(x => x.words)));
+      await loadCourse();
     }
     if (!L) draw();
   } catch (e) {
     main.replaceChildren(el("p", { className: "error", role: "alert" }, e instanceof TypeError && !info ? "Talkback cannot open your files. Close it and open it again." : e.message));
   }
 }
-const calm = document.querySelector(".calm");
+const calm = document.getElementById("calm");
+document.querySelector(".phone").onclick = () => { page = "phone"; scrollTo(0, 0); load(); };
 function setCalm(on) { document.body.classList.toggle("still", on); calm.textContent = on ? "Play the moving picture" : "Pause the moving picture"; try { localStorage.setItem("still", on ? "1" : ""); } catch { /* only a preference */ } }
 calm.onclick = () => setCalm(!document.body.classList.contains("still"));
 try { setCalm(!!localStorage.getItem("still")); } catch { /* only a preference */ }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
-  page = b.dataset.page;
+  page = b.dataset.page; toyCard?.remove();
   scrollTo(0, 0); load();
 });
 // Show changes made in the chat, but never interrupt a lesson.

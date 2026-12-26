@@ -2,3 +2,4 @@ data/whisper.bin
 data/wordnet.db
 game.json
 __pycache__/
+chapters.json
