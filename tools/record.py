@@ -6,11 +6,11 @@ so=o.SessionOptions(); so.intra_op_num_threads=2
 K=Kokoro.from_session(o.InferenceSession(D+"voices/int8.onnx",so,providers=["CPUExecutionProvider"]),D+"voices/voices.bin"); F=[]; A_=A; 
 def make(x,us):
     one=" " not in x; v,l=("af_bella","en-us") if us else ("bf_emma","en-gb")
-    for full in (False,True):
+    for full in ((True,) if one else (False,True)): # the small voice adds extra sounds to single words
         if full and not F: F.append(Kokoro.from_session(o.InferenceSession(D+"voices/kokoro.onnx",so,providers=["CPUExecutionProvider"]),D+"voices/voices.bin"))
         for t in ((x+".",x) if one else (x,)):
             try:
-                a,sr=(F[0] if full else K).create(t,voice=v,speed=.8 if one else .92,lang=l); a=np.asarray(a).squeeze()
+                a,sr=(F[0] if full else K).create(t,voice=v,speed=(.95 if us else 1.05) if one else .92,lang=l); a=np.asarray(a).squeeze()
                 if a.ndim==1 and len(a)>sr*.25 and np.abs(a).max()>.02:
                     if one: # no long silence at the end
                         loud=np.where(np.abs(a)>np.abs(a).max()*.02)[0]; a=a[max(0,loud[0]-int(sr*.04)):loud[-1]+int(sr*.12)]

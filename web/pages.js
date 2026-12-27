@@ -20,12 +20,12 @@ pages.progress = function () {
   const p = info.play, lights = course.reduce((a, u, n) => a + Math.min(5, doneOf(n)), 0), strong = Object.values(p.memory).filter(m => m.step >= 3).length;
   const note = el("p", { role: "status", style: "margin-top:12px" }), box = el("textarea", { style: "min-height:96px;font-size:14px", placeholder: "Paste your progress code" });
   box.setAttribute("aria-label", "Progress code");
-  const code = () => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(webGame()))));
+  const code = () => btoa(Array.from(new TextEncoder().encode(JSON.stringify(webGame())), b => String.fromCharCode(b)).join("")); // one by one: a long list of arguments fails
   const copy = el("button", { className: "big", type: "button", async onclick() { let text = ""; try { text = code(); await navigator.clipboard.writeText(text); note.textContent = "Copied. Paste the code into a note, so you can use it on another phone or computer."; } catch { box.value = text; box.select(); note.textContent = "Copy the code from the box, and keep it in a note."; } } }, "Copy my progress code");
   let sure = false;
   const use = el("button", { className: "big white", type: "button", onclick() {
-    let g; try { g = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(box.value.trim()), c => c.charCodeAt(0)))); if (!g || typeof g.points !== "object" || typeof g.done !== "object" || !Array.isArray(g.own)) throw 0; } catch { note.textContent = "This code is not complete. Copy all of it and try again."; return; }
-    if (!sure) { sure = true; use.textContent = "Yes, replace my progress"; note.textContent = "This replaces the progress on this device. Click again if you are sure."; return; }
+    let g; try { g = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(box.value.trim()), c => c.charCodeAt(0)))); if (!g?.points || !g.done || !g.memory || typeof g.points !== "object" || typeof g.done !== "object" || !Array.isArray(g.own)) throw 0; } catch { note.textContent = "This code is not complete. Copy all of it and try again."; return; }
+    if (!sure) { sure = true; use.textContent = "Yes, replace my progress"; note.textContent = "This replaces the progress on this device. " + tap("Click again if you are sure."); return; }
     webSave(g); load(); scrollTo(0, 0);
   } }, "Use this code");
   return [...title("Your progress", WEB.works ? "Your progress is saved in this browser, on this device only." : "This browser does not save your progress. Turn off private browsing, or copy your progress code before you close the page."),
@@ -46,6 +46,11 @@ speak = async function (text, who, after) {
     if (played === false || mine !== voiceAsk) return;
   }
   speakSimple(text, who, after);
+};
+const plainListen = listenButton;
+listenButton = function (say) {
+  setTimeout(() => { const found = REC.index?.[settings.accent]?.[say.join("")]; if (found) getFile(found[0]).catch(() => {}); });
+  return plainListen(say);
 };
 const plainCard = wordCard;
 wordCard = function (card, w) { // the small dictionary is general: Claude can explain the word in its own sentence

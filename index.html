@@ -294,7 +294,7 @@ async function sayReal(keys, after) {
     if (mine === voiceAsk) speak(keys.at(-1).replace(/^(uk|us)-/, "").replace(/ slow$/, ""), "", after);
   }
 }
-function hush() { voiceAsk++; if (voiceNow) { voiceNow.pause(); voiceNow = null; } speechSynthesis.cancel(); document.body.classList.remove("talking"); }
+function hush() { voiceAsk++; loud?.off(); if (voiceNow) { voiceNow.pause(); voiceNow = null; } speechSynthesis.cancel(); document.body.classList.remove("talking"); }
 // Natural voices come from Talkback itself. If they are missing, the voice of the Mac speaks.
 async function speak(text, who, after) {
   if (text.startsWith("real:")) return sayReal(text.slice(5).split("|"), after);
@@ -383,10 +383,10 @@ function wordTable(list) {
 }
 // Real people say the sounds: [symbol, word on the card, recording, the vowel alone]. "a ship" is recorded with its article.
 const SOUNDS = {
-  british: { pack: "uk", vowels: [["iː", "tea", "tea", "ii"], ["ɪ", "milk", "milk", "ih"], ["e", "bed", "bed", "e"], ["æ", "hat", "hat", "ae"], ["ʌ", "sun", "sun", "A"], ["ɑː", "heart", "heart", "aa"], ["ɒ", "hot", "hot", "o"], ["ɔː", "door", "door", "oo"], ["ʊ", "book", "book", "ouh"], ["uː", "moon", "moon", "uu"], ["ɜː", "work", "work", "er"], ["ə", "again", "again", "uh"], ["eɪ", "rain"], ["aɪ", "light"], ["ɔɪ", "oil"], ["aʊ", "house"], ["əʊ", "nose"], ["ɪə", "near"], ["eə", "chair"]],
+  british: { pack: "uk", vowels: [["iː", "tea", "tea", "ii"], ["ɪ", "big", "big", "ih"], ["e", "bed", "bed", "e"], ["æ", "hat", "hat", "ae"], ["ʌ", "sun", "sun", "A"], ["ɑː", "heart", "heart", "aa"], ["ɒ", "hot", "hot", "o"], ["ɔː", "door", "door", "oo"], ["ʊ", "book", "book", "ouh"], ["uː", "moon", "moon", "uu"], ["ɜː", "work", "work", "er"], ["ə", "again"], ["eɪ", "rain"], ["aɪ", "light"], ["ɔɪ", "oil"], ["aʊ", "house"], ["əʊ", "nose"], ["ɪə", "near"], ["eə", "chair"]],
     consonants: [["θ", "mouth"], ["ð", "there"], ["ʃ", "fish"], ["ʒ", "television"], ["tʃ", "cheese"], ["dʒ", "job"], ["ŋ", "long"], ["v", "very"], ["w", "west"], ["r", "red"], ["l", "leg"], ["h", "hand"], ["j", "yes"], ["s", "sun"], ["z", "eyes"], ["f", "food"], ["p", "price"], ["b", "big"], ["t", "town"], ["d", "dog"], ["k", "key"], ["g", "good"], ["m", "man"], ["n", "now"]],
     pairs: [["a ship", "a sheep"], ["a cat", "a cup"], ["bed", "bad"], ["hat", "hot"], ["hat", "heart"], ["hot", "heart"], ["light", "right"], ["hair", "air"], ["foot", "food"], ["tea", "tree"], ["near", "beer"], ["chair", "hair"], ["leg", "egg"], ["bed", "red"], ["head", "hand"]] },
-  american: { pack: "us", vowels: [["i", "sheep", "sheep", "ii"], ["ɪ", "ship", "ship", "ih"], ["ɛ", "bed", "bed", "e"], ["æ", "cat", "cat", "ae"], ["ʌ", "cup", "cup", "A"], ["ɑ", "hot", "hot", "aa"], ["ʊ", "book", "book", "ouh"], ["u", "shoe", "shoe", "uu"], ["ɝ", "bird"], ["ə", "about", "about", "uh"], ["eɪ", "day"], ["aɪ", "time"], ["ɔɪ", "boy"], ["aʊ", "now"], ["oʊ", "home"], ["ɔr", "door"], ["ɪr", "near"], ["ɛr", "chair"], ["ɑr", "car"]],
+  american: { pack: "us", vowels: [["i", "sheep", "sheep", "ii"], ["ɪ", "ship", "ship", "ih"], ["ɛ", "bed", "bed", "e"], ["æ", "cat", "cat", "ae"], ["ʌ", "cup", "cup", "A"], ["ɑ", "hot", "hot", "aa"], ["ʊ", "book", "book", "ouh"], ["u", "shoe", "shoe", "uu"], ["ɝ", "bird"], ["ə", "about"], ["eɪ", "day"], ["aɪ", "time"], ["ɔɪ", "boy"], ["aʊ", "now"], ["oʊ", "home"], ["ɔr", "door"], ["ɪr", "near"], ["ɛr", "chair"], ["ɑr", "car"]],
     consonants: [["θ", "think"], ["ð", "mother"], ["ʃ", "shoe"], ["ʒ", "vision"], ["tʃ", "chair"], ["dʒ", "job"], ["ŋ", "sing"], ["v", "very"], ["w", "west"], ["r", "red"], ["l", "light"], ["h", "hat"], ["j", "yes"], ["s", "see"], ["z", "eyes"], ["f", "five"], ["p", "pen"], ["b", "bad"], ["t", "tea"], ["d", "dog"], ["k", "key"], ["g", "go"], ["m", "man"], ["n", "nose"]],
     pairs: [["ship", "sheep"], ["fill", "feel"], ["bed", "bad"], ["men", "man"], ["cat", "cut"], ["hat", "hut"], ["walk", "work"], ["think", "sink"], ["three", "tree"], ["vest", "west"], ["very", "berry"], ["light", "right"], ["glass", "grass"], ["share", "chair"], ["price", "prize"], ["ice", "eyes"], ["cap", "cup"], ["not", "note"], ["back", "bag"], ["hair", "air"]] },
 };
@@ -502,7 +502,7 @@ function questBox() {
     try { info.play = await post("/api/lesson", { unit: null, number: 0, points: 25, act: "quests" }); tone([523, 659, 784, 1047]); confetti(); draw(); } catch (e) { b.disabled = false; b.textContent = "Try again"; }
   } }, "Open today's prize: 25 points and 5 gems");
   return el("section", { className: "quests" }, el("h2", {}, "Today's quests"),
-    el("ul", {}, ...list.map(([text, part]) => { const n = Math.min(1, part(p)), row = panes(n); row.setAttribute("role", "img"); row.setAttribute("aria-label", `${Math.round(n * 100)}% done`); return el("li", { className: n >= 1 ? "did" : "" }, el("span", { className: "pip" }), el("span", {}, text), n >= 1 ? el("span", {}, "Done") : row); })),
+    el("ul", {}, ...list.map(([text, part]) => { const n = Math.min(1, part(p)), row = panes(n); row.setAttribute("role", "img"); row.setAttribute("aria-label", `${Math.round(n * 100)}% done`); return el("li", { className: n >= 1 ? "did" : "" }, el("span", { className: "pip" }), el("span", {}, tap(text)), n >= 1 ? el("span", {}, "Done") : row); })),
     done === list.length && !got ? el("div", { className: "row" }, b) : null, got ? el("p", {}, "You got your prize. New quests come tomorrow.") : null);
 }
 // The step after this one, so you can go on at once.
@@ -609,7 +609,31 @@ function chapterNotes(u) {
     el("ul", {}, ...u.words.map(w => el("li", {}, el("div", {}, el("strong", {}, upper(w.word)), el("p", {}, w.meaning), hearButtons(w)), starButton(w, u.title)))));
   document.body.append(d); d.showModal();
 }
-const goStep = (u, n, i) => i === 5 ? chest(u) : start(STEPS[i][1], courseLesson(u, n, i), { unit: u.id, number: i + 1, cast: castOf(u) });
+const goStep = (u, n, i, old = null) => {
+  if (i === 5) return chest(u);
+  const seed = old?.seed ?? Math.floor(Math.random() * 2 ** 31);
+  let list, x = seed;
+  dice = () => { x = x + 0x6D2B79F5 | 0; let t = Math.imul(x ^ x >>> 15, 1 | x); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  try { list = courseLesson(u, n, i); } finally { dice = Math.random; }
+  const save = { unit: u.id, number: i + 1, cast: castOf(u), seed };
+  start(STEPS[i][1], list, save, null, old?.total === list.length ? old : null);
+};
+// The place in a lesson is kept in the browser, so a reload or the Back button does not lose it.
+const PLACE = "talkback-lesson";
+function keepPlace() {
+  if (!L?.list || L.save.seed === undefined) return;
+  const { unit, number, seed } = L.save, { total, done, right, asked, combo, errors, mended } = L;
+  try { localStorage.setItem(PLACE, JSON.stringify({ unit, number, seed, total, done, right, asked, combo, errors, mended, missed: [...L.missed], known: [...L.known], queue: L.queue.map(q => [L.list.indexOf(q.make), q.first]), at: Date.now() })); } catch { /* private window: the lesson still works */ }
+}
+function forgetPlace() { try { localStorage.removeItem(PLACE); } catch { /* nothing was saved */ } }
+function backToPlace() { // true when a lesson of the last two hours goes on
+  try {
+    const old = JSON.parse(localStorage.getItem(PLACE)), n = course.findIndex(u => u.id === old?.unit);
+    if (n < 0 || Date.now() - old.at > 72e5 || !old.done || (info.play.done[old.unit] || 0) < old.number - 1) { forgetPlace(); return false; }
+    goStep(course[n], n, old.number - 1, old);
+    return true;
+  } catch { L = null; document.body.classList.remove("playing"); forgetPlace(); return false; }
+}
 const pages = {
   today() {
     if (!info.words.length) return title("No words yet", "Your five words come with your morning practice. Start it in Claude, then come back here.");
@@ -617,7 +641,7 @@ const pages = {
     return [
       ...title("Today's five words", old
         ? `These are from ${info.wordsDate || "an earlier day"}. New words come with your morning practice in Claude.`
-        : `${info.today}. Click a word to hear it. Say the big part more strongly.`),
+        : `${info.today}. ${tap("Click")} a word to hear it. Say the big part more strongly.`),
       el("ul", { className: "words" }, ...info.words.map(w => el("li", {},
         el("div", {}, sound(w)),
         el("div", {}, el("p", { className: "word" }, w.word), el("p", {}, w.meaning),
@@ -695,7 +719,7 @@ const pages = {
       game("sprout", "New words", `As many as you like. You have met ${metMore().length} of these ${Object.values(more).flat().length}.`, newWords),
       game("infinity", "Keep going", "All the exercises, mixed. Stop when you like.", () => keepGoing()),
       game("message-circle", "Say it clearly", "Cut extra words, choose the clearer sentence and put ideas in order.", clearGame),
-      game("search", "Find the mistake", "One word in each sentence is wrong. Click it.", spotGame),
+      game("search", "Find the mistake", tap("One word in each sentence is wrong. Click it."), spotGame),
       game("puzzle", "Light the word", "Spell the missing word, letter by letter.", spellGame),
       canSpeak() ? game("mic", "Speak up", "Listen to a sentence and say it. Talkback listens to you.", speakGame) : null,
       game("ear", "Ship or sheep?", "Two words sound almost the same. Which one do you hear?", soundGame),
@@ -712,7 +736,7 @@ const pages = {
       } }, el("b", {}, ipa), word);
       b.setAttribute("aria-label", `Listen to the sound in "${word}"`); return b;
     }));
-    return [...title("The sounds of English", "Click a sound. You hear the word slowly, then at normal speed. Say it aloud after each one."),
+    return [...title("The sounds of English", tap("Click a sound. You hear the word slowly, then at normal speed. Say it aloud after each one.")),
       el("div", { className: "row", style: "margin:0" }, accentPicker(), el("button", { className: "big", type: "button", onclick: soundGame }, "Play Ship or sheep?")),
       el("h2", {}, "Vowels"), el("p", { style: "margin-bottom:16px" }, "Simple vowels also start with the sound alone."), grid(vowels), el("h2", {}, "Consonants"), grid(consonants),
       el("p", { className: "example", style: "margin-top:32px" }, `Real people recorded these sounds. Words: ${american ? "Dvortygirl (CC BY-SA 3.0)" : "Judith Franck, Shtooka (CC BY 3.0 US)"}. Vowels alone: Denelson83 (CC BY-SA 3.0)${american ? "" : " and RoachPeter (CC BY-SA 4.0)"}. From Wikimedia Commons, shortened and slowed down for Talkback.`)];
@@ -746,6 +770,9 @@ const pages = {
   }
 };
 
+// American and British spelling are both right when you type or say a word.
+const SPELLING = { apologize: "apologise", realize: "realise", recognize: "recognise", jeopardize: "jeopardise", galvanize: "galvanise", rumor: "rumour", candor: "candour", skeptical: "sceptical", somber: "sombre", pry: "prise" };
+const oneSpelling = s => s.replace(/[a-z]+/g, w => Object.hasOwn(SPELLING, w) ? SPELLING[w] : w);
 const clean = s => s.toLowerCase().replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ").trim();
 function distance(a, b) {
   let row = [...Array(b.length + 1).keys()];
@@ -757,7 +784,8 @@ function distance(a, b) {
   return row[b.length];
 }
 // ---------- Lessons
-const shuffle = list => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let dice = Math.random; // while a lesson is built, a seed decides, so the same lesson can be built again
+const shuffle = list => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(dice() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const upper = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 const short = w => w.meaning.replace(/\s*\(.*?\)/g, "") || w.meaning; // notes in brackets can give the word away
 const allWords = () => [...info.units.flatMap(u => u.words), ...info.play.own];
@@ -1029,7 +1057,7 @@ const typed = (v, review) => typedTask(vary(v), review), typedTask = (w, review)
   let tries = 0;
   return { heading: "Write the missing word", node: el("div", {}, talk(...clue(w), review ? null : el("p", { className: "example" }, `It starts with "${w.word[0]}".`)), input), focus: input, giveUp: true, review: review && w.word,
     check(gaveUp) {
-      const said = clean(input.value).replace(/^(to|a|an|the) /, ""), target = clean(w.word), right = !gaveUp && said === target;
+      const said = oneSpelling(clean(input.value)).replace(/^(to|a|an|the) /, ""), target = clean(w.word), right = !gaveUp && said === target;
       if (!right && !gaveUp && ++tries < 2) {
         input.select();
         return { again: target.length > 4 && distance(said, target) <= 2 ? "Very close. Check the spelling." : "Not this one. Try once more." };
@@ -1080,7 +1108,7 @@ window.micLevel = v => { document.documentElement.style.setProperty("--lv", v); 
 const plainWords = s => s.toLowerCase().replace(/[’]/g, "'").replace(/-/g, " ").replace(/[^a-z0-9' ]/g, "").split(/\s+/).filter(Boolean);
 function micBox(onText) {
   let on = false, busy = false, clock = null;
-  const note = el("p", { role: "status" }, "Click the microphone and speak.");
+  const note = el("p", { role: "status" }, tap("Click the microphone and speak."));
   const b = el("button", { className: "micbutton", type: "button" }, icon("mic"));
   const set = (recording, text) => { on = recording; b.classList.toggle("on", on); document.body.classList.toggle("recording", on); b.replaceChildren(icon(on ? "square" : "mic")); b.setAttribute("aria-label", on ? "Stop recording" : "Start recording"); note.textContent = text; if (!on) micLevel(0); clearInterval(clock); };
   b.setAttribute("aria-label", "Start recording");
@@ -1088,7 +1116,7 @@ function micBox(onText) {
     if (busy) return;
     busy = true;
     try {
-      if (!on) { hush(); await mic.postMessage("start"); set(true, "I'm listening. Click again when you finish.");
+      if (!on) { hush(); await mic.postMessage("start"); set(true, tap("I'm listening. Click again when you finish."));
         let left = 85; // the recording may last 90 seconds, so it is sent just before that
         clock = setInterval(() => {
           if (!b.isConnected) return clearInterval(clock);
@@ -1100,7 +1128,7 @@ function micBox(onText) {
         const r = await fetch("/api/speech", { method: "POST", headers: { "Content-Type": "audio/wav" }, body: Uint8Array.from(atob(sound), c => c.charCodeAt(0)) }), body = await r.json();
         if (!r.ok) throw new Error(body.error);
         if (!b.isConnected) return;
-        note.textContent = body.text ? "Click to say it again." : "I didn't hear any words. Try again, a little louder.";
+        note.textContent = body.text ? tap("Click to say it again.") : "I didn't hear any words. Try again, a little louder.";
         if (body.text) onText(body.text);
       }
     } catch (e) { set(false, String(e.message || e)); }
@@ -1109,7 +1137,7 @@ function micBox(onText) {
   return el("div", { className: "mic" }, b, note);
 }
 function compare(target, said) { // which words of the sentence were heard, in order
-  const show = target.split(/\s+/), a = show.map(w => plainWords(w).join("")), b = plainWords(said);
+  const show = target.split(/\s+/), a = show.map(w => oneSpelling(plainWords(w).join(""))), b = plainWords(oneSpelling(said.toLowerCase()));
   const t = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
   for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) t[i][j] = a[i] === b[j] ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
   const hit = []; let i = 0, j = 0;
@@ -1203,7 +1231,7 @@ function notebook() {
   const p = info.play, open = p.errors.filter(e => !e.mended), chat = info.mistakes.length, met = [...course.filter(u => (p.done[u.id] || 0) >= 2).flatMap(u => u.words), ...metMore()];
   const tab = (id, text) => { const b = el("button", { type: "button", onclick() { noteTab = id; draw(); } }, text); b.setAttribute("aria-pressed", noteTab === id); return b; };
   const body = {
-    stars: () => !p.own.length ? [el("p", {}, "No favourites yet. Click any word in a story or a conversation to see its meaning, then click the star to keep it here.")] : [
+    stars: () => !p.own.length ? [el("p", {}, tap("No favourites yet. Click any word in a story or a conversation to see its meaning, then click the star to keep it here."))] : [
       el("div", { className: "row", style: "margin:0 0 20px" }, el("button", { className: "big", type: "button", onclick: () => starLesson() }, "Practise my favourites")),
       el("div", { className: "starred" }, ...[...p.own].reverse().map(w => el("div", {}, el("div", { style: "display:flex;justify-content:space-between;align-items:center" }, sound(w), starButton(w, w.seen)),
         el("p", { className: "word" }, w.word), el("p", {}, w.meaning), w.example ? el("p", { className: "example" }, w.example) : null, hearButtons(w), w.seen ? el("p", { className: "example" }, `From "${w.seen}"${w.date ? `, ${day(w.date)}` : ""}`) : null, memoryDots(w.word))))],
@@ -1427,7 +1455,7 @@ function converse(who, topic, mission) {
     }).catch(() => review.remove());
     const best = fixes.slice(-3), mark = !error && milestone(before, info.play);
     main.replaceChildren(el("div", { className: "end" }, face(who, "happy"), el("h1", {}, !mission ? `${name} enjoyed talking to you` : won() ? "Mission complete" : `You reached ${reached.size} of 3 goals`), mission ? el("ol", { className: "goals" }, ...mission.goals.map((g, i) => el("li", {}, el("i", { className: reached.has(i + 1) ? "on" : "" }), g))) : null, review,
-      error ? el("p", { className: "bad" }, error) : el("p", { className: "points" }, `You earned ${points()} points and ${plural(info.play.newGems, "gem")}`), mark ? el("p", { className: "milestone" }, mark) : null,
+      error ? el("p", { className: "bad" }, error) : el("p", { className: "points" }, `You earned ${plural(points(), "point")} and ${plural(info.play.newGems, "gem")}`), mark ? el("p", { className: "milestone" }, mark) : null,
       el("p", {}, `You said ${plural(mine, "thing")}.${used.size ? ` You used: ${[...used].join(", ")}.` : ""}`),
       best.length ? el("div", { style: "text-align:left" }, el("h2", {}, "Remember these"), ...best.map(f => el("p", { className: "fix", style: "max-width:none;margin-bottom:8px" }, el("strong", {}, f.better), f.why ? ` ${f.why}` : ""))) : null,
       el("button", { className: "big", type: "button", id: "go", onclick: () => mission ? briefing(mission) : converse(who, topic) }, mission ? "Try it again" : "Talk again"), el("button", { className: "plain", type: "button", onclick: leave }, "Stop")));
@@ -1458,10 +1486,25 @@ function dictionary() {
     }));
   }
   const form = el("form", { className: "look", onsubmit(e) { e.preventDefault(); find(input.value); } }, input, el("button", { className: "big" }, "Look it up"));
-  return [el("h2", {}, "Look up any word"), el("p", { className: "example" }, "Click the star to keep a word. It goes into your favourites, your games and your reviews."), form, out];
+  return [el("h2", {}, "Look up any word"), el("p", { className: "example" }, tap("Click the star to keep a word. It goes into your favourites, your games and your reviews.")), form, out];
 }
 
 // ---------- Story lessons
+// One button starts and stops the story. While the sound is loading, it says so.
+let loud = null; // the story button that is on
+new MutationObserver(() => { if (document.body.classList.contains("talking")) loud?.on(); }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+function listenButton(say) {
+  const b = el("button", { className: "big", type: "button" }), show = (sign, text) => b.replaceChildren(icon(sign), text);
+  const off = () => { if (loud?.b === b) loud = null; show("volume-2", "Listen to the story"); };
+  off();
+  b.onclick = () => {
+    if (loud?.b === b) return hush(); // hush also turns the button off
+    show("pause", tap("Loading… Click to stop"));
+    speak(say.join(""), "", off);
+    loud = { b, off, on: () => show("pause", "Stop") };
+  };
+  return b;
+}
 const storyCard = u => () => {
   const say = [], hint = el("p", { role: "status" }, tap("Click any word to see its meaning. Click the star to keep it."));
   const text = el("div", { className: "story" }, ...u.story.map(par => {
@@ -1477,7 +1520,7 @@ const storyCard = u => () => {
     return line;
   }));
   return { heading: u.title, how: "Read the story, then press Continue. Questions come next.", label: "Continue", check: () => ({ skip: true }), hint,
-    node: el("div", { className: "storybox" }, el("div", { className: "scene-cast" }, ...castOf(u).map(c => el("figure", {}, face(c), el("figcaption", {}, c === "Voss" ? "The mayor" : c)))), text, el("button", { className: "big", type: "button", onclick: () => speak(say.join("")) }, "Listen to the story")) };
+    node: el("div", { className: "storybox" }, el("div", { className: "scene-cast" }, ...castOf(u).map(c => el("figure", {}, face(c), el("figcaption", {}, c === "Voss" ? "The mayor" : c)))), text, listenButton(say)) };
 };
 const decide = c => ready => {
   let picked = null;
@@ -1589,7 +1632,7 @@ function rush() {
   L = { stop() { over = true; clearInterval(timer); } };
   document.body.classList.add("playing"); scrollTo(0, 0);
   const close = el("button", { type: "button", onclick: leave }, icon("x")); close.setAttribute("aria-label", "Leave this game");
-  const bar = el("div", { className: "track" }, el("i")), points = el("p", { className: "score" }, "0"), stage = el("div", { className: "stage" }), how = el("p", { className: "lead how" }, "Which word is missing? Click it. The clock starts after your first answer.");
+  const bar = el("div", { className: "track" }, el("i")), points = el("p", { className: "score" }, "0"), stage = el("div", { className: "stage" }), how = el("p", { className: "lead how" }, tap("Which word is missing? Click it. The clock starts after your first answer."));
   main.replaceChildren(el("div", { className: "top" }, close, bar), points, how, stage);
   function next() {
     let w; do w = pool[Math.floor(Math.random() * pool.length)]; while (w.word === target?.word); target = w = vary(w);
@@ -1599,7 +1642,7 @@ function rush() {
       b.onclick = () => {
         if (over || stage.dataset.wait) return;
         const right = word === w.word;
-        if (!going) { going = true; how.textContent = "Which word is missing? Click it. A wrong word costs 3 seconds."; }
+        if (!going) { going = true; how.textContent = tap("Which word is missing? Click it. A wrong word costs 3 seconds."); }
         say.querySelector(".speech").replaceChildren(...clue(w, w.word, "full yes"));
         b.classList.add(right ? "yes" : "no"); tone(right ? [600 + Math.min(score, 20) * 30] : [200]);
         if (right) { points.textContent = ++score; got.push(w.word); } else { left = Math.max(0, left - 3); missed.push(w.word); [...stage.querySelectorAll(".option")].find(x => x.textContent === w.word)?.classList.add("yes"); }
@@ -1619,7 +1662,7 @@ function rush() {
     if (!L) return;
     const best = !error && score > before; if (best) confetti();
     main.replaceChildren(el("div", { className: "end" }, buddy("happy"), el("h1", {}, best ? "A new best score" : "Time is up"), el("p", { className: "score" }, score),
-      error ? el("p", { className: "bad" }, error) : el("p", { className: "points" }, `You earned ${Math.min(20, score)} points and ${plural(info.play.newGems, "gem")}`),
+      error ? el("p", { className: "bad" }, error) : el("p", { className: "points" }, `You earned ${plural(Math.min(20, score), "point")} and ${plural(info.play.newGems, "gem")}`),
       el("button", { className: "big", type: "button", id: "go", onclick: rush }, "Play again"), el("button", { className: "plain", type: "button", onclick: leave }, "Stop")));
     document.getElementById("go").focus();
   }, 250);
@@ -1641,7 +1684,7 @@ function boats() {
     if (over) return;
     let w; do w = pool[Math.floor(Math.random() * pool.length)]; while (w.word === target?.word && pool.length > 1); target = w = vary(w);
     sentence("?"); sea.replaceChildren();
-    how.textContent = first ? "Which word is missing? Click the boat that carries it. The boats wait for you this time." : "Click the boat with the missing word before it sails away.";
+    how.textContent = tap(first ? "Which word is missing? Click the boat that carries it. The boats wait for you this time." : "Click the boat with the missing word before it sails away.");
     const high = sea.clientHeight, wide = sea.clientWidth, speed = lively() && !first ? wide / Math.max(4.5, 11 - score * .35) : 0;
     ships = shuffle([w, ...wrongWords(w, 2).map(word => ({ word }))]).map((o, i) => {
       const b = el("button", { className: "sail", type: "button" }), size = innerWidth < 760 ? 132 : 168, left = i % 2 === 1;
@@ -1873,9 +1916,10 @@ function mistakeLesson() {
   });
 }
 
-function start(name, list, save, again) {
+function start(name, list, save, again, old = null) {
   stay = false;
-  L = { name, from: course.find(u => u.id === save.unit)?.title || name, save, again, queue: list.map(make => ({ make, first: true })), total: list.length, done: 0, right: 0, asked: 0, combo: 0, missed: new Set(), known: new Set(), errors: [], mended: [] };
+  L = { name, from: course.find(u => u.id === save.unit)?.title || name, save, again, queue: list.map(make => ({ make, first: true })), total: list.length, done: 0, right: 0, asked: 0, combo: 0, missed: new Set(), known: new Set(), errors: [], mended: [], list };
+  if (old) Object.assign(L, { done: old.done, right: old.right, asked: old.asked, combo: old.combo, errors: old.errors, mended: old.mended, missed: new Set(old.missed), known: new Set(old.known), queue: old.queue.map(([i, first]) => { if (!list[i]) throw new Error("another lesson"); return { make: list[i], first }; }) });
   toyCard?.remove();
   document.body.classList.add("playing");
   scrollTo(0, 0);
@@ -1884,6 +1928,7 @@ function start(name, list, save, again) {
 function stopAll() { hush(); if (document.body.classList.contains("recording")) { mic.postMessage("stop").catch(() => {}); document.body.classList.remove("recording"); micLevel(0); } }
 function leave() {
   let early = null;
+  forgetPlace();
   if (L?.errors?.length && !document.querySelector(".end")) early = post("/api/lesson", { unit: null, number: 0, points: 0, errors: L.errors, missed: [...L.missed], mended: L.mended }).then(p => info.play = p).catch(() => {}); // mistakes stay, even when you stop early
   stopAll();
   const saving = L?.stop?.();
@@ -1892,6 +1937,7 @@ function leave() {
 }
 function step() {
   toyCard?.remove(); hush(); // the page before this one must not go on speaking
+  keepPlace();
   if (!L.queue.length) return finish();
   L.who = L.save.cast ? [...L.save.cast, null][L.turn = ((L.turn ?? -1) + 1) % (L.save.cast.length + 1)] : null;
   const item = L.queue[0], button = el("button", { className: "big", type: "button", id: "go", disabled: true });
@@ -1955,7 +2001,7 @@ async function finish() {
   const jump = L.save.jump, passed = !jump || L.right >= L.asked * .8;
   const before = info.play, points = Math.min(40, 10 + L.right), all = L.right === L.asked && L.asked > 0;
   let play = null, error = "";
-  try { play = await post("/api/lesson", { unit: jump ? (passed ? "course-jump" : null) : L.save.unit || null, number: jump ? (passed ? jump : 0) : L.save.number || 0, points, missed: [...L.missed], known: [...L.known].filter(w => !L.missed.has(w)), act: L.save.act || (all ? "perfect" : "lesson"), errors: L.errors, mended: L.mended }); info.play = play; }
+  try { play = await post("/api/lesson", { unit: jump ? (passed ? "course-jump" : null) : L.save.unit || null, number: jump ? (passed ? jump : 0) : L.save.number || 0, points, missed: [...L.missed], known: [...L.known].filter(w => !L.missed.has(w)), act: L.save.act || (all ? "perfect" : "lesson"), errors: L.errors, mended: L.mended }); info.play = play; forgetPlace(); }
   catch (e) { error = e.message; }
   if (!L) return;
   if (play && passed) { tone([523, 659, 784, 1047]); confetti(); }
@@ -1963,7 +2009,7 @@ async function finish() {
   const after = play && nextStep(L.save);
   const button = el("button", { className: "big", type: "button", id: "go", onclick: () => !play ? finish() : after ? after.go() : L.again ? L.again() : leave() }, !play ? "Save again" : after ? `Next: ${after.name}` : L.again ? "Keep going" : "Continue");
   main.replaceChildren(el("div", { className: "end" }, ...[buddy(passed ? "happy" : ""), el("h1", {}, jump ? (passed ? "You passed. The next level is open" : "Not yet. You need 8 of 10") : all ? "A perfect lesson" : "Lesson complete"),
-    play ? el("p", { className: "points" }, `You earned ${points} points and ${plural(play.newGems, "gem")}`) : el("p", { className: "bad" }, error),
+    play ? el("p", { className: "points" }, `You earned ${plural(points, "point")} and ${plural(play.newGems, "gem")}`) : el("p", { className: "bad" }, error),
     play && milestone(before, play) ? el("p", { className: "milestone" }, milestone(before, play)) : null,
     L.asked ? el("p", {}, `${L.right} of ${L.asked} right the first time`) : null,
     play ? el("p", {}, play.streak > before.streak ? `Your streak is now ${plural(play.streak, "day")}` : `Your streak: ${plural(play.streak, "day")}`) : null, button,
@@ -2000,6 +2046,7 @@ function draw() {
   paint();
   main.replaceChildren(...(page === "learn" ? pages.learn() : [el("div", { className: "sheet" }, ...pages[page]())]));
 }
+let opened = false;
 async function load() {
   try {
     const r = await fetch("/api/data"), body = await r.json();
@@ -2009,7 +2056,7 @@ async function load() {
     if (!course) {
       await loadCourse();
     }
-    if (!L && !stay) draw();
+    if (!L && !stay) { const first = !opened; opened = true; if (!first || !backToPlace()) draw(); }
   } catch (e) {
     if (stay) return;
     main.replaceChildren(el("p", { className: "error", role: "alert" }, e instanceof TypeError && !info ? "Talkback cannot open your files. Close it and open it again." : e.message));
@@ -2021,7 +2068,7 @@ document.querySelector(".phone").onclick = () => { page = "phone"; stay = false;
 const nightNow = matchMedia("(prefers-color-scheme: dark)"), lookButton = document.getElementById("look"), accentButton = document.getElementById("accent");
 let settings = { look: "auto", still: false, accent: "british" };
 function nameButtons(dark) {
-  accentButton.replaceChildren(icon("volume-2"), settings.accent === "american" ? "American voices" : "British voices"); accentButton.title = "Click to change the accent";
+  accentButton.replaceChildren(icon("volume-2"), settings.accent === "american" ? "American voices" : "British voices"); accentButton.title = tap("Click to change the accent");
   lookButton.replaceChildren(icon(dark ? "sun" : "moon"), dark ? "Light mode" : "Dark mode");
   calm.replaceChildren(icon(settings.still ? "play" : "pause"), settings.still ? "Play the scene" : "Pause the scene");
 }

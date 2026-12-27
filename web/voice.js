@@ -1,10 +1,18 @@
 // The recorded voice of the teacher. Everything else is read by the voice of the phone or computer.
-const REC = { index: null, sounds: new Map(), context: null, now: null };
+const REC = { index: null, sounds: new Map(), files: new Map(), context: null, now: null };
 function wakeSound() { try { REC.context ||= new (window.AudioContext || window.webkitAudioContext)(); if (REC.context.state !== "running") REC.context.resume(); } catch { /* then the device reads */ } }
 for (const e of ["pointerdown", "touchend", "keydown"]) addEventListener(e, wakeSound, { capture: true, passive: true }); // phones allow sound only after a touch
+function getFile(name) { // the story opens: its sound starts to load before anybody asks for it
+  if (!REC.files.has(name)) {
+    const p = fetch(`audio/${name}.mp4`).then(r => { if (!r.ok) throw new Error("no sound"); return r.arrayBuffer(); });
+    REC.files.set(name, p); p.catch(() => REC.files.delete(name));
+    if (REC.files.size > 3) REC.files.delete(REC.files.keys().next().value);
+  }
+  return REC.files.get(name);
+}
 function pack(name) {
   if (!REC.sounds.has(name)) {
-    const p = fetch(`audio/${name}.mp4`).then(r => { if (!r.ok) throw new Error("no sound"); return r.arrayBuffer(); }).then(b => new Promise((ok, no) => REC.context.decodeAudioData(b, ok, no)));
+    const p = getFile(name).then(b => new Promise((ok, no) => REC.context.decodeAudioData(b.slice(0), ok, no))); // decoding empties the buffer, so it gets a copy
     REC.sounds.set(name, p); p.catch(() => REC.sounds.delete(name));
     if (REC.sounds.size > 6) REC.sounds.delete(REC.sounds.keys().next().value);
   }

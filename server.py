@@ -7,6 +7,7 @@ Only this Mac can reach it, and a phone on the same Wi-Fi when the user turns th
 import datetime as dt
 import hashlib
 import hmac
+import io
 import json
 import os
 import random
@@ -20,6 +21,7 @@ import sys
 import tempfile
 import threading
 import urllib.parse
+import wave
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -266,11 +268,48 @@ def start_speaker(folder):
     return p
 
 
+WORDS = {}
+
+
+def checked_word(folder, text, accent):
+    """The recording of a course word that was checked, as a WAV, or None. Sentences are not in here."""
+    data = os.path.join(folder, "app/data", "recordings-uk" if accent == "british" else "recordings-us")
+    if accent not in WORDS:
+        WORDS[accent] = {}
+        for name in sorted(os.listdir(data)) if os.path.isdir(data) else []:
+            if name.endswith(".json"):
+                with open(os.path.join(data, name), encoding="utf-8") as f:
+                    for words, start, length in json.load(f):
+                        if words[-1:] not in ".!?\"”' ":
+                            WORDS[accent].setdefault(words, (name[:-5] + ".wav", start, length))
+    if text not in WORDS[accent]:
+        return None
+    name, start, length = WORDS[accent][text]
+    with wave.open(os.path.join(data, name), "rb") as f:
+        rate = f.getframerate()
+        f.setpos(int(start * rate))
+        sound = f.readframes(int(length * rate))
+    out = io.BytesIO()
+    with wave.open(out, "wb") as f:
+        f.setnchannels(1)
+        f.setsampwidth(2)
+        f.setframerate(rate)
+        f.writeframes(sound)
+    return out.getvalue()
+
+
 def read_aloud(folder, who, text, accent="british"):
     """A recording of one sentence. The last few hundred are kept, so words you hear often start at once."""
+    if not who:
+        try:
+            checked = checked_word(folder, text, accent)
+        except (OSError, ValueError, wave.Error):
+            checked = None  # then the voice says the word now
+        if checked:
+            return checked
     voice, speed = VOICES[accent][who]
-    if " " not in text:  # one word alone: slowly, and as a whole sentence, or the voice hurries
-        text, speed = text.rstrip(".") + ("" if text[-1:] in "?!" else "."), .8
+    if " " not in text:  # one word alone, as a whole sentence. Slower than this, the voice adds sounds that are not in the word
+        text, speed = text.rstrip(".") + ("" if text[-1:] in "?!" else "."), 1.05 if accent == "british" else .95
     store = os.path.join(tempfile.gettempdir(), "talkback-voices")
     os.makedirs(store, exist_ok=True)
     path = os.path.join(store, hashlib.sha256(f"{voice} {speed} {text}".encode()).hexdigest() + ".wav")

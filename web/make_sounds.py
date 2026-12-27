@@ -11,6 +11,14 @@ import numpy as np
 
 APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW, OUT, RATE = os.path.join(APP, "data/sounds/raw"), os.path.join(APP, "sounds"), 32000
+SLOW = .78  # slower than this, the voice stops sounding like a person
+START = {"uk-dog": .165}  # this person says "a dog": leave out the "a"
+# The vowel alone comes from the same person who says the word: where it is steady, in seconds, and how long it becomes.
+VOWELS = {
+    "uk": {"ii": ("tea", .14, .28, .5), "ih": ("big", .08, .18, .22), "e": ("bed", .05, .19, .25), "ae": ("hat", .13, .20, .2), "A": ("sun", .20, .31, .24),
+           "aa": ("heart", .14, .30, .5), "o": ("hot", .25, .35, .22), "oo": ("door", .32, .54, .55), "ouh": ("book", .06, .14, .2), "uu": ("moon", .09, .23, .45), "er": ("work", .14, .27, .45)},
+    "us": {"ii": ("sheep", .23, .32, .26), "ih": ("ship", .19, .27, .2), "e": ("bed", .07, .19, .24), "ae": ("cat", .10, .18, .2), "A": ("cup", .11, .20, .2),
+           "aa": ("hot", .10, .20, .24), "ouh": ("book", .06, .15, .2), "uu": ("shoe", .30, .45, .4)}}
 
 
 def read(name):
@@ -59,17 +67,23 @@ def main():
         parts, pos = [], 0
         for f in sorted(os.listdir(RAW)):
             name = f[:-4].replace("_", " ")
-            if not f.endswith(".mp3") or not name.startswith((accent + "-", "vowel-")):
+            if not f.endswith(".mp3") or not name.startswith(accent + "-"):
                 continue
             a = read(name)
-            if name.startswith("vowel-"):  # long vowels last longer than short ones
-                a = slower(a, .62) if name[6:] in ("ii", "aa", "oo", "uu", "er") else a[:int(RATE * .4)].copy()
-                fade = int(RATE * .08)
-                a[-fade:] *= np.linspace(1, 0, fade)
-            kinds = [("", a)] if name.startswith("vowel-") else [("", a), (" slow", slower(a, .62))]
-            for kind, sound in kinds:
-                key = name if name.startswith(accent) else accent + "-" + name
-                index[key + kind] = [round(pos / RATE, 3), round(len(sound) / RATE, 3)]
+            if name in START:
+                a = a[int(RATE * START[name]):].copy()
+                a[:int(RATE * .01)] *= np.linspace(0, 1, int(RATE * .01))
+            sounds = [(name, a), (name + " slow", slower(a, SLOW))]
+            for vowel, (word, start, end, long) in VOWELS[accent].items():
+                if name == f"{accent}-{word}":
+                    v = slower(a[int(RATE * start):int(RATE * end)], min(1, (end - start) / long))
+                    fade = int(RATE * .025)
+                    v[:fade] *= np.linspace(0, 1, fade)
+                    v[-fade * 2:] *= np.linspace(1, 0, fade * 2)
+                    v *= min(.13 / np.sqrt((v ** 2).mean()), .92 / np.abs(v).max())
+                    sounds.append((f"{accent}-vowel-{vowel}", v))
+            for key, sound in sounds:
+                index[key] = [round(pos / RATE, 3), round(len(sound) / RATE, 3)]
                 parts += [sound, np.zeros(RATE // 5)]
                 pos += len(sound) + RATE // 5
         with wave.open(os.path.join(OUT, accent + ".wav"), "wb") as w:
