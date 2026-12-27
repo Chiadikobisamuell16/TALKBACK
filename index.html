@@ -119,7 +119,7 @@ nav [data-page=more] { display: none; } .morelist { display: grid; margin-bottom
 .face { overflow: hidden; border-radius: 50%; } .buddy svg { display: block; }
 .topics { display: grid; gap: 8px; margin: 24px 0; }
 .words > li.now { background: var(--raise); box-shadow: 0 0 0 8px var(--raise); border-radius: 4px; } .levels.accent { width: max-content; }
-.sounds { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; } .sounds button { display: grid; justify-items: center; gap: 4px; padding: 12px; border-radius: 10px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); color: var(--soft); transition: background-color .15s; } .sounds .now { background: var(--lamp); color: #2b1d02; } .sounds .now b { color: inherit; } .sounds b { font: 400 24px/32px "Lucida Grande", "Noto Sans", system-ui, sans-serif; color: var(--ink); }
+.sounds { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; } .sounds > div { display: grid; overflow: hidden; border-radius: 10px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); } .sounds button { display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 44px; padding: 8px 4px; color: var(--soft); transition: background-color .15s; } .sounds button:first-child { min-height: 56px; } .sounds .icon svg { width: 14px; height: 14px; } .sounds button:focus-visible { outline-offset: -3px; } .sounds .now { background: var(--lamp); color: #2b1d02; } .sounds .now b { color: inherit; } .sounds b { font: 400 24px/32px "Lucida Grande", "Noto Sans", system-ui, sans-serif; color: var(--ink); }
 .words > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 8px 32px; align-items: center; padding: 20px 0; border-top: 1px solid var(--line); }
 .say { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px; font-size: 20px; line-height: 40px; color: var(--soft); } .say b { font: 500 36px/40px var(--serif); color: var(--ink); } .say .gap { width: 4px; }
 .look { display: flex; gap: 8px; margin: 12px 0 16px; } .look input { flex: 1; min-width: 0; } .look .big { min-height: 48px; }
@@ -381,14 +381,14 @@ function wordTable(list) {
   return el("div", { className: "scroll" }, el("table", {}, el("tbody", {}, ...list.map(w =>
     el("tr", {}, el("td", {}, el("button", { type: "button", className: "word", onclick: () => speak(w.word) }, w.word)), el("td", {}, w.meaning), el("td", {}, memoryDots(w.word)), el("td", {}, starButton(w)))))));
 }
-// Real people say the sounds: [symbol, word on the card, recording, the vowel alone]. "a ship" is recorded with its article.
+// The teacher says the sounds: [symbol, a word with this sound]. The symbol plays the sound alone, and the word under it plays the word.
 const SOUNDS = {
-  british: { pack: "uk", vowels: [["iː", "tea", "tea", "ii"], ["ɪ", "big", "big", "ih"], ["e", "bed", "bed", "e"], ["æ", "hat", "hat", "ae"], ["ʌ", "sun", "sun", "A"], ["ɑː", "heart", "heart", "aa"], ["ɒ", "hot", "hot", "o"], ["ɔː", "door", "door", "oo"], ["ʊ", "book", "book", "ouh"], ["uː", "moon", "moon", "uu"], ["ɜː", "work", "work", "er"], ["ə", "again"], ["eɪ", "rain"], ["aɪ", "light"], ["ɔɪ", "oil"], ["aʊ", "house"], ["əʊ", "nose"], ["ɪə", "near"], ["eə", "chair"]],
-    consonants: [["θ", "mouth"], ["ð", "there"], ["ʃ", "fish"], ["ʒ", "television"], ["tʃ", "cheese"], ["dʒ", "job"], ["ŋ", "long"], ["v", "very"], ["w", "west"], ["r", "red"], ["l", "leg"], ["h", "hand"], ["j", "yes"], ["s", "sun"], ["z", "eyes"], ["f", "food"], ["p", "price"], ["b", "big"], ["t", "town"], ["d", "dog"], ["k", "key"], ["g", "good"], ["m", "man"], ["n", "now"]],
-    pairs: [["a ship", "a sheep"], ["a cat", "a cup"], ["bed", "bad"], ["hat", "hot"], ["hat", "heart"], ["hot", "heart"], ["light", "right"], ["hair", "air"], ["foot", "food"], ["tea", "tree"], ["near", "beer"], ["chair", "hair"], ["leg", "egg"], ["bed", "red"], ["head", "hand"]] },
-  american: { pack: "us", vowels: [["i", "sheep", "sheep", "ii"], ["ɪ", "ship", "ship", "ih"], ["ɛ", "bed", "bed", "e"], ["æ", "cat", "cat", "ae"], ["ʌ", "cup", "cup", "A"], ["ɑ", "hot", "hot", "aa"], ["ʊ", "book", "book", "ouh"], ["u", "shoe", "shoe", "uu"], ["ɝ", "bird"], ["ə", "about"], ["eɪ", "day"], ["aɪ", "time"], ["ɔɪ", "boy"], ["aʊ", "now"], ["oʊ", "home"], ["ɔr", "door"], ["ɪr", "near"], ["ɛr", "chair"], ["ɑr", "car"]],
-    consonants: [["θ", "think"], ["ð", "mother"], ["ʃ", "shoe"], ["ʒ", "vision"], ["tʃ", "chair"], ["dʒ", "job"], ["ŋ", "sing"], ["v", "very"], ["w", "west"], ["r", "red"], ["l", "light"], ["h", "hat"], ["j", "yes"], ["s", "see"], ["z", "eyes"], ["f", "five"], ["p", "pen"], ["b", "bad"], ["t", "tea"], ["d", "dog"], ["k", "key"], ["g", "go"], ["m", "man"], ["n", "nose"]],
-    pairs: [["ship", "sheep"], ["fill", "feel"], ["bed", "bad"], ["men", "man"], ["cat", "cut"], ["hat", "hut"], ["walk", "work"], ["think", "sink"], ["three", "tree"], ["vest", "west"], ["very", "berry"], ["light", "right"], ["glass", "grass"], ["share", "chair"], ["price", "prize"], ["ice", "eyes"], ["cap", "cup"], ["not", "note"], ["back", "bag"], ["hair", "air"]] },
+  british: { pack: "uk", vowels: [["iː", "see"], ["ɪ", "ship"], ["e", "bed"], ["æ", "cat"], ["ʌ", "sun"], ["ɑː", "part"], ["ɒ", "hot"], ["ɔː", "sport"], ["ʊ", "book"], ["uː", "shoe"], ["ɜː", "bird"], ["ə", "about"], ["eɪ", "day"], ["aɪ", "my"], ["ɔɪ", "boy"], ["aʊ", "now"], ["əʊ", "go"], ["ɪə", "near"], ["eə", "hair"]],
+    consonants: [["θ", "think"], ["ð", "mother"], ["ʃ", "shoe"], ["ʒ", "vision"], ["tʃ", "chair"], ["dʒ", "job"], ["ŋ", "sing"], ["v", "very"], ["w", "west"], ["r", "red"], ["l", "light"], ["h", "hand"], ["j", "yes"], ["s", "see"], ["z", "zoo"], ["f", "food"], ["p", "pen"], ["b", "bed"], ["t", "tea"], ["d", "dog"], ["k", "key"], ["g", "good"], ["m", "my"], ["n", "nose"]],
+    pairs: [["ship", "sheep"], ["cat", "cup"], ["bed", "bad"], ["cap", "cup"], ["match", "march"], ["light", "right"], ["hair", "air"], ["foot", "food"], ["tea", "tree"], ["near", "beer"], ["chair", "hair"], ["leg", "egg"], ["bed", "red"], ["head", "hand"]] },
+  american: { pack: "us", vowels: [["i", "see"], ["ɪ", "ship"], ["ɛ", "bed"], ["æ", "hat"], ["ʌ", "sun"], ["ɑ", "hot"], ["ʊ", "book"], ["u", "shoe"], ["ɝ", "bird"], ["ə", "about"], ["eɪ", "day"], ["aɪ", "my"], ["ɔɪ", "boy"], ["aʊ", "now"], ["oʊ", "go"], ["ɔr", "door"], ["ɪr", "near"], ["ɛr", "hair"], ["ɑr", "car"]],
+    consonants: [["θ", "think"], ["ð", "mother"], ["ʃ", "shoe"], ["ʒ", "vision"], ["tʃ", "chair"], ["dʒ", "job"], ["ŋ", "sing"], ["v", "very"], ["w", "west"], ["r", "red"], ["l", "light"], ["h", "hat"], ["j", "yes"], ["s", "see"], ["z", "zoo"], ["f", "food"], ["p", "pen"], ["b", "bed"], ["t", "tea"], ["d", "dog"], ["k", "key"], ["g", "good"], ["m", "man"], ["n", "nose"]],
+    pairs: [["ship", "sheep"], ["fill", "feel"], ["bed", "bad"], ["men", "man"], ["cat", "cut"], ["bag", "bug"], ["walk", "work"], ["think", "sink"], ["three", "tree"], ["vine", "wine"], ["very", "berry"], ["light", "right"], ["glass", "grass"], ["share", "chair"], ["price", "prize"], ["ice", "eyes"], ["cap", "cup"], ["not", "note"], ["back", "bag"], ["hair", "air"]] },
 };
 
 // ---------- The harbour behind the street: dusk, storm, night, first light
@@ -728,18 +728,19 @@ const pages = {
       due ? game("brain", "Word review", `${plural(due, "word")} to remember today, just before you forget them.`, review) : null)];
   },
   sounds() {
-    const { pack, vowels, consonants } = SOUNDS[settings.accent], american = settings.accent === "american";
-    const grid = list => el("div", { className: "sounds" }, ...list.map(([ipa, word, , alone]) => {
+    const { pack, vowels, consonants } = SOUNDS[settings.accent];
+    const play = (key, label, ...inside) => {
       const b = el("button", { type: "button", onclick() {
         main.querySelectorAll(".sounds .now").forEach(x => x.classList.remove("now")); b.classList.add("now");
-        speak("real:" + [alone && `${pack}-vowel-${alone}`, `${pack}-${word} slow`, `${pack}-${word}`].filter(Boolean).join("|"), "", () => b.classList.remove("now"));
-      } }, el("b", {}, ipa), word);
-      b.setAttribute("aria-label", `Listen to the sound in "${word}"`); return b;
-    }));
-    return [...title("The sounds of English", tap("Click a sound. You hear the word slowly, then at normal speed. Say it aloud after each one.")),
+        speak("real:" + key, "", () => b.classList.remove("now"));
+      } }, ...inside);
+      b.setAttribute("aria-label", label); return b;
+    };
+    const grid = list => el("div", { className: "sounds" }, ...list.map(([ipa, word]) => el("div", {},
+      play(`${pack}-alone-${ipa}|${pack}-alone-${ipa}`, `The sound ${ipa}, as in "${word}"`, el("b", {}, ipa)), play(`${pack}-${word}`, `The word "${word}"`, icon("volume-2"), word))));
+    return [...title("The sounds of English", tap("Click a symbol to hear only the sound, twice. Click the word under it to hear the word. Then say it aloud.")),
       el("div", { className: "row", style: "margin:0" }, accentPicker(), el("button", { className: "big", type: "button", onclick: soundGame }, "Play Ship or sheep?")),
-      el("h2", {}, "Vowels"), el("p", { style: "margin-bottom:16px" }, "Simple vowels also start with the sound alone."), grid(vowels), el("h2", {}, "Consonants"), grid(consonants),
-      el("p", { className: "example", style: "margin-top:32px" }, `Real people recorded these sounds. Words: ${american ? "Dvortygirl (CC BY-SA 3.0)" : "Judith Franck, Shtooka (CC BY 3.0 US)"}. Vowels alone: Denelson83 (CC BY-SA 3.0)${american ? "" : " and RoachPeter (CC BY-SA 4.0)"}. From Wikimedia Commons, shortened and slowed down for Talkback.`)];
+      el("h2", {}, "Vowels"), grid(vowels), el("h2", {}, "Consonants"), grid(consonants)];
   },
   mistakes() {
     if (!info.mistakes.length) return title("No mistakes saved", "When we correct something in the chat, it appears here.");
