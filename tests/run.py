@@ -105,6 +105,23 @@ def course_structure():
     return bad
 
 
+def talks_complete():
+    """Every mission has a ready-made conversation that can be finished"""
+    bad, talks = [], course().get("talks", {})
+    ids = re.findall(r'id: "([a-z-]+)", who: "\w+"', read(os.path.join(APP, "index.html")))
+    if not ids or set(ids) != set(talks):
+        bad.append(f"these missions and conversations do not match: {sorted(set(ids) ^ set(talks))}")
+    for name, t in talks.items():
+        if not is_text(t.get("open")) or sorted(s["goal"] for s in t["steps"] if s["goal"]) != [1, 2, 3]:
+            bad.append(f"{name}: no first line, or not every goal once")
+        for n, s in enumerate(t["steps"], 1):
+            say = [same(x["say"]) for x in s["good"] + s["bad"]]
+            if not is_text(s["do"]) or not s["good"] or not s["bad"] or len(say) != 3 or len(set(say)) != 3 \
+                    or not all(is_text(x.get("answer")) for x in s["good"]) or not all(is_text(x.get("why")) for x in s["bad"]):
+                bad.append(f"{name}, turn {n}: not complete")
+    return bad
+
+
 def words_once():
     """No word is taught twice"""
     seen, bad = {}, []
@@ -270,6 +287,10 @@ def web_sound():
     words = [w for u in c["units"] for w in u["words"]] + [w for v in c["more"].values() for w in v]
     need = {x for w in words for x in [w["word"], w["example"]] + [m["text"] for m in w.get("more", [])]}
     need |= {"".join(re.sub(r"\[([^\]|]+)\|[^\]]+\]", r"\1", p) + " " for p in u["story"]) for u in c["units"]}
+    who = dict(re.findall(r'id: "([a-z-]+)", who: "(\w+)"', read(os.path.join(APP, "index.html"))))
+    for k, t in c["talks"].items():
+        good = [g for s in t["steps"] for g in s["good"]]
+        need |= {f"{who[k]}: {x}" for x in [t["open"]] + [g["answer"] for g in good]} | {g["say"] for g in good}
     for name in ("audio-index.json", "audio-index-us.json"):
         index = read_json("web/site/" + name)
         bad += [f"{name}: no sound for \"{x[:60]}\"" for x in sorted(need - set(index))]
@@ -283,7 +304,7 @@ def checksums():
 
 def main():
     began, before, failed = time.time(), checksums(), 0
-    tests = [course_structure, words_once, right_not_wrong, extra_sentences, sentences_have_word, sentences_once, javascript, python, nothing_personal, web_sound]
+    tests = [course_structure, talks_complete, words_once, right_not_wrong, extra_sentences, sentences_have_word, sentences_once, javascript, python, nothing_personal, web_sound]
 
     def own_files():
         """game.json and chapters.json did not change during the run"""

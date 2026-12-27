@@ -14947,5 +14947,1057 @@
     ]
    }
   ]
+ },
+ "talks": {
+  "phone": {
+   "open": "Hi there! How can I help you today?",
+   "steps": [
+    {
+     "do": "Say what is wrong with the phone.",
+     "goal": 1,
+     "good": [
+      {
+       "say": "Hello. I bought this phone here, and now the screen stays black.",
+       "answer": "Oh no, that's annoying. Did you drop it, or did it just stop?"
+      },
+      {
+       "say": "Hi. My new phone doesn't turn on, even after I charge it.",
+       "answer": "That's strange for a new phone. Did you drop it, or did it just stop?"
+      }
+     ],
+     "bad": [
+      {
+       "say": "This phone is rubbish, your shop is terrible, and I'm very angry with you!",
+       "why": "Angry words don't tell Sam what is wrong. Describe the problem first."
+      }
+     ]
+    },
+    {
+     "do": "Answer his question.",
+     "goal": 0,
+     "good": [
+      {
+       "say": "No, I didn't drop it. It just stopped working yesterday.",
+       "answer": "Okay, that helps. When did you buy it, and do you have the receipt?"
+      }
+     ],
+     "bad": [
+      {
+       "say": "No, I didn't dropped it. It just stop working yesterday.",
+       "why": "After \"didn't\", use the basic form: \"I didn't drop it\". For yesterday, say \"it stopped\"."
+      },
+      {
+       "say": "Yes, I am agree. It was a very beautiful phone last week.",
+       "why": "This doesn't answer his question. Also, we say \"I agree\", not \"I am agree\"."
+      }
+     ]
+    },
+    {
+     "do": "Say when you bought it, and why you have no receipt.",
+     "goal": 2,
+     "good": [
+      {
+       "say": "I bought it last Monday. I'm afraid I lost the receipt when I moved house.",
+       "answer": "I see. Normally we need the receipt. Can you show me another proof, like a bank message?"
+      },
+      {
+       "say": "Last week, on Monday. I'm sorry, I threw the receipt away with the box.",
+       "answer": "That happens a lot! Normally we need it. Can you show me another proof, like a bank message?"
+      }
+     ],
+     "bad": [
+      {
+       "say": "I don't have it, and I don't remember the day. That's your problem to solve, not mine.",
+       "why": "This sounds rude, and Sam can say no. Give the date and a short reason."
+      }
+     ]
+    },
+    {
+     "do": "Offer him some proof.",
+     "goal": 0,
+     "good": [
+      {
+       "say": "Yes, here is the payment on my banking app. You can see the date.",
+       "answer": "Perfect, that's enough for me. We can repair it, or give you a new one. What would you like?"
+      }
+     ],
+     "bad": [
+      {
+       "say": "Yes, here is the payment in my banking app. You can to see the date.",
+       "why": "After \"can\", use the basic form without \"to\": \"You can see the date\"."
+      },
+      {
+       "say": "Maybe. I will look for it at home next month, if I have time.",
+       "why": "Sam is ready to help now. If you wait a month, it becomes harder."
+      }
+     ]
+    },
+    {
+     "do": "Choose what you want, and be polite.",
+     "goal": 3,
+     "good": [
+      {
+       "say": "Could I have a new one, please? I need a phone for work.",
+       "answer": "Of course. I'll get one now. Thanks for explaining it so clearly!"
+      },
+      {
+       "say": "I'd like my money back, please, if that's possible.",
+       "answer": "That's fine. You'll have the money in three days. Thanks for explaining it so clearly!"
+      }
+     ],
+     "bad": [
+      {
+       "say": "Give me a new phone and also all my money. Now!",
+       "why": "You can't have both, and \"Give me\" sounds like an order. Try \"Could I have…, please?\""
+      }
+     ]
+    }
+   ]
+  },
+  "neighbour": {
+   "open": "Good morning. I didn't sleep at all last night. Do you know why?",
+   "steps": [
+    {
+     "do": "Say sorry for the noise.",
+     "goal": 1,
+     "good": [
+      {
+       "say": "I'm so sorry about the noise, Rosa. It was much too loud.",
+       "answer": "Yes, it was! The music shook my kitchen cups. What was going on in there?"
+      },
+      {
+       "say": "Oh no, was it our music? I'm really sorry, Rosa.",
+       "answer": "It was. It shook my kitchen cups! What was going on in there?"
+      }
+     ],
+     "bad": [
+      {
+       "say": "Good morning, Rosa! No idea. Maybe you drink too much coffee in the evening?",
+       "why": "Rosa is upset, and a joke makes it worse. Say sorry first."
+      }
+     ]
+    },
+    {
+     "do": "Explain what happened.",
+     "goal": 2,
+     "good": [
+      {
+       "say": "It was my sister's birthday, and more people came than we expected.",
+       "answer": "A birthday, I see. But it was three in the morning, dear."
+      }
+     ],
+     "bad": [
+      {
+       "say": "It was the birthday of my sister, and more people came that we expected.",
+       "why": "After \"more people\", use \"than\": \"more people than we expected\". And \"my sister's birthday\" sounds more natural."
+      },
+      {
+       "say": "People were noisy. It happens. That is how parties are.",
+       "why": "This is an excuse, not an explanation. Tell her why there was a party."
+      }
+     ]
+    },
+    {
+     "do": "Show that you understand her.",
+     "goal": 0,
+     "good": [
+      {
+       "say": "You're right, that's far too late. You must be so tired today.",
+       "answer": "I am. I have my grandchildren this afternoon, too."
+      },
+      {
+       "say": "I know. I should have stopped the music at eleven.",
+       "answer": "Yes, you should. And I have my grandchildren this afternoon, too."
+      }
+     ],
+     "bad": [
+      {
+       "say": "Three o'clock isn't so late for normal people. You are just old, Rosa.",
+       "why": "This hurts her. Show that you understand how she feels."
+      }
+     ]
+    },
+    {
+     "do": "Offer to help her today.",
+     "goal": 0,
+     "good": [
+      {
+       "say": "Can I help you? I could cook lunch, so you can rest a little.",
+       "answer": "Well, that is very kind. You do make good soup."
+      }
+     ],
+     "bad": [
+      {
+       "say": "Can I help you? I could to cook lunch, so you can rest a little.",
+       "why": "After \"could\", use the basic form without \"to\": \"I could cook\"."
+      },
+      {
+       "say": "That sounds hard. Well, have a nice day with the children!",
+       "why": "You leave her alone with the problem. Offer something small."
+      }
+     ]
+    },
+    {
+     "do": "Promise something for next time.",
+     "goal": 3,
+     "good": [
+      {
+       "say": "Next time I'll tell you before the party, and the music will stop at eleven.",
+       "answer": "Thank you, dear. That's all I wanted. And next time, invite me!"
+      },
+      {
+       "say": "I promise we'll turn the music down at ten next time.",
+       "answer": "Thank you, dear. That's all I wanted. And next time, invite me!"
+      }
+     ],
+     "bad": [
+      {
+       "say": "Next time I will maybe try to think about it a little, if I remember, of course.",
+       "why": "\"Maybe try to think\" is not a promise. Say exactly what will change."
+      }
+     ]
+    }
+   ]
+  },
+  "day-off": {
+   "open": "Come in, come in. I have two minutes. What is it?",
+   "steps": [
+    {
+     "do": "Ask for the day off politely.",
+     "goal": 1,
+     "good": [
+      {
+       "say": "Thanks, Paul. Could I take Friday off, please?",
+       "answer": "Friday? That's our busiest day this week. Why Friday?"
+      },
+      {
+       "say": "I'd like to ask you something. Would it be possible to have Friday off?",
+       "answer": "Friday? That's our busiest day this week. Why Friday?"
+      }
+     ],
+     "bad": [
+      {
+       "say": "I'm not coming to work on Friday, Paul. I just wanted you to know that.",
+       "why": "This tells Paul what will happen. Ask him first: \"Could I take Friday off?\""
+      }
+     ]
+    },
+    {
+     "do": "Give him a clear reason.",
+     "goal": 2,
+     "good": [
+      {
+       "say": "My best friend is getting married, and I'm helping at the wedding.",
+       "answer": "Ah, a wedding. That is important. But who will finish your page?"
+      }
+     ],
+     "bad": [
+      {
+       "say": "My best friend is getting married with a teacher, and I help at the wedding.",
+       "why": "We say \"married to\" somebody, not \"married with\". For a plan, say \"I'm helping\"."
+      },
+      {
+       "say": "I have some personal things. It's a long and boring story.",
+       "why": "Paul can't decide without a real reason. One clear sentence is enough."
+      }
+     ]
+    },
+    {
+     "do": "Say how your work will get done.",
+     "goal": 3,
+     "good": [
+      {
+       "say": "I'll finish my page on Thursday evening, before I leave.",
+       "answer": "Good. And if something changes on Friday morning?"
+      },
+      {
+       "say": "Mara says she can check my page on Friday, and I'll write it before then.",
+       "answer": "Good, Mara is careful. And if something changes on Friday morning?"
+      }
+     ],
+     "bad": [
+      {
+       "say": "I don't know yet. I hope that somebody in the office has time to do it for me.",
+       "why": "Now Paul has a new problem. Bring him a plan, not a hope."
+      }
+     ]
+    },
+    {
+     "do": "Answer his worry.",
+     "goal": 0,
+     "good": [
+      {
+       "say": "I'll leave clear notes, and you can call me until ten.",
+       "answer": "That sounds sensible. You have thought about this."
+      }
+     ],
+     "bad": [
+      {
+       "say": "I'll leave clear notes, and you can call me by ten.",
+       "why": "\"By ten\" means one call before ten. \"Until ten\" means at any time up to ten."
+      },
+      {
+       "say": "Nothing will change. Please don't worry so much, Paul.",
+       "why": "News always changes, and Paul knows it. Give him a real answer."
+      }
+     ]
+    },
+    {
+     "do": "Thank him and finish well.",
+     "goal": 0,
+     "good": [
+      {
+       "say": "Thank you, Paul. I really appreciate it. I'll send you the plan today.",
+       "answer": "Good. Enjoy the wedding, and bring me some cake!"
+      },
+      {
+       "say": "Thanks so much. I'll work an extra hour tomorrow, too.",
+       "answer": "No need for that. Enjoy the wedding, and bring me some cake!"
+      }
+     ],
+     "bad": [
+      {
+       "say": "Great. So can I also have Monday free?",
+       "why": "Paul has just helped you. Say thank you before you ask for more."
+      }
+     ]
+    }
+   ]
+  },
+  "bag": {
+   "open": "Lost property office, good afternoon. Mara speaking.",
+   "steps": [
+    {
+     "do": "Say why you are calling.",
+     "goal": 0,
+     "good": [
+      {
+       "say": "Good afternoon. I'm calling because I left my bag on a bus.",
+       "answer": "I'm sorry to hear that. I have three bags here. What does yours look like?"
+      },
+      {
+       "say": "Hello. I think I've lost my bag on one of your buses. Can you help me?",
+       "answer": "I'll try! I have three bags here. What does yours look like?"
+      }
+     ],
+     "bad": [
+      {
+       "say": "Hello, where is my bag? I know you have it, so please give it back to me now!",
+       "why": "Mara doesn't know you yet. First explain what happened."
+      }
+     ]
+    },
+    {
+     "do": "Describe the bag and what is in it.",
+     "goal": 1,
+     "good": [
+      {
+       "say": "It's a small black backpack with a red zip. There's a laptop and a blue notebook in it.",
+       "answer": "A red zip, good. That helps a lot. Where were you when you lost it?"
+      }
+     ],
+     "bad": [
+      {
+       "say": "It's a backpack black and small with a red zip. There is a laptop and a notebook blue in it.",
+       "why": "In English, the adjective comes before the noun: \"a small black backpack\", \"a blue notebook\"."
+      },
+      {
+       "say": "It's a normal bag. It has normal things in it, like every bag.",
+       "why": "Mara has three bags. Give her a colour, a size and one thing inside."
+      }
+     ]
+    },
+    {
+     "do": "Say where and when you lost it.",
+     "goal": 2,
+     "good": [
+      {
+       "say": "I was on the number 12 bus, at about half past eight this morning.",
+       "answer": "Number 12, this morning. Were you upstairs or downstairs?"
+      },
+      {
+       "say": "I left it on the number 12 this morning, when I got off near the harbour.",
+       "answer": "Number 12, this morning. Were you upstairs or downstairs?"
+      }
+     ],
+     "bad": [
+      {
+       "say": "I lost it in a bus, somewhere, some time ago.",
+       "why": "We say \"on a bus\". And Mara needs the time and the bus number."
+      }
+     ]
+    },
+    {
+     "do": "Answer her question with one more detail.",
+     "goal": 0,
+     "good": [
+      {
+       "say": "Upstairs, right at the front. My name is written inside the notebook.",
+       "answer": "Then I have good news. I'm holding it now, and it's safe."
+      }
+     ],
+     "bad": [
+      {
+       "say": "Upstairs, right at the front. My name is write inside the notebook.",
+       "why": "Here you need the third form: \"is written\"."
+      },
+      {
+       "say": "I don't remember. I sit in many places on many buses.",
+       "why": "It's fine to forget, but add something useful, such as your name in the notebook."
+      }
+     ]
+    },
+    {
+     "do": "Agree when and how you will get it back.",
+     "goal": 3,
+     "good": [
+      {
+       "say": "That's wonderful! Can I pick it up tomorrow at nine?",
+       "answer": "Yes, we open at nine. Please bring something with your photo on it."
+      },
+      {
+       "say": "Thank you so much! Could you keep it until tomorrow afternoon?",
+       "answer": "Of course. We close at five. Please bring something with your photo on it."
+      }
+     ],
+     "bad": [
+      {
+       "say": "Good. Keep it. I will come one day.",
+       "why": "Mara needs a day and a time, and a thank you is kind here."
+      }
+     ]
+    }
+   ]
+  },
+  "interview": {
+   "open": "Thanks for coming in. So, what would you say you're good at?",
+   "steps": [
+    {
+     "do": "Describe one strength with a real example.",
+     "goal": 1,
+     "good": [
+      {
+       "say": "I'm good at explaining things. Last year I taught my whole class to use a new program.",
+       "answer": "I like that. How did you know that they really understood it?"
+      },
+      {
+       "say": "I'm patient with people. Last month I helped a new colleague learn our whole system.",
+       "answer": "That's useful here. How did you know that they really understood it?"
+      }
+     ],
+     "bad": [
+      {
+       "say": "I'm good at everything, honestly. I'm hardworking, friendly, creative and always on time, in every job.",
+       "why": "Everybody says this. One strength with one real example is much stronger."
+      }
+     ]
+    },
+    {
+     "do": "Give a detail that proves it.",
+     "goal": 0,
+     "good": [
+      {
+       "say": "I watched without helping. Then I explained whatever wasn't clear again.",
+       "answer": "That's a practical way to work. Now, what would you like to get better at?"
+      }
+     ],
+     "bad": [
+      {
+       "say": "I watched without to help. Then I explained whatever wasn't clear again.",
+       "why": "After \"without\", use the -ing form: \"without helping\"."
+      },
+      {
+       "say": "I just knew it. I have a feeling for these things.",
+       "why": "Ines wants to see how you work. Tell her what you did."
+      }
+     ]
+    },
+    {
+     "do": "Talk honestly about something you want to improve.",
+     "goal": 2,
+     "good": [
+      {
+       "say": "I sometimes say yes to too much work. Now I check my calendar before I answer.",
+       "answer": "That's honest, and you're already working on it. Is there anything you'd like to ask me?"
+      },
+      {
+       "say": "Speaking in front of big groups still makes me nervous, so I've joined a speaking club.",
+       "answer": "Good for you, that takes courage. Is there anything you'd like to ask me?"
+      }
+     ],
+     "bad": [
+      {
+       "say": "My biggest weakness? I suppose I simply work too hard, and I always want everything to be perfect.",
+       "why": "Interviewers hear this every day, and it doesn't sound honest. Choose something real."
+      }
+     ]
+    },
+    {
+     "do": "Ask a good question about the job.",
+     "goal": 3,
+     "good": [
+      {
+       "say": "What does a really good first three months look like in this job?",
+       "answer": "Great question. You'd learn our data first, then lead one small project."
+      }
+     ],
+     "bad": [
+      {
+       "say": "What a really good first three months look like in this job?",
+       "why": "A question needs a helping verb: \"What does … look like?\""
+      },
+      {
+       "say": "How soon can I have a holiday, and how long is lunch?",
+       "why": "These questions can wait. First show interest in the work itself."
+      }
+     ]
+    },
+    {
+     "do": "Finish the interview well.",
+     "goal": 0,
+     "good": [
+      {
+       "say": "That sounds exactly like the kind of work I want. When can I expect to hear from you?",
+       "answer": "By Thursday. It was a pleasure to meet you."
+      },
+      {
+       "say": "Thank you for your time. I'd love to be part of this team.",
+       "answer": "Thank you. You'll hear from us by Thursday."
+      }
+     ],
+     "bad": [
+      {
+       "say": "Okay. So, did I get the job or not?",
+       "why": "This puts Ines under pressure. Thank her, or ask when you will hear."
+      }
+     ]
+    }
+   ]
+  },
+  "heating": {
+   "open": "Hello, hello! Is this about the heating? It can wait until next week, surely.",
+   "steps": [
+    {
+     "do": "Explain the problem and how long you have had it.",
+     "goal": 1,
+     "good": [
+      {
+       "say": "I'm afraid it can't, Tomas. We've had no heating for four days.",
+       "answer": "Four days already? Well, couldn't you put on a warm jumper?"
+      },
+      {
+       "say": "The heating has been off since Monday, and it isn't getting any better.",
+       "answer": "Since Monday? Well, couldn't you put on a warm jumper?"
+      }
+     ],
+     "bad": [
+      {
+       "say": "The heating is broken since four days, and I am waiting for your answer all this time.",
+       "why": "For a time up to now, say \"has been broken for four days\"."
+      }
+     ]
+    },
+    {
+     "do": "Say how it affects your life.",
+     "goal": 2,
+     "good": [
+      {
+       "say": "I'm already wearing two. It's twelve degrees in here, and I can't sleep.",
+       "answer": "Twelve degrees? That is cold. But my repair man is very busy this week."
+      }
+     ],
+     "bad": [
+      {
+       "say": "Don't be ridiculous. You are the worst landlord in this city.",
+       "why": "You may be right to be angry, but an insult gives him a reason to stop listening. Give him a fact."
+      },
+      {
+       "say": "A jumper? Yes, all right. Perhaps you're right, I suppose.",
+       "why": "If you give up here, nothing gets repaired. Say how cold it really is."
+      }
+     ]
+    },
+    {
+     "do": "Suggest a solution.",
+     "goal": 0,
+     "good": [
+      {
+       "say": "Could we call somebody else, then? I can find a few numbers.",
+       "answer": "But that would cost me more. How much more, I wonder?"
+      },
+      {
+       "say": "If he's too busy, would you mind if I called another company?",
+       "answer": "But that would cost me more. How much more, I wonder?"
+      }
+     ],
+     "bad": [
+      {
+       "say": "If he will be too busy this week, you must to find another person who can do it.",
+       "why": "After \"if\", use the present: \"If he's too busy\". And say \"must find\", without \"to\"."
+      }
+     ]
+    },
+    {
+     "do": "Give him a good reason to act now.",
+     "goal": 0,
+     "good": [
+      {
+       "say": "Probably less than a frozen pipe. If one breaks, the whole building gets wet.",
+       "answer": "A frozen pipe! No, no, we don't want that."
+      }
+     ],
+     "bad": [
+      {
+       "say": "I don't care about your money. That's completely your own business.",
+       "why": "Tomas does care about money. Use that: show him that waiting costs more."
+      },
+      {
+       "say": "Probably less that a frozen pipe. If one breaks, the whole building get wet.",
+       "why": "Use \"than\" after \"less\": \"less than a frozen pipe\". And say \"the building gets\"."
+      }
+     ]
+    },
+    {
+     "do": "Agree on a day for the repair.",
+     "goal": 3,
+     "good": [
+      {
+       "say": "So can we agree that somebody comes tomorrow? I'll be at home all day.",
+       "answer": "Tomorrow it is. I'll call them now, and I'll bring you a small heater tonight."
+      },
+      {
+       "say": "Shall we say Thursday morning at the latest?",
+       "answer": "Thursday morning, I promise. And I'll bring you a small heater tonight."
+      }
+     ],
+     "bad": [
+      {
+       "say": "All right, just come when you have some time, then.",
+       "why": "Now there is no day, so he may wait again. Ask for a day and a time."
+      }
+     ]
+    }
+   ]
+  },
+  "park": {
+   "open": "Good morning. I'm afraid I only have a few minutes. This is about the car park, I believe?",
+   "steps": [
+    {
+     "do": "Say your main point and one reason.",
+     "goal": 1,
+     "good": [
+      {
+       "say": "Yes. I think the park should stay, because it's the only safe place for children to play here.",
+       "answer": "I understand that. But is it really used that much?"
+      },
+      {
+       "say": "It is. We'd lose the only green space in the area, and it can't be replaced.",
+       "answer": "I understand that. But is it really used that much?"
+      }
+     ],
+     "bad": [
+      {
+       "say": "Yes. Your plan is stupid, everybody in the city hates it, and you should be ashamed of it.",
+       "why": "This attacks her and gives no reason. Say what you want, and why."
+      }
+     ]
+    },
+    {
+     "do": "Give an example of how people use the park.",
+     "goal": 2,
+     "good": [
+      {
+       "say": "Every afternoon, about forty children play there. On Sundays, there's a free football class.",
+       "answer": "Forty? That's more than I thought. Still, the shops are losing customers."
+      }
+     ],
+     "bad": [
+      {
+       "say": "Every afternoon there plays about forty children. On Sundays it gives a free football class.",
+       "why": "Say \"about forty children play there\" and \"there's a free football class\"."
+      },
+      {
+       "say": "Of course it is. Everybody knows that people like parks.",
+       "why": "\"Everybody knows\" is weak. A number or a real example is hard to forget."
+      }
+     ]
+    },
+    {
+     "do": "Show that you understand the shops' problem.",
+     "goal": 0,
+     "good": [
+      {
+       "say": "I see why that worries you. The shops matter to us as well.",
+       "answer": "Thank you. So where would you put the cars?"
+      },
+      {
+       "say": "That's a fair point. Nobody wants the shops to close.",
+       "answer": "Quite. So where would you put the cars?"
+      }
+     ],
+     "bad": [
+      {
+       "say": "The shops are not my problem, to be honest. Children are more important than money.",
+       "why": "She stops listening if you ignore her worry. First show that you understand it."
+      }
+     ]
+    },
+    {
+     "do": "Answer her worry about parking.",
+     "goal": 3,
+     "good": [
+      {
+       "say": "There's an old bus station five minutes away. It stands empty, and it would hold more cars.",
+       "answer": "The bus station? Really? Nobody has suggested that to me."
+      }
+     ],
+     "bad": [
+      {
+       "say": "Cars are bad anyway. People should just walk everywhere.",
+       "why": "This doesn't help the shops. Offer a place or an idea she can use."
+      },
+      {
+       "say": "There's an old bus station five minutes away. It stands empty, and it would holds more cars.",
+       "why": "After \"would\", use the basic form: \"it would hold\"."
+      }
+     ]
+    },
+    {
+     "do": "Ask for a next step.",
+     "goal": 0,
+     "good": [
+      {
+       "say": "Would you be willing to look at it with us before the vote?",
+       "answer": "I would. Send me a date, and I'll bring somebody from the planning office."
+      },
+      {
+       "say": "Could we have ten minutes at the next council meeting to present the idea?",
+       "answer": "You can have fifteen. Bring those numbers with you."
+      }
+     ],
+     "bad": [
+      {
+       "say": "So you will cancel the car park today, right?",
+       "why": "She can't decide alone in five minutes. Ask for one small next step."
+      }
+     ]
+    }
+   ]
+  },
+  "idea": {
+   "open": "That went well, I thought. Did you want something?",
+   "steps": [
+    {
+     "do": "Say what happened, without attacking him.",
+     "goal": 1,
+     "good": [
+      {
+       "say": "I did. The plan you presented this morning was the one I'd shown you on Tuesday.",
+       "answer": "Was it? We discuss so many things. I may have mixed them up."
+      },
+      {
+       "say": "Yes. I noticed that my idea came up in the meeting, but my name didn't.",
+       "answer": "Didn't it? We discuss so many things. I may have forgotten."
+      }
+     ],
+     "bad": [
+      {
+       "say": "You stole my idea, and you know it. You always do this to people, and everyone here talks about it.",
+       "why": "It may be true, but \"stole\" and \"always\" make him defend himself. Describe only what happened."
+      }
+     ]
+    },
+    {
+     "do": "Stay calm, but keep to the facts.",
+     "goal": 0,
+     "good": [
+      {
+       "say": "That's possible. I sent it to you by email, though, so we can easily check.",
+       "answer": "No, no, that won't be necessary. I remember it now."
+      }
+     ],
+     "bad": [
+      {
+       "say": "That's possible. I sent it to you by email, although, so we can easily check.",
+       "why": "\"Although\" joins two sentences. At the end of an idea, use \"though\"."
+      },
+      {
+       "say": "Oh, never mind. It probably wasn't that important anyway.",
+       "why": "You take back your own point. Stay friendly, but keep to the facts."
+      }
+     ]
+    },
+    {
+     "do": "Explain why it matters to you.",
+     "goal": 2,
+     "good": [
+      {
+       "say": "It matters to me because I'm hoping to lead a project this year, and people need to see my work.",
+       "answer": "I hadn't looked at it that way. You've put me in an awkward position, though."
+      },
+      {
+       "say": "I spent three weekends on it, and I'd like people to know what I can do.",
+       "answer": "Three weekends? I hadn't realised. You've put me in an awkward position, though."
+      }
+     ],
+     "bad": [
+      {
+       "say": "It matters because you made me look like a complete fool.",
+       "why": "This is about blame. Say what you need, and he can do something about it."
+      }
+     ]
+    },
+    {
+     "do": "Make it easier for him to put it right.",
+     "goal": 0,
+     "good": [
+      {
+       "say": "I don't want to embarrass you. A short message to the team would be enough.",
+       "answer": "A message. Yes, I could do that. What should it say?"
+      }
+     ],
+     "bad": [
+      {
+       "say": "I don't want embarrass you. A short message to the team would be enough.",
+       "why": "After \"want\", use \"to\": \"I don't want to embarrass you\"."
+      },
+      {
+       "say": "Good. Perhaps now you know how it feels, Viktor.",
+       "why": "He was starting to listen. A small attack now closes the door again."
+      }
+     ]
+    },
+    {
+     "do": "Agree on what he will do.",
+     "goal": 3,
+     "good": [
+      {
+       "say": "Just that the plan was mine, and that I'll present the next step on Monday.",
+       "answer": "Fair enough. I'll send it before lunch. And I'm sorry. It was careless of me."
+      },
+      {
+       "say": "Could you say that it was my idea, and copy me in, please?",
+       "answer": "Fair enough. I'll send it before lunch. And I'm sorry. It was careless of me."
+      }
+     ],
+     "bad": [
+      {
+       "say": "Whatever you like. I'm sure you'll find some nice words.",
+       "why": "You have nearly reached your goal. Say exactly what you want in the message."
+      }
+     ]
+    }
+   ]
+  },
+  "boat": {
+   "open": "If you've come to tell me not to sail tomorrow, you can save your breath.",
+   "steps": [
+    {
+     "do": "Find out why the trip matters to her.",
+     "goal": 1,
+     "good": [
+      {
+       "say": "I haven't. I'd just like to know what's waiting for you out there.",
+       "answer": "Well. Nobody else has asked me that. It's an old friend. He kept the light for thirty years."
+      },
+      {
+       "say": "I'm curious, that's all. Why does it have to be tomorrow?",
+       "answer": "Because it's his day. An old friend. He kept the light for thirty years."
+      }
+     ],
+     "bad": [
+      {
+       "say": "Edith, you're 81. You can't possibly do this alone, and somebody has to tell you.",
+       "why": "She hates being told what she can't do. Ask before you advise."
+      }
+     ]
+    },
+    {
+     "do": "React to what she told you.",
+     "goal": 0,
+     "good": [
+      {
+       "say": "He clearly meant a lot to you. Were you planning to take him something?",
+       "answer": "Flowers. I take them every year. I'm not going to stop because of a bit of wind."
+      }
+     ],
+     "bad": [
+      {
+       "say": "I see. Anyway, let's talk about the weather, because it's going to be awful.",
+       "why": "She has just told you something personal. Answer that before you change the subject."
+      },
+      {
+       "say": "He clearly meant you a lot. Did you plan to take to him something?",
+       "why": "We say \"He meant a lot to you\" and \"take him something\"."
+      }
+     ]
+    },
+    {
+     "do": "Explain the danger with respect.",
+     "goal": 2,
+     "good": [
+      {
+       "say": "You know this water far better than I do. What would you say about waves of three metres?",
+       "answer": "Three metres? The radio said two. In a boat like mine, three is no joke."
+      },
+      {
+       "say": "You've sailed for sixty years, so you'll know what a storm warning means for a small boat.",
+       "answer": "A storm warning? The radio didn't say that this morning. That's no joke, I admit."
+      }
+     ],
+     "bad": [
+      {
+       "say": "It's far too dangerous for someone like you, dear.",
+       "why": "\"Someone like you\" and \"dear\" treat her like a child. Talk to her as an expert."
+      }
+     ]
+    },
+    {
+     "do": "Protect what matters to her.",
+     "goal": 0,
+     "good": [
+      {
+       "say": "Nobody wants him to go without his flowers. We only need to find a safer way.",
+       "answer": "Go on, then. What did you have in mind?"
+      }
+     ],
+     "bad": [
+      {
+       "say": "Then it's settled. You'll stay at home, and we'll forget about the flowers.",
+       "why": "You take away the thing that matters most. Keep the flowers in the plan."
+      },
+      {
+       "say": "Nobody wants that he goes without his flowers. We only need to find a safer way.",
+       "why": "After \"want\", use a person and \"to\": \"Nobody wants him to go\"."
+      }
+     ]
+    },
+    {
+     "do": "Agree on a safer plan.",
+     "goal": 3,
+     "good": [
+      {
+       "say": "What if Tomas took us in the big boat, and you steered the last part?",
+       "answer": "Me at the wheel? Well, all right. But I'm choosing the flowers."
+      },
+      {
+       "say": "How about going on Sunday, when it's calm, and I'll come along to help?",
+       "answer": "Sunday. He never minded waiting. All right, but I'm steering."
+      }
+     ],
+     "bad": [
+      {
+       "say": "Perhaps we could think about it again some other time.",
+       "why": "This is too open, so she may sail tomorrow after all. Offer a clear plan."
+      }
+     ]
+    }
+   ]
+  },
+  "bad-news": {
+   "open": "Tell me the front page is ready. I've been telling everyone it's our best story this year.",
+   "steps": [
+    {
+     "do": "Tell him the bad news directly.",
+     "goal": 1,
+     "good": [
+      {
+       "say": "It isn't, Paul. One of the key facts is wrong, and we can't print it.",
+       "answer": "Wrong? It's five o'clock! How wrong, exactly?"
+      },
+      {
+       "say": "I have to stop you there. The central figure doesn't hold up, so the story can't run as it is.",
+       "answer": "Doesn't hold up? It's five o'clock! How bad is it, exactly?"
+      }
+     ],
+     "bad": [
+      {
+       "say": "It's nearly ready. There's just a tiny little thing we might want to look at.",
+       "why": "You hide the size of the problem. With an hour left, he needs to know it now."
+      }
+     ]
+    },
+    {
+     "do": "Tell him exactly what is wrong.",
+     "goal": 0,
+     "good": [
+      {
+       "say": "The council spent four million, not forty. The document I relied on had a misprint.",
+       "answer": "Ten times less. That kills the headline. How did nobody notice?"
+      }
+     ],
+     "bad": [
+      {
+       "say": "The council spent four million, not forty. The document I relied had a misprint.",
+       "why": "\"Rely\" needs \"on\": \"the document I relied on\"."
+      },
+      {
+       "say": "It's complicated. There are many different aspects to consider here.",
+       "why": "This sounds like hiding. Give him the fact, and the size of the mistake."
+      }
+     ]
+    },
+    {
+     "do": "Take responsibility.",
+     "goal": 2,
+     "good": [
+      {
+       "say": "I should have checked it against a second source, and I didn't. That's on me.",
+       "answer": "Well. At least you're telling me before we print, and not after. So what now?"
+      },
+      {
+       "say": "That was my job, and I missed it. I'd rather you heard it from me.",
+       "answer": "Well. At least you're telling me before we print, and not after. So what now?"
+      }
+     ],
+     "bad": [
+      {
+       "say": "Honestly, the council should be much more careful with its documents. None of us could have known.",
+       "why": "It may be true, but Paul asked about your work. Own your part first."
+      }
+     ]
+    },
+    {
+     "do": "Persuade him to accept a new plan.",
+     "goal": 3,
+     "good": [
+      {
+       "say": "Let's lead with the harbour story, which is solid, and run this one on Thursday with the right figure.",
+       "answer": "The harbour story is a bit quiet for a front page. Convince me."
+      }
+     ],
+     "bad": [
+      {
+       "say": "I haven't got the faintest idea, to be honest. What would you do?",
+       "why": "Never bring bad news without a plan. Offer one, even if it isn't perfect."
+      },
+      {
+       "say": "Let's lead with the harbour story, what is solid, and run this one on Thursday with the right figure.",
+       "why": "To add information about a noun, use \"which\": \"the harbour story, which is solid\"."
+      }
+     ]
+    },
+    {
+     "do": "Give him your strongest argument.",
+     "goal": 0,
+     "good": [
+      {
+       "say": "A quiet front page is forgotten by Friday. A wrong one is remembered for years.",
+       "answer": "Ha. I'll steal that line. Go on, you've got forty minutes."
+      },
+      {
+       "say": "We have photos nobody else has, and two people who will speak on record.",
+       "answer": "On record? Then why are you still standing here? You've got forty minutes."
+      }
+     ],
+     "bad": [
+      {
+       "say": "It's this or an empty page, so you don't have much choice.",
+       "why": "It sounds like a threat, and Paul respects arguments. Tell him what he gains."
+      }
+     ]
+    }
+   ]
+  }
  }
 }

@@ -188,7 +188,7 @@ body.playing main { max-width: 800px; min-height: calc(100vh - 128px); margin: 3
 
 /* Talking and writing */
 .chat { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; flex: 1; padding: 24px 0; align-items: start; } .partner { position: sticky; top: 24px; display: grid; gap: 8px; justify-items: center; text-align: center; } .partner .face { width: 184px; border-radius: 92px 92px 6px 6px; } .partner h1 { font-size: 24px; line-height: 32px; } .partner .tile { font-size: 14px; min-height: 32px; padding: 4px 12px; }
-.log { display: grid; gap: 12px; align-content: end; min-height: 280px; } .bubbleline { max-width: 84%; padding: 12px 16px; border-radius: 16px; font-size: 18px; line-height: 28px; overflow-wrap: anywhere; } .bubbleline.them { background: var(--card); box-shadow: inset 0 0 0 1px var(--line); border-bottom-left-radius: 4px; justify-self: start; } .bubbleline.me { background: var(--btn); color: var(--btnink); border-bottom-right-radius: 4px; justify-self: end; }
+.replies { display: grid; gap: 12px; margin-top: 8px; } .replies > .plain { justify-self: start; } .replies .feedback { margin: 0; } .log { display: grid; gap: 12px; align-content: end; min-height: 280px; } .bubbleline { max-width: 84%; padding: 12px 16px; border-radius: 16px; font-size: 18px; line-height: 28px; overflow-wrap: anywhere; } .bubbleline.them { background: var(--card); box-shadow: inset 0 0 0 1px var(--line); border-bottom-left-radius: 4px; justify-self: start; } .bubbleline.me { background: var(--btn); color: var(--btnink); border-bottom-right-radius: 4px; justify-self: end; }
 .fix, .idea { justify-self: end; max-width: 84%; background: var(--notebg); border-radius: 10px; padding: 12px 16px; } .idea { justify-self: center; display: flex; gap: 8px; }
 .dotsrun { display: inline-flex; gap: 4px; padding: 8px 0; } .dotsrun i { width: 8px; height: 8px; border-radius: 50%; background: var(--mute); }
 .foot.speakbar { display: grid; justify-content: stretch; gap: 12px; } .speakbar .mic { padding: 0; gap: 8px; } .speakbar .micbutton { width: 72px; height: 72px; } .sayline { display: flex; gap: 8px; } .sayline input { flex: 1; min-width: 0; } .sayline .big { min-height: 48px; } .tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; font-size: 14px; }
@@ -247,7 +247,7 @@ body.still *, body.still *::before { animation-play-state: paused !important; } 
 <script>
 const main = document.querySelector("main");
 let stay = false; // true while you write, choose a topic or read the dictionary: then nothing may redraw the page
-let info = null, page = "learn", L = null, course = null, more = null, level = null;
+let info = null, page = "learn", L = null, course = null, more = null, talks = null, level = null;
 
 function el(tag, props = {}, ...kids) {
   const e = document.createElement(tag);
@@ -484,14 +484,14 @@ const STEPS = [["book-open", "Read the story"], ["message-circle", "Meet the wor
 let fresh = null, writing = null; // a chapter that was just written, and the level being written now
 async function loadCourse() {
   const all = await (await fetch("/api/course")).json();
-  course = all.units; more = all.more;
+  course = all.units; more = all.more; talks = all.talks;
   for (const list of Object.values(more)) list.forEach(w => w.pool = list);
   course.forEach(u => u.words.forEach(w => w.pool = course.filter(x => x.level === u.level).flatMap(x => x.words)));
 }
 // Three quests a day, the same for the whole day. They invite, but never punish.
 const QUESTS = [["Earn 40 points", p => p.today / 40], ["Finish 2 lessons", p => ((p.acts.lesson || 0) + (p.acts.perfect || 0)) / 2], ["Talk to someone in Aldmouth", p => (p.acts.talk || 0) + (p.acts.mission || 0)], ["Play Word rush once", p => p.acts.rush || 0], ["Get 8 words right", p => (p.acts.words || 0) / 8], ["Meet 5 new words", p => p.acts.new || 0], ["Finish a perfect lesson", p => p.acts.perfect || 0], ["Write a short text", p => p.acts.write || 0], ["Click something in the harbour", p => p.acts.toy || 0]];
 function todaysQuests() {
-  const can = QUESTS.filter(q => info.canTalk || !/Talk|Write/.test(q[0])), day = Math.floor(new Date(isoToday()) / 864e5);
+  const can = QUESTS.filter(q => info.canTalk || !/Write/.test(q[0])), day = Math.floor(new Date(isoToday()) / 864e5);
   return [0, 1, 2].map(i => can[(day * 2 + i * 3) % can.length]).filter((q, i, all) => all.indexOf(q) === i);
 }
 const panes = part => el("div", { className: "panes" }, ...[1, 2, 3, 4, 5].map(i => el("i", { className: part * 5 >= i ? "on" : "" })));
@@ -1315,7 +1315,7 @@ function writePage(task) {
     el("div", { className: "row" }, b, count, el("button", { className: "plain", type: "button", onclick: () => writePage() }, "Another topic")), out));
   scrollTo(0, 0); text.focus();
 }
-// Missions: a conversation with a situation and three goals. "role" is only for Claude.
+// Missions: a conversation with a situation and three goals. "role" is only for Claude. The ready-made replies are in course.json, under "talks".
 const MISSIONS = [
   { id: "phone", who: "Sam", level: "B1", title: "The broken phone", scene: "You bought a phone last week, and now it doesn't work. You have no receipt. Sam is helping in the electronics shop today.", goals: ["Explain what is wrong with the phone", "Say when you bought it and why you have no receipt", "Agree on a repair, a new phone or your money back"], role: "Sam is a shop assistant who needs a receipt by the shop's rules, but can make an exception for a clear, polite customer." },
   { id: "neighbour", who: "Rosa", level: "B1", title: "The noisy party", scene: "You had a party last night, and Rosa next door couldn't sleep. This morning she is at your door, and she isn't happy.", goals: ["Say sorry for the noise", "Explain what happened", "Promise something that will be different next time"], role: "Rosa is tired and annoyed at first, and becomes warm again when the learner is honest and kind." },
@@ -1331,11 +1331,12 @@ const MISSIONS = [
 const missionDone = id => !!info.play.marks?.["mission-" + id];
 const personName = who => ({ Voss: "Clara Voss", Hale: "Viktor Hale" })[who] || who;
 function choosePerson() {
-  if (!info.canTalk) return title("Talk", "To talk with the people in the story, install Claude Code on this Mac and sign in. Then open Talkback again.");
   const own = el("input", { type: "text", maxLength: 280, placeholder: "I must call my bank about a lost card" }); own.setAttribute("aria-label", "A situation from your own life");
-  return [...title("Talk", "Choose a mission, or just talk for as long as you like."),
+  const missions = [...title("Talk", info.canTalk ? "Choose a mission, or just talk for as long as you like." : "Choose a mission. Pick the best replies, then say it in your own words."),
     el("h2", { style: "margin-top:0" }, "Missions"), el("p", {}, `A conversation with something to achieve. You have finished ${MISSIONS.filter(m => missionDone(m.id)).length} of ${MISSIONS.length}.`),
-    el("div", { className: "missions" }, ...MISSIONS.map(m => el("button", { className: "mission", type: "button", onclick: () => briefing(m) }, face(m.who), el("span", {}, el("b", {}, m.title), el("span", {}, `${m.level}, with ${personName(m.who)}`)), el("i", { className: missionDone(m.id) ? "on" : "", role: "img", ariaLabel: missionDone(m.id) ? "Finished" : "Not finished yet" })))),
+    el("div", { className: "missions" }, ...MISSIONS.map(m => el("button", { className: "mission", type: "button", onclick: () => briefing(m) }, face(m.who), el("span", {}, el("b", {}, m.title), el("span", {}, `${m.level}, with ${personName(m.who)}`)), el("i", { className: missionDone(m.id) ? "on" : "", role: "img", ariaLabel: missionDone(m.id) ? "Finished" : "Not finished yet" }))))];
+  if (!info.canTalk) return [...missions, el("p", { className: "example" }, "To talk freely, in your own words, install Claude Code on this Mac and sign in. Then open Talkback again. The missions work without it.")];
+  return [...missions,
     el("form", { className: "own", onsubmit(e) { e.preventDefault(); const t = own.value.trim(); if (t) briefing({ id: "", who: "Mara", level: course[current()].level, title: "Your own mission", scene: t, goals: ["Say clearly what you want or what happened", "Give a reason or a detail", "Agree on what happens next"], role: "Mara plays the other person in this situation, and never says that she is Mara." }); } }, el("p", {}, el("strong", {}, "Practise something real before you do it")), el("div", { className: "sayline" }, own, el("button", { className: "big" }, "Prepare"))),
     el("h2", {}, "Or just talk"),
     el("div", { className: "people" }, ...Object.keys(CAST).map(who => el("button", { className: "person", type: "button", onclick: () => chooseTopic(who) }, face(who), el("span", {}, el("b", {}, personName(who)), JOBS[who])))),
@@ -1357,11 +1358,12 @@ function oldMistake() {
 }
 function briefing(m) {
   stay = true;
-  const old = oldMistake();
+  const ready = talks?.[m.id], old = info.canTalk ? oldMistake() : null, free = () => converse(m.who, m.title, { ...m, old });
   main.replaceChildren(el("div", { className: "sheet" }, el("div", { className: "talk" }, face(m.who), el("div", { className: "speech" }, m.title, el("p", { className: "lead", style: "margin-top:8px" }, m.scene))),
     el("h2", {}, "Your goals"), el("ol", { className: "goals" }, ...m.goals.map(g => el("li", {}, el("i"), g))),
+    ready && info.canTalk ? el("p", {}, "Choose replies first, or talk freely with AI.") : null,
     old ? el("p", { className: "example" }, "Say it right this time: ", el("strong", {}, old.right)) : null,
-    el("div", { className: "row" }, el("button", { className: "big", type: "button", id: "go", onclick: () => converse(m.who, m.title, { ...m, old }) }, "Start the mission"), el("button", { className: "plain", type: "button", onclick: draw }, "Choose another"))));
+    el("div", { className: "row" }, el("button", { className: "big", type: "button", id: "go", onclick: () => ready ? readyTalk(m) : free() }, ready && info.canTalk ? "Choose replies" : "Start the mission"), ready && info.canTalk ? el("button", { className: "big white", type: "button", onclick: free }, "Talk freely") : null, el("button", { className: "plain", type: "button", onclick: draw }, "Choose another"))));
   scrollTo(0, 0); document.getElementById("go").focus();
 }
 function converse(who, topic, mission) {
@@ -1466,6 +1468,81 @@ function converse(who, topic, mission) {
     el("div", { className: "chat" }, el("div", { className: "partner" }, portrait, el("h1", {}, name), mission ? goals : null, el("p", { className: "example" }, "Try to use these words:"), chips), log),
     el("div", { className: "foot speakbar" }, alertLine, mike, el("div", { className: "sayline" }, input, send), tools));
   ask(false);
+}
+
+// A ready-made conversation, without AI. First you choose the best replies. The second time ("alone") you say them in your own words and compare.
+function readyTalk(m, alone = false) {
+  stay = false;
+  const t = talks[m.id], reached = new Set(), missed = [], name = personName(m.who);
+  let n = 0, over = false, first = 0;
+  L = { from: `Mission: ${m.title}`, stop() { over = true; main.classList.remove("wide"); } };
+  document.body.classList.add("playing"); main.classList.add("wide"); scrollTo(0, 0);
+  const close = el("button", { type: "button", onclick: leave }, icon("x")); close.setAttribute("aria-label", "Leave this conversation");
+  const portrait = el("div", {}, face(m.who)), log = el("div", { className: "log", role: "log" }), goals = el("ol", { className: "goals" });
+  const add = node => { log.append(node); node.scrollIntoView({ block: "center" }); return node; };
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const drawGoals = () => goals.replaceChildren(...m.goals.map((g, i) => el("li", {}, el("i", { className: reached.has(i + 1) ? "on" : "" }), g, reached.has(i + 1) ? el("span", { className: "sr" }, " (reached)") : null)));
+  let lastLine = "";
+  function them(text) { lastLine = text; add(el("p", { className: "bubbleline them" }, text)); portrait.replaceChildren(face(m.who, n > 3 ? "happy" : "")); speak(text, m.who); }
+  async function reply(text, good, box) { // your line, the goal, then the answer
+    const s = t.steps[n];
+    box.remove(); add(el("p", { className: "bubbleline me" }, text));
+    if (alone) add(el("div", { className: "fix" }, el("p", {}, el("strong", {}, "One good way: "), good.say), el("button", { className: "plain", type: "button", style: "margin-top:8px", onclick: () => speak(good.say) }, "Listen")));
+    if (s.goal) { reached.add(s.goal); drawGoals(); }
+    n++;
+    await wait(alone ? 2500 : 900);
+    if (over) return;
+    them(good.answer);
+    if (n < t.steps.length) return ask();
+    add(el("div", { className: "row", style: "justify-content:center" }, el("button", { className: "big", type: "button", id: "go", onclick: end }, "Finish")));
+    document.getElementById("go").focus({ preventScroll: true });
+  }
+  function ask() {
+    const s = t.steps[n], again = el("button", { className: "plain", type: "button", onclick: () => speak(lastLine, m.who) }, "Hear that again"), box = el("div", { className: "replies" }, el("p", {}, el("strong", {}, s.do)));
+    if (alone) {
+      const input = el("input", { type: "text", autocomplete: "off", maxLength: 500, placeholder: "Your own words" }), idea = el("p", { className: "example", role: "status" }); input.setAttribute("aria-label", s.do);
+      const say = text => { text = text.trim(); if (!text || over || !box.isConnected) return; hush(); reply(text, s.good[0], box); };
+      box.append(...[el("form", { className: "sayline", onsubmit(e) { e.preventDefault(); say(input.value); } }, input, el("button", { className: "big" }, "Say it")), canSpeak() ? micBox(say) : null, idea,
+        el("button", { className: "plain", type: "button", onclick() { idea.textContent = `You can start with: ${s.good[0].say.split(" ").slice(0, 3).join(" ")}…`; } }, "Help me start"), again].filter(Boolean));
+      add(box); return;
+    }
+    let tries = 0;
+    const why = el("div", { role: "status" }), options = shuffle([...s.good, ...s.bad]).map(o => el("button", { className: "option", type: "button", onclick(e) { pick(o, e.currentTarget); } }, o.say));
+    async function pick(o, b) {
+      if (over || b.disabled) return;
+      hush(); tries++;
+      if (o.why) {
+        b.classList.add("no"); b.disabled = true; tone([220, 180]); missed.push({ right: s.good[0].say, why: o.why });
+        why.replaceChildren(el("p", { className: "feedback" }, el("strong", {}, "Not the best reply. "), o.why)); why.scrollIntoView({ block: "center" }); return;
+      }
+      if (tries === 1) first++;
+      options.forEach(x => x.disabled = true); b.classList.add("yes"); tone([660, 880]);
+      await wait(700);
+      if (!over) reply(o.say, o, box);
+    }
+    box.append(el("div", { className: "options" }, ...options), why, again);
+    add(box);
+  }
+  async function end() {
+    if (over) return;
+    stopAll(); L.stop();
+    const before = info.play, points = alone ? 20 : 10 + first * 2; let error = "";
+    try { info.play = await post("/api/lesson", { unit: null, number: 0, points, known: [], missed: [], act: "mission", mark: "mission-" + m.id, score: 1 }); } catch (e) { error = e.message; }
+    if (!L) return;
+    if (!error) { confetti(); tone([523, 659, 784, 1047]); }
+    const mark = !error && milestone(before, info.play), best = missed.filter((x, i) => missed.findIndex(y => y.right === x.right) === i);
+    main.replaceChildren(el("div", { className: "end" }, face(m.who, "happy"), el("h1", {}, "Mission complete"),
+      error ? el("p", { className: "bad" }, error) : el("p", { className: "points" }, `You earned ${plural(points, "point")} and ${plural(info.play.newGems, "gem")}`), mark ? el("p", { className: "milestone" }, mark) : null,
+      el("p", {}, alone ? "You did the whole conversation in your own words." : `You found the best reply at the first try ${first} of ${t.steps.length} times. Now try it in your own words.`),
+      best.length ? el("div", { style: "text-align:left" }, el("h2", {}, "Remember these"), ...best.map(f => el("p", { className: "fix", style: "max-width:none;margin-bottom:8px" }, el("strong", {}, f.right), " " + f.why))) : null,
+      el("button", { className: "big", type: "button", id: "go", onclick: () => readyTalk(m, true) }, alone ? "Say it again" : "Say it yourself"), el("button", { className: "plain", type: "button", onclick: () => { leave(); } }, "Stop")));
+    document.getElementById("go").focus({ preventScroll: true }); scrollTo(0, 0);
+  }
+  drawGoals();
+  main.replaceChildren(el("div", { className: "top" }, close, el("strong", {}, m.title)),
+    el("div", { className: "chat" }, el("div", { className: "partner" }, portrait, el("h1", {}, name), goals), log));
+  if (alone) add(el("p", { className: "example" }, "Nobody checks these replies. Say or write your own, then compare it with the example."));
+  them(t.open); ask();
 }
 
 // ---------- The dictionary

@@ -40,11 +40,9 @@ speak = async function (text, who, after) {
   if (text.startsWith("real:")) return sayReal(text.slice(5).split("|"), after);
   hush();
   const mine = voiceAsk;
-  if (!who) {
-    const played = await playRecorded(text, () => mine === voiceAsk);
-    if (played === true) { if (mine === voiceAsk) after?.(); return; }
-    if (played === false || mine !== voiceAsk) return;
-  }
+  const played = await playRecorded(who ? `${who}: ${text}` : text, () => mine === voiceAsk); // the ready-made conversations have the characters' voices
+  if (played === true) { if (mine === voiceAsk) after?.(); return; }
+  if (played === false || mine !== voiceAsk) return;
   speakSimple(text, who, after);
 };
 const plainListen = listenButton;
@@ -68,7 +66,8 @@ pages.talk = function () {
     note.textContent = "Claude, an AI, plays the characters and can make mistakes. It uses your own Claude account and asks you first. On a phone, use the microphone on the keyboard to speak. Please don't share private things.";
     return list;
   }
-  return title("Talk", "To talk with the people in the story, open this page in Claude and sign in. A free account is enough. Everything else works without it.");
+  const list = choosePerson(); list.at(-1).textContent = "To talk freely, in your own words, open this page in Claude and sign in. A free account is enough. The missions work without it.";
+  return list;
 };
 const darkNow = matchMedia("(prefers-color-scheme: dark)");
 applySettings = function () { // the page follows Claude's own theme, unless the visitor chooses one

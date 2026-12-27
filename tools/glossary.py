@@ -4,7 +4,7 @@ import os; A=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+"/"; sy
 k=json.load(open(A+"course.json"))
 plain=lambda p:re.sub(r"\[([^\]|]+)\|[^\]]+\]",r"\1",p)
 W=[w for u in k["units"] for w in u["words"]]+[w for v in k["more"].values() for w in v]; have={w["word"].lower() for w in W}
-texts=[plain(p) for u in k["units"] for p in u["story"]]+[x for w in W for x in [w["example"]]+[m["text"] for m in w.get("more",[])]]+[x for u in k["units"] for x in u.get("steps",[])]+[q["ask"] for u in k["units"] for q in u["questions"]]
+texts=[x for t in k["talks"].values() for x in [t["open"]]+[g["answer"] for s_ in t["steps"] for g in s_["good"]]]+[plain(p) for u in k["units"] for p in u["story"]]+[x for w in W for x in [w["example"]]+[m["text"] for m in w.get("more",[])]]+[x for u in k["units"] for x in u.get("steps",[])]+[q["ask"] for u in k["units"] for q in u["questions"]]
 names=set("mara rosa tomas paul ines sam voss hale edith clara viktor linden aldmouth halo arthur finn kit pip nell bell lucia crane reyl duarte sunday monday tuesday wednesday thursday dolores benny gil gerald norwick greta anton rask wolf ilse brandt keller kellers august lind lind's vera holm casper friday saturday".split())
 seen=defaultdict(str)
 for t in texts:
