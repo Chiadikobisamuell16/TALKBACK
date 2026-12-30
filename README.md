@@ -61,11 +61,6 @@ The web version cannot be built from this repository alone, because its voice re
 | `web/` | The web version |
 | `tests/run.py` | The automatic tests. Three of the 12 need files that are not in this repository. |
 
-## Good to know
-
-- Talkback is a prototype. The stories were written with AI, and no English teacher has checked them yet.
-- Your progress stays on your computer or in your browser.
-
 ## Credits
 
 - Design method: [unslop](https://x.com/heydamir) by Damir Sokolovsky, CC BY 4.0
