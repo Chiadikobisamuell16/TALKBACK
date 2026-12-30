@@ -63,7 +63,8 @@ The web version cannot be built from this repository alone, because its voice re
 
 ## Good to know
 
-Your progress stays only in your browser. In the Mac app, it stays on your Mac.
+- Your progress stays only in your browser.
+- You can also build Talkback as a local Mac app (see [Run it on a Mac](#run-it-on-a-mac)). Then your progress stays on your Mac.
 
 ## Credits
 
