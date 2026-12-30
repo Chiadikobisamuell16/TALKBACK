@@ -61,6 +61,10 @@ The web version cannot be built from this repository alone, because its voice re
 | `web/` | The web version |
 | `tests/run.py` | The automatic tests. Three of the 12 need files that are not in this repository. |
 
+## Good to know
+
+Your progress stays only in your browser. In the Mac app, it stays on your Mac.
+
 ## Credits
 
 - Design method: [unslop](https://x.com/heydamir) by Damir Sokolovsky, CC BY 4.0
